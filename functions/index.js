@@ -23,6 +23,24 @@ app.use('/v1',closedAPI)
 app.use('/v1/:token',priviegedAPI)
 
 new (require('./servers/closedAPI.js'))(closedAPI,admin)
-new (require('./servers/closedAPI.js'))(priviegedAPI,admin)
+new (require('./servers/privilegedAPI.js'))(priviegedAPI,admin)
 
 exports.api = functions.https.onRequest(app)
+
+exports.newUserListener = functions.firestore.document("USERS/{user}").onCreate((change,context) => {
+    const raw = change.data()
+    const data = {
+        displaName: raw.Name,
+        uid : raw.uid,
+        email : raw.email,
+        password : "Sasi@123"
+    }
+    return admin.auth().createUser(data)
+    .then( user=> {
+        console.log(user)
+        return Promise.resolve(user)
+    }).catch(err => {
+        throw err
+    })
+    
+});
