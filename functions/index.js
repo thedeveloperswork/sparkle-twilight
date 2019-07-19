@@ -19,7 +19,7 @@ app.use(cors)
 const closedAPI = express()
 const priviegedAPI = express()
 
-app.use('/v1',closedAPI)
+app.use('/v1',closedAPI) 
 app.use('/v1/:token',priviegedAPI)
 
 new (require('./servers/closedAPI.js'))(closedAPI,admin)
@@ -30,7 +30,7 @@ exports.api = functions.https.onRequest(app)
 exports.newUserListener = functions.firestore.document("USERS/{user}").onCreate((change,context) => {
     const raw = change.data()
     const data = {
-        displaName: raw.Name,
+        displaName: raw.name,
         uid : raw.uid,
         email : raw.email,
         password : "Sasi@123"
@@ -43,4 +43,34 @@ exports.newUserListener = functions.firestore.document("USERS/{user}").onCreate(
         throw err
     })
     
+});
+
+exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
+    const firebaseConfigJSON = {
+        apiKey: "AIzaSyAGx1czMI8JCK7DEOrUrqgd_sLgia_ludA",
+        authDomain: "sparkle-twilight.firebaseapp.com",
+        databaseURL: "https://sparkle-twilight.firebaseio.com",
+        projectId: "sparkle-twilight",
+        storageBucket: "sparkle-twilight.appspot.com",
+        messagingSenderId: "827669200565",
+        appId: "1:827669200565:web:b2f6c69dfab25ac4"
+    };
+    const conditions = { hostname: request.hostname, type: request.method, parameters: request.body }
+    response.set('Cache-Control','public, max-age=300, s-maxage=600');
+    if (conditions.type !== 'POST') {
+        console.log(conditions);
+        return cors(request, response, () => {
+            response.status(200).send('HOW ON EARTH YOU EXISTS...')
+        });
+    }
+    else if (conditions.parameters.password !== "please dont ask me") {
+        console.log(conditions);
+        return cors(request, response, () => {
+            response.status(200).send('LANGUAGE WILL BE BADASS NOW :)')
+        });
+    }
+    const client = firebaseConfigJSON;
+    return cors(request, response, () => {
+        response.status(200).send(client)
+    });
 });
