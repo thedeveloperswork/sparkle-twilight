@@ -9,6 +9,7 @@ class Middleware{
     state = {}
     constructor(){
         this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
+        this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
     }
 
     intialiseApp = (JSONConfig,callback) => {
