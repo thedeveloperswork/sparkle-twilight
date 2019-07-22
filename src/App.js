@@ -13,7 +13,7 @@ class App extends React.Component {
   constructor(){
     super()
     this.firebase = new Firebase()
-    this.getFirebaseConfig(this.intialCallback)
+    this.firebase.getFirebaseConfig(this.intialCallback)
   }
   render(){
     return (
