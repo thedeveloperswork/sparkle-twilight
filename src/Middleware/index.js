@@ -18,7 +18,8 @@ class Middleware{
         // console.log(data)
         this.state.auth.signInWithEmailAndPassword(data.email, data.password)
         .then(res => {
-            callback(res.user);
+            console.log(res.user)
+            //callback(res.user);
             // this.state.firestore.collection('PROFILES').doc(res.user.uid).get()
             // .then(result => {
             //     localStorage.setItem(res.user.uid, JSON.stringify(result.data()))
@@ -27,11 +28,12 @@ class Middleware{
             // })
         })
         .catch(err => {
-            callback({
-                error: true,
-                code: err.code,
-                message: err.message
-            })
+            console.log(err)
+            // callback({
+            //     error: true,
+            //     code: err.code,
+            //     message: err.message
+            // })
         });
     }
 
