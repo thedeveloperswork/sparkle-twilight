@@ -7,7 +7,8 @@ import 'firebase/storage';
 
 class Middleware{
     state = {
-        firebase : client
+        firebase : client,
+        ready : false
     }
     constructor(){
         this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
@@ -43,6 +44,7 @@ class Middleware{
         this.state.firestore = this.state.firebase.firestore();
         this.state.database = this.state.firebase.database();
         this.state.storage = this.state.firebase.storage();
+        this.state.ready = true
         this.state.auth.onAuthStateChanged((user) => {
             if (user) {
                 callback({
