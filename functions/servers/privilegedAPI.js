@@ -45,11 +45,11 @@ class privilegedAPI{
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
                     })
-                return firebase.firestore().collection('CATALOGUE_ITEMS').get().docs.map(doc => {doc.data()})
+                return firebase.firestore().collection('CATALOGUE_ITEMS').get().docs.map(doc => { return doc.data()})
             }).then(res => {
                 console.log(res)
                 return response.send({
-                    data : "NEW ITEM CREATED"
+                    data : "ITEMS FOUND"
                 })
             }).catch(err => {
                 console.log(err)

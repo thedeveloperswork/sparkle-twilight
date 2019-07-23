@@ -11,7 +11,7 @@ class Middleware{
     }
     constructor(){
         this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
-        this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
+        //this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
     }
 
     signin = (data,callback) => {
