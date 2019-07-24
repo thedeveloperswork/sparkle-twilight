@@ -18,7 +18,8 @@ class privilegedAPI{
                 return firebase.firestore().collection('CATALOGUE_ITEMS').doc().set({
                     name : request.body.name,
                     price : request.body.price,
-                    parent : request.body.parent
+                    parent : request.body.parent,
+                    description : request.body.description
                 })
             }).then(res => {
                 // console.log(res)
@@ -44,7 +45,8 @@ class privilegedAPI{
                 return firebase.firestore().collection('CATALOGUE_ITEMS').doc(request.body.id).set({
                     name : request.body.name,
                     price : request.body.price,
-                    parent : request.body.parent
+                    parent : request.body.parent,
+                    description : request.body.description
                 },{merge:true})
             }).then(res => {
                 // console.log(res)
