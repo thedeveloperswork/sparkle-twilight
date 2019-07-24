@@ -45,11 +45,10 @@ class Middleware{
         this.state.database = this.state.firebase.database();
         this.state.storage = this.state.firebase.storage();
         this.state.ready = true
+        callback(this.state.ready)
         this.state.auth.onAuthStateChanged((user) => {
             if (user) {
-                callback({
-                    user : user
-                });
+                callback(user);
             } else {
             }
         });

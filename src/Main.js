@@ -10,6 +10,9 @@ class App extends React.Component {
   state = {}
   intialCallback = (action) => {
     console.log(action)
+    this.setState({
+      action : action
+    })
   }
   constructor(){
     super()
@@ -17,7 +20,13 @@ class App extends React.Component {
     this.firebase.getFirebaseConfig(this.intialCallback)
   }
   render(){
-    if(this.firebase.state.auth.currentUser)
+    if(!this.firebase.state.auth)
+      return(
+        <div>
+          loading...
+        </div>
+      )
+    else if(this.firebase.state.auth.currentUser)
       return (
         <div>
             <AddCustomer/>
