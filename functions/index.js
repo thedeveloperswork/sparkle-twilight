@@ -30,10 +30,11 @@ exports.api = functions.https.onRequest(app)
 exports.newUserListener = functions.firestore.document("USERS/{user}").onCreate((change,context) => {
     const raw = change.data()
     const data = {
-        displaName: raw.name,
+        displaName: raw.displayName,
         uid : raw.uid,
         email : raw.email,
-        password : "Sasi@123"
+        password : "Sasi@123",
+        phoneNumber : raw.phoneNumber
     }
     return admin.auth().createUser(data)
     .then( user=> {

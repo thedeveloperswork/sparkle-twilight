@@ -107,6 +107,35 @@ class privilegedAPI{
             })
         });
 
+        app.post('/addUser',(response,request) => {
+            //console.log(request)
+            const token = request.baseUrl.toString().split('/')[2]
+            return admin.auth().verifyIdToken(token)
+            .then(res => {
+                // console.log(res.user_id,request.body.uid)
+                if(res.user_id !== request.body.uid)
+                    return response.status(404).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                return firebase.firestore().collection('USERS').doc(request.body.username).set({
+                    role : "",
+                    uid : request.body.username,
+                    email : request.body.email,
+                    displayName : request.body.name,
+                    phoneNumber : request.body.mobile
+                },{merge:true})
+            }).then(res => {
+                // console.log(res)
+                return response.send({
+                    data : "NEW USER CREATED"
+                })
+            }).catch(err => {
+                console.log(err)
+                return response.status(500).send(err)
+            })
+        });
+
     }
 }
 
