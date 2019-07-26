@@ -31,6 +31,7 @@ class privilegedAPI{
                 return response.status(500).send(err)
             })
         });
+
         app.post('/updateItem',(request,response)=>{
             //console.log(request)
             const token = request.baseUrl.toString().split('/')[2]
@@ -107,7 +108,7 @@ class privilegedAPI{
             })
         });
 
-        app.post('/addUser',(response,request) => {
+        app.post('/addUser',(request,response) => {
             //console.log(request)
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
@@ -123,7 +124,8 @@ class privilegedAPI{
                     uid : request.body.username,
                     email : request.body.email,
                     displayName : request.body.name,
-                    phoneNumber : request.body.mobile
+                    phoneNumber : request.body.mobile,
+                    branch : request.body.branch
                 },{merge:true})
             }).then(res => {
                 // console.log(res)
@@ -136,6 +138,106 @@ class privilegedAPI{
             })
         });
 
+        app.post('/addToCart',(request,response) => {
+            const token = request.baseUrl.toString().split('/')[2]
+            return admin.auth().verifyIdToken(token)
+                .then(res => {
+                    // console.log(res.user_id,request.body.uid)
+                    if (res.user_id !== request.body.uid)
+                        return response.status(404).send({
+                            code: "auth/wrong-password",
+                            message: "The password is invalid or the user does not have a password."
+                        })
+                    return firebase.database().ref('/cart/' + request.body.username + '/' + request.body.id).set({
+                        name : request.body.name,
+                        quantity : request.body.quantity
+                    })
+                }).then(res => {
+                    // console.log(res)
+                    return response.send({
+                        data: "ITEM ADDED TO CART"
+                    })
+                }).catch(err => {
+                    console.log(err)
+                    return response.status(500).send(err)
+                })
+        });
+
+        app.post('/removeFromCart', (request, response) => {
+            const token = request.baseUrl.toString().split('/')[2]
+            return admin.auth().verifyIdToken(token)
+                .then(res => {
+                    // console.log(res.user_id,request.body.uid)
+                    if (res.user_id !== request.body.uid)
+                        return response.status(404).send({
+                            code: "auth/wrong-password",
+                            message: "The password is invalid or the user does not have a password."
+                        })
+                    return firebase.database().ref('/cart/' + request.body.username + '/' + request.body.id).remove()
+                }).then(res => {
+                    // console.log(res)
+                    return response.send({
+                        data: "ITEM REMOVED FROM CART"
+                    })
+                }).catch(err => {
+                    console.log(err)
+                    return response.status(500).send(err)
+                })
+        });
+
+        app.post('/updateInCart', (request, response) => {
+            const token = request.baseUrl.toString().split('/')[2]
+            return admin.auth().verifyIdToken(token)
+                .then(res => {
+                    // console.log(res.user_id,request.body.uid)
+                    if (res.user_id !== request.body.uid)
+                        return response.status(404).send({
+                            code: "auth/wrong-password",
+                            message: "The password is invalid or the user does not have a password."
+                        })
+                    return firebase.database().ref('/cart/' + request.body.username + '/' + request.body.id).update({
+                        name: request.body.name,
+                        quantity: request.body.quantity
+                    })
+                }).then(res => {
+                    // console.log(res)
+                    return response.send({
+                        data: "ITEM UPDATED IN CART"
+                    })
+                }).catch(err => {
+                    console.log(err)
+                    return response.status(500).send(err)
+                })
+        });
+
+        app.post('/makeTransaction', (request, response) => {
+            const token = request.baseUrl.toString().split('/')[2]
+            return admin.auth().verifyIdToken(token)
+                .then(res => {
+                    // console.log(res.user_id,request.body.uid)
+                    if (res.user_id !== request.body.uid)
+                        return response.status(404).send({
+                            code: "auth/wrong-password",
+                            message: "The password is invalid or the user does not have a password."
+                        })
+                    return firebase.firestore().collection('TRANSACTIONS').doc(request.body.username).set({
+                        operator : request.body.uid,
+                        items : request.body.items,
+                        branch : request.body.branch,
+                        amount : request.body.amount,
+                        paid : request.body.paid,
+                        discount : request.body.discount
+                    },{merge:true})
+                }).then(res => {
+                    // console.log(res)
+                    return response.send({
+                        data: "ITEM UPDATED IN CART"
+                    })
+                }).catch(err => {
+                    console.log(err)
+                    return response.status(500).send(err)
+                })
+        });
     }
 }
 
