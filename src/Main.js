@@ -1,21 +1,25 @@
 import React from 'react';
+import {BrowserRouter,Route,Switch} from 'react-router-dom'
 
 import Firebase from './Middleware'
 
 import Login from './Components/signin';
+import Catalog from './Components/catalog';
+import ForgotPassword from './Components/forgotPassword';
 import AddCustomer from './Components/customerRegistration';
 import AddDetails from './Components/customerDetail';
 
 class App extends React.Component {
   state = {}
-  intialCallback = (action) => {
-    console.log(action)
-    this.setState({
-      action : action
-    })
-  }
+
   constructor(){
     super()
+    this.intialCallback = (action) => {
+      console.log(action)
+      this.setState({
+        action : action
+      })
+    }
     this.firebase = new Firebase()
     this.firebase.getFirebaseConfig(this.intialCallback)
   }
@@ -37,7 +41,13 @@ class App extends React.Component {
     else
         return(
           <div>
-            <Login/>
+            <BrowserRouter className="App">
+              <Switch>
+                <Route exact path="/" component={Login} />
+                <Route path="/forgotPassword" component={ForgotPassword} />
+                <Route path="/catalog" component={Catalog} />
+              </Switch>
+            </BrowserRouter>
           </div>
         )
   }
