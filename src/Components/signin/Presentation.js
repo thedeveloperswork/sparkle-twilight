@@ -1,4 +1,5 @@
 import React from 'react';
+import {Link} from 'react-router-dom'
 
 class Presentation extends React.Component {
     
@@ -17,6 +18,9 @@ class Presentation extends React.Component {
             <div>
               <button type="submit">LOGIN</button>
               <button type="reset">RESET</button>
+            </div>
+            <div>
+              <Link to="/forgotPassword">Forgot Password></Link>
             </div>
           </form>
         )
