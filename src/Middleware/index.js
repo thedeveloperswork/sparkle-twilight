@@ -39,6 +39,7 @@ class Middleware{
     }
 
     intialiseApp = (JSONConfig,callback) => {
+        console.log(JSONConfig)
         this.state.firebase.initializeApp(JSONConfig)
         this.state.auth = this.state.firebase.auth();
         this.state.firestore = this.state.firebase.firestore();
@@ -56,7 +57,7 @@ class Middleware{
 
     getFirebaseConfig = (callback) => {
         const expire = new Date().getTime() - localStorage.getItem('sparkleTwilight_firbaseConfigT')
-        if(expire/(1000*60*60) >= 1)
+        if(parseInt(expire)/(1000*60*60) >= 1)
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
         const JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
         //console.log(JSONConfig)
@@ -67,10 +68,10 @@ class Middleware{
             Axios.post(this.serverURL+"/getFirebaseConfig",{password : "please dont ask me"})
             .then(res => {
                 localStorage.setItem('sparkleTwilight_firbaseConfig',JSON.stringify(res.data))
-                localStorage.setItem('sparkleTwilight_firbaseConfigT',new Date().getTime())
-                this.intialiseApp(JSON.stringify(res.data),callback)
+                localStorage.setItem('sparkleTwilight_firbaseConfigT',new Date().getTime().toString())
+                this.intialiseApp(res.data,callback)
             }).catch(err => {
-                // console.log(err)
+                console.log(err)
                 callback({
                     code : 'network-error',
                     message : 'please check your internet connection and try again'
