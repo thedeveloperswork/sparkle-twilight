@@ -5,78 +5,18 @@ import 'firebase/firestore';
 import 'firebase/database';
 import 'firebase/storage';
 
+import Controller from './controller'
+
 class Middleware{
     state = {
         firebase : client,
         ready : false
     }
     constructor(){
-        this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
-        //this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
-    }
-
-    signin = (data,callback) => {
-        // console.log(data)
-        this.state.auth.signInWithEmailAndPassword(data.email, data.password)
-        .then(res => {
-            console.log(res.user)
-            //callback(res.user);
-            // this.state.firestore.collection('PROFILES').doc(res.user.uid).get()
-            // .then(result => {
-            //     localStorage.setItem(res.user.uid, JSON.stringify(result.data()))
-            // }).catch(err => {
-            //     console.log(err)
-            // })
-        })
-        .catch(err => {
-            console.log(err)
-            // callback({
-            //     error: true,
-            //     code: err.code,
-            //     message: err.message
-            // })
-        });
-    }
-
-    intialiseApp = (JSONConfig,callback) => {
-        this.state.firebase.initializeApp(JSONConfig)
-        this.state.auth = this.state.firebase.auth();
-        this.state.firestore = this.state.firebase.firestore();
-        this.state.database = this.state.firebase.database();
-        this.state.storage = this.state.firebase.storage();
-        this.state.ready = true
-        callback(this.state.ready)
-        this.state.auth.onAuthStateChanged((user) => {
-            if (user) {
-                callback(user);
-            } else {
-            }
-        });
-    }
-
-    getFirebaseConfig = (callback) => {
-        const expire = new Date().getTime() - localStorage.getItem('sparkleTwilight_firbaseConfigT')
-        if(expire/(1000*60*60) >= 1)
-            localStorage.removeItem('sparkleTwilight_firbaseConfig')
-        const JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
-        //console.log(JSONConfig)
-        if(JSONConfig){
-            this.intialiseApp(JSONConfig,callback)
-        }
-        else{
-            Axios.post(this.serverURL+"/getFirebaseConfig",{password : "please dont ask me"})
-            .then(res => {
-                localStorage.setItem('sparkleTwilight_firbaseConfig',JSON.stringify(res.data))
-                localStorage.setItem('sparkleTwilight_firbaseConfigT',new Date().getTime())
-                this.intialiseApp(JSON.stringify(res.data),callback)
-            }).catch(err => {
-                // console.log(err)
-                callback({
-                    code : 'network-error',
-                    message : 'please check your internet connection and try again'
-                })
-            });
-        }
+        this.middleware = new Controller(this.state)
+        this.signin = this.middleware.signin
+        this.getFirebaseConfig = this.middleware.getFirebaseConfig
+        this.intialiseApp = this.middleware.intialiseApp
     }
 }
 export default Middleware
