@@ -11,10 +11,6 @@ class Presentation extends React.Component {
           <input type="text" placeholder="type here" name="name"/>
         </div>
         <div>
-          <label>slug</label>
-          <input type="slug" placeholder="type here" name="slug"/>
-        </div>
-        <div>
           <label>parent Category</label>
           <input list="a" placeholder="none"name="a"/>
           <datalist id="a">
