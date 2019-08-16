@@ -1,8 +1,11 @@
+const TransactionAPI =  require('./transactionAPI')
+
 
 class privilegedAPI{
     constructor(server,firebase){
         const app = server
         const admin = firebase
+        const transactionAPI = new TransactionAPI(app,admin)
 
         app.post('/createItem',(request,response)=>{
             //console.log(request)

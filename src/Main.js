@@ -4,7 +4,7 @@ import {BrowserRouter,Route,Switch} from 'react-router-dom'
 import Firebase from './Middleware'
 
 import Login from './Components/signin';
-import Catalog from './Components/catalog';
+import Catalog from './Components/Catalog';
 import ForgotPassword from './Components/forgotPassword';
 import AddCustomer from './Components/customerRegistration';
 import AddDetails from './Components/customerDetail';
