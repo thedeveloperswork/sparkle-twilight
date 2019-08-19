@@ -14,9 +14,27 @@ class Middleware{
     }
     constructor(){
         this.middleware = new Controller(this.state)
+        this.serverURL = this.middleware.serverURL
         this.signin = this.middleware.signin
         this.getFirebaseConfig = this.middleware.getFirebaseConfig
         this.intialiseApp = this.middleware.intialiseApp
+        this.signout = this.middleware.signout
     }
+
+    getServices = (data,callback) => {
+        Axios.post(this.serverURL+'/api/v1/getServices',data)
+        .then(res => {
+            console.log(res)
+            callback(res)
+        }).catch(err => {
+            console.log(err)
+            callback({
+                code : 'crashed',
+                message : 'Problem with something'
+            })
+        })
+    }
+
+
 }
 export default Middleware

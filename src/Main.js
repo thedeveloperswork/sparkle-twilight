@@ -8,12 +8,12 @@ import Catalog from './Components/Catalog';
 import ForgotPassword from './Components/forgotPassword';
 import AddCustomer from './Components/customerRegistration';
 import AddDetails from './Components/customerDetail';
+import Services from './Components/services';
 
 class App extends React.Component {
   state = {}
 
-  constructor(){
-    super()
+  componentWillMount(){
     this.intialCallback = (action) => {
       console.log(action)
       this.setState({
@@ -33,9 +33,14 @@ class App extends React.Component {
     else if(this.firebase.state.auth.currentUser)
       return (
         <div>
+           <BrowserRouter className="App">
             <AddCustomer/>
 
             <AddDetails/>
+
+
+            <Services middleware={this.firebase}/>
+            </BrowserRouter>
           </div>
       )
     else
@@ -43,7 +48,7 @@ class App extends React.Component {
           <div>
             <BrowserRouter className="App">
               <Switch>
-                <Route exact path="/" component={Login} />
+                <Route exact path="/" component={() => <Login middleware={this.firebase}/>} />
                 <Route path="/forgotPassword" component={ForgotPassword} />
                 <Route path="/catalog" component={Catalog} />
               </Switch>

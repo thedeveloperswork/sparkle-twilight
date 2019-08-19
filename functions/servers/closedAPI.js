@@ -11,22 +11,29 @@ class closedAPI{
             .then(res => {
                 //console.log(res)
                 if(!res.exists)
-                    return response.status(404).send({
+                    return response.status(200).send({
                         code : 'no-user',
                         message : 'no data found for the user'
                     })
                 const role = res.data().role
+                if(!role){
+                    return response.status(200).send({
+                        code : 'no-role',
+                        message : 'no data found for the role'
+                    })
+                }
                 return admin.firestore().collection('SERVICES').doc(role).get()
             }).then(res => {
                 if(!res.exists)
-                    return response.status(404).send({
+                    return response.status(200).send({
                         code : 'no-role',
                         message : 'no data found for the role'
                     })
                 //console.log(res.data())
                 return response.status(200).send(res.data())
             }).catch(err => {
-                response.status(500).send(err)
+                console.log(err)
+                response.status(200).send(err)
             })
         });
 

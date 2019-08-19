@@ -37,6 +37,9 @@ class Controller{
             // })
         });
     }
+    signout = (callback) => {
+        
+    }
 
     intialiseApp = (JSONConfig,callback) => {
         console.log(JSONConfig)
