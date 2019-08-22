@@ -9,6 +9,8 @@ import ForgotPassword from './Components/forgotPassword';
 import AddCustomer from './Components/customerRegistration';
 import AddDetails from './Components/customerDetail';
 import Services from './Components/services';
+import User from './Components/User/Add';
+
 
 class App extends React.Component {
   state = {}
@@ -40,6 +42,7 @@ class App extends React.Component {
 
 
             <Services middleware={this.firebase}/>
+            <Route path="/users/add" component={User} />
             </BrowserRouter>
           </div>
       )
@@ -51,6 +54,7 @@ class App extends React.Component {
                 <Route exact path="/" component={() => <Login middleware={this.firebase}/>} />
                 <Route path="/forgotPassword" component={ForgotPassword} />
                 <Route path="/catalog" component={Catalog} />
+                <Route path="/User" component={User} />
               </Switch>
             </BrowserRouter>
           </div>
