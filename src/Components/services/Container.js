@@ -3,7 +3,7 @@ import Presentation from './Presentation';
 import {Link} from 'react-router-dom';
 class Container extends Component{
     response = (action) => {
-        console.log(action)
+        
         if(!action.code){
             this.setState({
                 services : action.data
@@ -15,9 +15,9 @@ class Container extends Component{
     }
     componentDidMount = () => {
         const uid = this.props.middleware.state.auth.currentUser.uid
-        console.log(uid)
+       
         this.props.middleware.getServices({uid : uid},this.response)
-        console.log(this.props.middleware)
+        
     }
     heads = (i) => {
         return this.state.services[i].map(l => {

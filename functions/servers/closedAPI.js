@@ -41,11 +41,12 @@ class closedAPI{
             //console.log(request)
             const uid = request.body.uid
             const token = request.body.token
+            console.log(request.body)
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
                 if(res.user_id !== uid)
-                    return response.status(404).send({
+                    return response.status(200).send({
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
                     })
@@ -54,12 +55,10 @@ class closedAPI{
                 const result = res.docs.map(doc => {
                     return doc.data()
                 });
-                return response.send({
-                    data : result
-                })
+                return response.send(result)
             }).catch(err => {
                 // console.log(err)
-                return response.status(500).send(err)
+                return response.status(200).send(err)
             })
             
         });

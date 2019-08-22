@@ -8,10 +8,15 @@ class Presentation extends React.Component {
             <h1>Catalog</h1>
             <div>
               <select >
-                <option value="UL" selected>Categories</option>
+                <option value="catalog" selected>Categories</option>
+                <option value="UL">Upper Lip</option>
+              </select>
+              <select >
+                <option value="catalog" selected>Categories</option>
                 <option value="UL">Upper Lip</option>
               </select>
             </div>
+
           </div>
         )
     }
