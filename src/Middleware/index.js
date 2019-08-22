@@ -35,6 +35,19 @@ class Middleware{
         })
     }
 
-
+    getItems = (data,callback) => {
+        // console.log(data)
+        Axios.post(this.serverURL+'/api/v1/getItems',data)
+        .then(res => {
+            console.log(res)
+            callback(res)
+        }).catch(err => {
+            console.log(err)
+            callback({
+                code : 'crashed',
+                message : 'Problem with something'
+            })
+        })
+    }
 }
 export default Middleware

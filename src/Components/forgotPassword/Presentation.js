@@ -8,7 +8,8 @@ class Presentation extends React.Component {
             <div>
               <h1>Forgot Password</h1>
               <label>Username*</label>
-              <input type="text" name="username" placeholder="developerswork"/>
+              <input type="text" name="username" placeholder="developerswork"/><br/>
+              <button>click</button>
             </div>
           </form>
         )
