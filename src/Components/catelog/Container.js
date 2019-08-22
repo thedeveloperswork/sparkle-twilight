@@ -1,13 +1,23 @@
 import React, {Component } from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
-    
-
     state = {
-        availableItems : []
+        availableItems : [],
+        rootItems : '',
     }
     componentDidMount = () => {
-        this.getServices()
+        this.getServices(() => {
+            this.setState({
+                rootItems : (
+                    <div>
+                        <select name="categories" onChange={this.loadCategories}>
+                            {this.loadItems('roots')}
+                        </select>
+                        {this.state.roots}
+                    </div>        
+                )
+            })
+        })
     }
     submit = (e) => {
         e.preventDefault();
@@ -62,7 +72,7 @@ class Container extends Component{
         })
        
     }
-    getServices = () => {
+    getServices = (callback = null) => {
         const user = this.props.middleware.state.auth.currentUser
         const data = { 
             uid : user.uid
@@ -79,26 +89,57 @@ class Container extends Component{
                         availableItems : response.data
                     })
                 }
+                callback()
             })
         })
     }
-    loadItems = (parent = null) => {
+    loadItems = (nextLoad,parent = null) => {
         let array = []
-        console.log(parent)
+        // console.log(parent)
         const items = this.state.availableItems.map(item => {
             // console.log(item)
             if(parent === item.parent || (!parent && item.parent === '---')){
                 return(
-                        <option key={item.parent+"@"+item.name} value={item.parent+"@"+item.name}>{item.name}
+                        <option 
+                            key={item.parent+"@"+item.name} 
+                            value={nextLoad+"@"+item.name+"@"+item.parent} 
+                            onClick={this.loadCategories}>
+                                {item.name}
                         </option>
                 )
             }
             if(item.name === '---')
                 return(
-                    <option value={item.name} key={item.parent+"@"+item.name}>{item.name}</option>
+                    <option 
+                        value={nextLoad+"@"+item.name+"@"+item.parent} 
+                        key={item.parent+"@"+item.name} 
+                        onClick={this.loadCategories}>
+                            {item.name}
+                    </option>
                 )
         })
         return items
+    }
+    loadCategories = (e) => {
+        console.log(e.target.value)
+        const nextLoad = e.target.value.split('@')[0]
+        const name = e.target.value.split('@')[1]
+        const parent = e.target.value.split('@')[2]
+        if(!parent)
+            this.setState({
+                [nextLoad] : ''
+            })
+        else this.setState({
+            [nextLoad] : (
+                <div>
+                    <select name={"categories@"+name} onChange={this.loadCategories}>
+                        {this.loadItems(name,parent)}
+                    </select>
+                    {this.state[name]}
+                </div>        
+            )
+        })
+        console.log(this.state)
     }
     render() {
        
