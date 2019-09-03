@@ -17,7 +17,6 @@ class App extends React.Component {
   state = {}
 
   componentWillMount(){
-  
     this.intialCallback = (action) => {
       console.log(action)
       this.setState({
@@ -43,9 +42,10 @@ class App extends React.Component {
 
             <AddDetails/>
 
-
+            <button onClick={this.firebase.signout}>Logout</button>
             <Services middleware={this.firebase}/>
-            <Route path="/users/add" component={User} />
+            <User middleware={this.firebase}/>
+            {/* <Route path="/users/add" component={User} /> */}
             <Route path="/catalogue/add" component={() => <Catelog middleware={this.firebase}/>} />
             </BrowserRouter>
           </div>

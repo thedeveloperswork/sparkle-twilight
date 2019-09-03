@@ -93,7 +93,7 @@ class privilegedAPI{
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
                 if(res.user_id !== request.body.uid)
-                    return response.status(404).send({
+                    return response.status(200).send({
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
                     })
@@ -107,28 +107,26 @@ class privilegedAPI{
                 })
             }).catch(err => {
                 console.log(err)
-                return response.status(500).send(err)
+                return response.status(200).send(err)
             })
         });
 
         app.post('/addUser',(request,response) => {
             //console.log(request)
             const token = request.baseUrl.toString().split('/')[2]
+            console.log(token)
             return admin.auth().verifyIdToken(token)
             .then(res => {
-                // console.log(res.user_id,request.body.uid)
+                console.log(res.user_id,request.body.uid)
                 if(res.user_id !== request.body.uid)
-                    return response.status(404).send({
-                        code : "auth/wrong-password",
-                        message : "The password is invalid or the user does not have a password."
-                    })
-                return firebase.firestore().collection('USERS').doc(request.body.username).set({
-                    role : "",
-                    uid : request.body.username,
+                    throw new Error('auth/wrong-password')
+                return firebase.firestore().collection('USERS').doc(request.body.phoneNumber).set({
+                    role : "USER",
+                    uid : request.body.phoneNumber,
                     email : request.body.email,
-                    displayName : request.body.name,
-                    phoneNumber : request.body.mobile,
-                    branch : request.body.branch
+                    displayName : request.body.displayName,
+                    phoneNumber : request.body.phoneNumber,
+                    parent : request.body.uid
                 },{merge:true})
             }).then(res => {
                 // console.log(res)
@@ -137,7 +135,14 @@ class privilegedAPI{
                 })
             }).catch(err => {
                 console.log(err)
-                return response.status(500).send(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }
+                return response.status(200).send(err)
             })
         });
 

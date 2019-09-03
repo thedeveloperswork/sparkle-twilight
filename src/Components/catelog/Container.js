@@ -94,7 +94,7 @@ class Container extends Component{
         })
     }
     loadItems = (nextLoad,parent = null) => {
-        let array = []
+        // let array = []
         // console.log(parent)
         const items = this.state.availableItems.map(item => {
             // console.log(item)
@@ -108,7 +108,6 @@ class Container extends Component{
                         </option>
                 )
             }
-            if(item.name === '---')
                 return(
                     <option 
                         value={nextLoad+"@"+item.name+"@"+item.parent} 

@@ -37,8 +37,8 @@ class Controller{
             // })
         });
     }
-    signout = (callback) => {
-        
+    signout = () => {
+        this.state.auth.signOut();
     }
 
     intialiseApp = (JSONConfig,callback) => {

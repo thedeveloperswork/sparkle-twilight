@@ -49,5 +49,22 @@ class Middleware{
             })
         })
     }
+
+    addUser = (data,callback) => {
+        this.state.auth.currentUser.getIdToken().then(token => {
+            data.uid = this.state.auth.currentUser.uid
+            Axios.post(this.serverURL+'/api/v1/'+token+'/addUser',data)
+            .then(res => {
+                console.log(res)
+                callback(res)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
+        }).catch(err => {})
+    }
 }
 export default Middleware
