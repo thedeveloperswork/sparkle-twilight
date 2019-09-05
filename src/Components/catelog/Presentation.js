@@ -12,9 +12,12 @@ class Presentation extends React.Component {
                     <label>Name of the Product</label>
                     <input type="text" name="productName" onChange={this.props.update} placeholder="cutting"/><br/>
                     <label>Category of Product</label>
-                    {this.props.rootItems}<br/>
+                    <select defaultValue="" name="parent" onChange={this.props.loadCategories}>
+                            {this.props.items}
+                    </select>
+                    <br/>
                     <label>Description of Product</label>
-                    <textarea type="text" name="desciption" onChange={this.props.update} placeholder="enter the description"/><br/>
+                    <textarea type="text" name="description" onChange={this.props.update} placeholder="enter the description"/><br/>
                     <label>Price</label>
                     <input type="text" name="price" onChange={this.props.update} placeholder="enter the price"/><br/>
                     <button nam="submit" onClick={this.props.submit} >Submit</button>

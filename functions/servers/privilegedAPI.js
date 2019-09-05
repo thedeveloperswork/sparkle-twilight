@@ -14,15 +14,16 @@ class privilegedAPI{
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
                 if(res.user_id !== request.body.uid)
-                    return response.status(404).send({
-                        code : "auth/wrong-password",
-                        message : "The password is invalid or the user does not have a password."
-                    })
-                return firebase.firestore().collection('CATALOGUE_ITEMS').doc().set({
+                    throw new Error('auth/wrong-password')
+                const ref = firebase.firestore().collection('CATALOGUE_ITEMS').doc()
+                const id = ref.id
+                console.log(id,request.body)
+                return ref.set({
                     name : request.body.name,
                     price : request.body.price,
                     parent : request.body.parent,
-                    description : request.body.description
+                    description : request.body.description,
+                    id : id
                 })
             }).then(res => {
                 // console.log(res)
@@ -31,7 +32,14 @@ class privilegedAPI{
                 })
             }).catch(err => {
                 console.log(err)
-                return response.status(500).send(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }
+                return response.status(200).send(err)
             })
         });
 
@@ -42,10 +50,7 @@ class privilegedAPI{
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
                 if(res.user_id !== request.body.uid)
-                    return response.status(404).send({
-                        code : "auth/wrong-password",
-                        message : "The password is invalid or the user does not have a password."
-                    })
+                    throw new Error('auth/wrong-password')
                 return firebase.firestore().collection('CATALOGUE_ITEMS').doc(request.body.id).set({
                     name : request.body.name,
                     price : request.body.price,
@@ -59,7 +64,14 @@ class privilegedAPI{
                 })
             }).catch(err => {
                 console.log(err)
-                return response.status(500).send(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }
+                return response.status(200).send(err)
             })
         });
 
@@ -70,10 +82,7 @@ class privilegedAPI{
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
                 if(res.user_id !== request.body.uid)
-                    return response.status(404).send({
-                        code : "auth/wrong-password",
-                        message : "The password is invalid or the user does not have a password."
-                    })
+                    throw new Error('auth/wrong-password')
                 return firebase.firestore().collection('CATALOGUE_ITEMS').doc(request.body.id).delete()
             }).then(res => {
                 // console.log(res)
@@ -82,7 +91,14 @@ class privilegedAPI{
                 })
             }).catch(err => {
                 console.log(err)
-                return response.status(500).send(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }
+                return response.status(200).send(err)
             })
         });
 
@@ -93,10 +109,7 @@ class privilegedAPI{
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
                 if(res.user_id !== request.body.uid)
-                    return response.status(200).send({
-                        code : "auth/wrong-password",
-                        message : "The password is invalid or the user does not have a password."
-                    })
+                    throw new Error('auth/wrong-password')
                 return firebase.firestore().collection('USERS').doc(request.body.username).set({
                     role : request.body.role
                 },{merge:true})
@@ -107,6 +120,13 @@ class privilegedAPI{
                 })
             }).catch(err => {
                 console.log(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }
                 return response.status(200).send(err)
             })
         });
@@ -151,11 +171,8 @@ class privilegedAPI{
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)
-                    if (res.user_id !== request.body.uid)
-                        return response.status(404).send({
-                            code: "auth/wrong-password",
-                            message: "The password is invalid or the user does not have a password."
-                        })
+                    if(res.user_id !== request.body.uid)
+                        throw new Error('auth/wrong-password')
                     return firebase.database().ref('/cart/' + request.body.username + '/' + request.body.id).set({
                         name : request.body.name,
                         quantity : request.body.quantity
@@ -167,7 +184,14 @@ class privilegedAPI{
                     })
                 }).catch(err => {
                     console.log(err)
-                    return response.status(500).send(err)
+                    if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                        // console.log('user id wrong')
+                        return response.status(200).send({
+                            code : "auth/wrong-password",
+                            message : "The password is invalid or the user does not have a password."
+                        })
+                    }
+                    return response.status(200).send(err)
                 })
         });
 
@@ -176,11 +200,8 @@ class privilegedAPI{
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)
-                    if (res.user_id !== request.body.uid)
-                        return response.status(404).send({
-                            code: "auth/wrong-password",
-                            message: "The password is invalid or the user does not have a password."
-                        })
+                    if(res.user_id !== request.body.uid)
+                        throw new Error('auth/wrong-password')
                     return firebase.database().ref('/cart/' + request.body.username + '/' + request.body.id).remove()
                 }).then(res => {
                     // console.log(res)
@@ -189,7 +210,14 @@ class privilegedAPI{
                     })
                 }).catch(err => {
                     console.log(err)
-                    return response.status(500).send(err)
+                    if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                        // console.log('user id wrong')
+                        return response.status(200).send({
+                            code : "auth/wrong-password",
+                            message : "The password is invalid or the user does not have a password."
+                        })
+                    }
+                    return response.status(200).send(err)
                 })
         });
 
@@ -198,11 +226,8 @@ class privilegedAPI{
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)
-                    if (res.user_id !== request.body.uid)
-                        return response.status(404).send({
-                            code: "auth/wrong-password",
-                            message: "The password is invalid or the user does not have a password."
-                        })
+                    if(res.user_id !== request.body.uid)
+                        throw new Error('auth/wrong-password')
                     return firebase.database().ref('/cart/' + request.body.username + '/' + request.body.id).update({
                         name: request.body.name,
                         quantity: request.body.quantity
@@ -214,7 +239,14 @@ class privilegedAPI{
                     })
                 }).catch(err => {
                     console.log(err)
-                    return response.status(500).send(err)
+                    if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                        // console.log('user id wrong')
+                        return response.status(200).send({
+                            code : "auth/wrong-password",
+                            message : "The password is invalid or the user does not have a password."
+                        })
+                    }
+                    return response.status(200).send(err)
                 })
         });
 
@@ -223,11 +255,8 @@ class privilegedAPI{
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)
-                    if (res.user_id !== request.body.uid)
-                        return response.status(404).send({
-                            code: "auth/wrong-password",
-                            message: "The password is invalid or the user does not have a password."
-                        })
+                    if(res.user_id !== request.body.uid)
+                        throw new Error('auth/wrong-password')
                     return firebase.firestore().collection('TRANSACTIONS').doc(request.body.username).set({
                         operator : request.body.uid,
                         items : request.body.items,
@@ -243,7 +272,14 @@ class privilegedAPI{
                     })
                 }).catch(err => {
                     console.log(err)
-                    return response.status(500).send(err)
+                    if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                        // console.log('user id wrong')
+                        return response.status(200).send({
+                            code : "auth/wrong-password",
+                            message : "The password is invalid or the user does not have a password."
+                        })
+                    }
+                    return response.status(200).send(err)
                 })
         });
     }

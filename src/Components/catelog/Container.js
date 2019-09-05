@@ -2,30 +2,26 @@ import React, {Component } from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
     state = {
-        availableItems : [],
-        rootItems : '',
     }
     componentDidMount = () => {
-        this.getServices(() => {
-            this.setState({
-                rootItems : (
-                    <div>
-                        <select name="categories" onChange={this.loadCategories}>
-                            {this.loadItems('roots')}
-                        </select>
-                        {this.state.roots}
-                    </div>        
-                )
-            })
-        })
+        this.getItems()
     }
     submit = (e) => {
         e.preventDefault();
         console.log(this.state)
+        const data = {
+            name : this.state.productName,
+            price : this.state.price,
+            parent : this.state.parent,
+            description : this.state.description 
+        }
+        this.props.middleware.createItem(data,(response) => {
+            console.log(response)
+        })
     }
     validate = (e) =>{
         if(e.name==='productName'){
-            let reg=/^[A-z]{1}[A-z0-9]{5,}/
+            let reg= /^[A-z0-9\s_.]{3,}/
             if(!e.value.match(reg)){
                 this.setState({
                     error : 'enter the name correctly'
@@ -72,7 +68,7 @@ class Container extends Component{
         })
        
     }
-    getServices = (callback = null) => {
+    getItems = () => {
         const user = this.props.middleware.state.auth.currentUser
         const data = { 
             uid : user.uid
@@ -83,73 +79,70 @@ class Container extends Component{
             this.props.middleware.getItems(data,(response) => {
                 if(!response.code && response.data){
                     response.data.push({
-                        name : "---"
+                        name : ""
                     })
                     scope.setState({
                         availableItems : response.data
                     })
                 }
-                callback()
+                this.setState({
+                    items : this.loadItems(0,'')
+                })
             })
         })
     }
-    loadItems = (nextLoad,parent = null) => {
+
+    categorieItems = {}
+    loadItems = (nextLoad,parent = "") => {
         // let array = []
-        // console.log(parent)
-        const items = this.state.availableItems.map(item => {
+        if(parent === ""){
+            this.categorieItems = [
+            <option
+                value=""
+                key = "None"
+                onClick={this.loadCategories}>
+                    None
+            </option>
+            ]
+        }
+        let str = ""
+        for(let i=0;i<nextLoad;i++)
+            str += " - "
+        this.state.availableItems.filter(item => item.parent === parent).map(item => {
             // console.log(item)
-            if(parent === item.parent || (!parent && item.parent === '---')){
-                return(
-                        <option 
-                            key={item.parent+"@"+item.name} 
-                            value={nextLoad+"@"+item.name+"@"+item.parent} 
-                            onClick={this.loadCategories}>
-                                {item.name}
-                        </option>
-                )
-            }
-                return(
+                console.log(item)
+                this.categorieItems.push(
                     <option 
-                        value={nextLoad+"@"+item.name+"@"+item.parent} 
-                        key={item.parent+"@"+item.name} 
+                        key={item.parent+"@"+item.id} 
+                        value={nextLoad+"@"+item.id+"@"+item.parent} 
                         onClick={this.loadCategories}>
-                            {item.name}
+                            {str + item.name}
                     </option>
                 )
+                this.loadItems(nextLoad+1,item.id)
+                // if(arr.length > 0)
+                //     this.categorieItems.push(arr)
+                return null
         })
-        return items
+        return this.categorieItems
     }
     loadCategories = (e) => {
         console.log(e.target.value)
-        const nextLoad = e.target.value.split('@')[0]
+        // const nextLoad = e.target.value.split('@')[0]
         const name = e.target.value.split('@')[1]
-        const parent = e.target.value.split('@')[2]
-        if(!parent)
-            this.setState({
-                [nextLoad] : ''
-            })
-        else this.setState({
-            [nextLoad] : (
-                <div>
-                    <select name={"categories@"+name} onChange={this.loadCategories}>
-                        {this.loadItems(name,parent)}
-                    </select>
-                    {this.state[name]}
-                </div>        
-            )
+        // const parent = e.target.value.split('@')[2]
+        this.setState({
+            [e.target.name] : name
         })
-        console.log(this.state)
+        console.log(name)
     }
-    render() {
-       
 
+    render() {  
         return(
-            
             <Presentation 
             {...this.state}
             submit = {this.submit}
-            update = {this.update} 
-            loadItems = {this.loadItems}
+            update = {this.update}
             loadCategories = {this.loadCategories}
             />
         );

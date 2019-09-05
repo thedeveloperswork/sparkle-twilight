@@ -21,6 +21,23 @@ class Middleware{
         this.signout = this.middleware.signout
     }
 
+    createItem = (data,callback) => {
+        this.state.auth.currentUser.getIdToken().then(token => {
+            data.uid = this.state.auth.currentUser.uid
+            Axios.post(this.serverURL+'/api/v1/'+token+'/createItem',data)
+            .then(res => {
+                console.log(res)
+                callback(res)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
+        }).catch(err => {})
+    }
+
     getServices = (data,callback) => {
         Axios.post(this.serverURL+'/api/v1/getServices',data)
         .then(res => {
