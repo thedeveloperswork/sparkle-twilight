@@ -27,14 +27,7 @@ class Container extends Component{
     loadItems = (nextLoad,parent = "") => {
         // let array = []
         if(parent === ""){
-            this.categorieItems = [
-            <option
-                value=""
-                key = "None"
-                onClick={this.loadCategories}>
-                    None
-            </option>
-            ]
+            this.categorieItems = []
         }
         let str = ""
         for(let i=0;i<nextLoad;i++)

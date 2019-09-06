@@ -50,9 +50,14 @@ class Controller{
         this.state.storage = this.state.firebase.storage();
         this.state.ready = true
         callback(this.state.ready)
+
+        let scope = this
         this.state.auth.onAuthStateChanged((user) => {
             if (user) {
-                callback(user);
+                this.state.firestore.collection('USERS').doc(this.state.auth.currentUser.uid).get().then(doc => {
+                    scope.state.user = doc.data()
+                    callback(user);
+                }).catch(err => console.log(err))
             } else {
             }
         });

@@ -2,11 +2,15 @@ import React, {Component} from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
     state = {
-        name : '' ,
-        MobileNo : '' ,
-        EmailId : '' ,
-        Description : '' ,
-        Address : '',
+        displayName : '' ,
+        phoneNumber : '' ,
+        email : '' ,
+        address : ''
+    }
+    componentDidMount = () => {
+        this.props.middleware.getUsers((response)=>{
+            console.log(response)
+        })
     }
     callback = (action) => {
         console.log(action)
@@ -39,6 +43,18 @@ class Container extends Component{
                 })
                 return false
             }
+
+            this.props.middleware.getUsers((response) => {
+                const users = response.data
+                for(let i in users){
+                    if(users[i].uid === e.value || users[i].phoneNumber === e.value){
+                        this.setState({
+                            error : "Uid already exists"
+                        })
+                        return false
+                    }
+                }
+            })
         }
         else if(e.name==='email'){
             let reg=/^\S+@\S+$/

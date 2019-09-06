@@ -2,6 +2,10 @@ import React, {Component } from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
     state = {
+        parent : "",
+        productName : "",
+        price : "",
+        description: ""
     }
     componentDidMount = () => {
         this.getItems()
@@ -16,7 +20,16 @@ class Container extends Component{
             description : this.state.description 
         }
         this.props.middleware.createItem(data,(response) => {
-            console.log(response)
+            // console.log(response)
+            if(!response.code){
+                this.setState({
+                    parent : "",
+                    productName : "",
+                    price : "",
+                    description: ""
+                })
+                this.getItems()
+            }
         })
     }
     validate = (e) =>{
@@ -92,7 +105,7 @@ class Container extends Component{
             this.categorieItems = [
             <option
                 value=""
-                key = "None"
+                key = "NONE"
                 onClick={this.loadCategories}>
                     None
             </option>

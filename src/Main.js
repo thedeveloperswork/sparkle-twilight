@@ -51,7 +51,7 @@ class App extends React.Component {
             <BrowserRouter className="App">
               <Switch>
                 <Route exact path="/" component={() => <Login middleware={this.firebase}/>} />
-                <Redirect from="**" to="/"/>
+                {/* <Redirect from="**" to="/"/> */}
               </Switch>
             </BrowserRouter>
           </div>

@@ -11,29 +11,33 @@ class closedAPI{
             .then(res => {
                 //console.log(res)
                 if(!res.exists)
-                    return response.status(200).send({
-                        code : 'no-user',
-                        message : 'no data found for the user'
-                    })
+                    throw new Error('auth/no-user')
+
                 const role = res.data().role
-                if(!role){
-                    return response.status(200).send({
-                        code : 'no-role',
-                        message : 'no data found for the role'
-                    })
-                }
+                if(!role)
+                    throw new Error('auth/no-role')
                 return admin.firestore().collection('SERVICES').doc(role).get()
             }).then(res => {
                 if(!res.exists)
-                    return response.status(200).send({
-                        code : 'no-role',
-                        message : 'no data found for the role'
-                    })
+                    throw new Error('auth/no-user')
                 //console.log(res.data())
                 return response.status(200).send(res.data())
             }).catch(err => {
                 console.log(err)
-                response.status(200).send(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/no-user'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/no-user",
+                        message : "no user found with the specific user id"
+                    })
+                }else if(err.toString().split('\n')[0] === 'Error: auth/no-role'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/no-role",
+                        message : "no role found with the specific role id"
+                    })
+                }
+                return response.status(200).send(err)
             })
         });
 
@@ -41,15 +45,12 @@ class closedAPI{
             //console.log(request)
             const uid = request.body.uid
             const token = request.body.token
-            console.log(request.body)
+            // console.log(request.body)
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
-                if(res.user_id !== uid)
-                    return response.status(200).send({
-                        code : "auth/wrong-password",
-                        message : "The password is invalid or the user does not have a password."
-                    })
+                if(res.user_id !== request.body.uid)
+                    throw new Error('auth/wrong-password')
                 return firebase.firestore().collection('CATALOGUE_ITEMS').get()
             }).then(res => {
                 const result = res.docs.map(doc => {
@@ -58,6 +59,43 @@ class closedAPI{
                 return response.send(result)
             }).catch(err => {
                 // console.log(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }
+                return response.status(200).send(err)
+            })
+            
+        });
+
+        app.post('/getUsers',(request,response)=>{
+            //console.log(request)
+            const uid = request.body.uid
+            const token = request.body.token
+            // console.log(request.body)
+            return admin.auth().verifyIdToken(token)
+            .then(res => {
+                // console.log(res.user_id,request.body.uid)
+                if(res.user_id !== uid)
+                    throw new Error('auth/wrong-password')
+                return firebase.firestore().collection('USERS').get()
+            }).then(res => {
+                const result = res.docs.map(doc => {
+                    return doc.data()
+                });
+                return response.send(result)
+            }).catch(err => {
+                // console.log(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }
                 return response.status(200).send(err)
             })
             

@@ -69,6 +69,36 @@ class Middleware{
         })
     }
 
+    getUsers = (callback) => {
+        this.state.auth.currentUser.getIdToken().then(token => {
+            let data = {
+                uid : this.state.auth.currentUser.uid,
+                token : token
+            }
+            Axios.post(this.serverURL+'/api/v1/getUsers',data)
+            .then(res => {
+                console.log(res.data)
+                res.data = res.data.filter(element => {
+                    if(this.state.user.role === "OPERATOR"){
+                        return element.role !== "ADMIN"
+                    }else if(this.state.user.role === "ADMIN"){
+                        return true
+                    }
+                    return false
+                })
+                callback(res)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+
     getItems = (callback) => {
         // console.log(data)
         // console.log(callback)
