@@ -7,19 +7,17 @@ class Presentation extends React.Component {
               <form onSubmit={this.props.submit}>
                 {this.props.error}
                 <div>
-                    <h2>Catalog page</h2>
-                    <h3>Add product</h3>
                     <label>Name of the Product</label>
-                    <input type="text" name="productName" onChange={this.props.update} placeholder="cutting"/><br/>
+                    <input type="text" name="productName" onChange={this.props.update} placeholder="HAIR DYE"/><br/>
                     <label>Category of Product</label>
                     <select defaultValue="" name="parent" onChange={this.props.loadCategories}>
                             {this.props.items}
                     </select>
                     <br/>
                     <label>Description of Product</label>
-                    <textarea type="text" name="description" onChange={this.props.update} placeholder="enter the description"/><br/>
+                    <textarea type="text" name="description" onChange={this.props.update} placeholder="BRIEF INFORMATION ABOUT THE PRODUCT"/><br/>
                     <label>Price</label>
-                    <input type="text" name="price" onChange={this.props.update} placeholder="enter the price"/><br/>
+                    <input type="text" name="price" onChange={this.props.update} placeholder="999"/><br/>
                     <button nam="submit" onClick={this.props.submit} >Submit</button>
 
                 </div>

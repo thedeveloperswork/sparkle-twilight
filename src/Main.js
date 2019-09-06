@@ -1,16 +1,15 @@
 import React from 'react';
-import {BrowserRouter,Route,Switch} from 'react-router-dom'
+import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom'
 
 import Firebase from './Middleware'
 
 import Login from './Components/signin';
-import Catalog from './Components/Catalog';
-import ForgotPassword from './Components/forgotPassword';
-import AddCustomer from './Components/customerRegistration';
-import AddDetails from './Components/customerDetail';
+// import ForgotPassword from './Components/forgotPassword';
+// import AddCustomer from './Components/customerRegistration';
+// import AddDetails from './Components/customerDetail';
 import Services from './Components/services';
-import User from './Components/User/Add';
-import Catelog from './Components/catelog'
+import Users from './Components/Users';
+import Catalogue from './Components/Catalogue'
 
 
 class App extends React.Component {
@@ -18,35 +17,31 @@ class App extends React.Component {
 
   componentWillMount(){
     this.intialCallback = (action) => {
-      console.log(action)
+      console.log(action.uid)
       this.setState({
-        action : action
+        uid : action.uid
       })
     }
     this.firebase = new Firebase()
     this.firebase.getFirebaseConfig(this.intialCallback)
-    console.log(this.firebase)
+    // console.log(this.firebase)
   }
+
   render(){
     if(!this.firebase.state.auth)
       return(
-        <div>
+        <h1 align="center">
           loading...
-        </div>
+        </h1>
       )
     else if(this.firebase.state.auth.currentUser)
       return (
         <div>
            <BrowserRouter className="App">
-            <AddCustomer/>
-
-            <AddDetails/>
-
-            <button onClick={this.firebase.signout}>Logout</button>
+            <a href="/"><button onClick={this.firebase.signout}>Logout</button></a>
             <Services middleware={this.firebase}/>
-            <User middleware={this.firebase}/>
-            {/* <Route path="/users/add" component={User} /> */}
-            <Route path="/catalogue/add" component={() => <Catelog middleware={this.firebase}/>} />
+            <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
+            <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
             </BrowserRouter>
           </div>
       )
@@ -56,10 +51,7 @@ class App extends React.Component {
             <BrowserRouter className="App">
               <Switch>
                 <Route exact path="/" component={() => <Login middleware={this.firebase}/>} />
-                <Route path="/forgotPassword" component={ForgotPassword} />
-                <Route path="/catalog" component={Catalog} />
-                <Route path="/User" component={User} />
-                
+                <Redirect from="**" to="/"/>
               </Switch>
             </BrowserRouter>
           </div>

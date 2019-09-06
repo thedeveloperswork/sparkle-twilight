@@ -69,25 +69,18 @@ class Container extends Component{
        
     }
     getItems = () => {
-        const user = this.props.middleware.state.auth.currentUser
-        const data = { 
-            uid : user.uid
-        }
         let scope = this
-        user.getIdToken(true).then(idToken => {
-            data.token = idToken
-            this.props.middleware.getItems(data,(response) => {
-                if(!response.code && response.data){
-                    response.data.push({
-                        name : ""
-                    })
-                    scope.setState({
-                        availableItems : response.data
-                    })
-                }
-                this.setState({
-                    items : this.loadItems(0,'')
+        this.props.middleware.getItems((response) => {
+            if(!response.code && response.data){
+                response.data.push({
+                    name : ""
                 })
+                scope.setState({
+                    availableItems : response.data
+                })
+            }
+            this.setState({
+                items : this.loadItems(0,'')
             })
         })
     }

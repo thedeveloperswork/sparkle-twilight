@@ -38,6 +38,23 @@ class Middleware{
         }).catch(err => {})
     }
 
+    removeItem = (data,callback) => {
+        this.state.auth.currentUser.getIdToken().then(token => {
+            data.uid = this.state.auth.currentUser.uid
+            Axios.post(this.serverURL+'/api/v1/'+token+'/removeItem',data)
+            .then(res => {
+                console.log(res)
+                callback(res)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
+        }).catch(err => {})
+    }
+
     getServices = (data,callback) => {
         Axios.post(this.serverURL+'/api/v1/getServices',data)
         .then(res => {
@@ -52,18 +69,27 @@ class Middleware{
         })
     }
 
-    getItems = (data,callback) => {
+    getItems = (callback) => {
         // console.log(data)
-        Axios.post(this.serverURL+'/api/v1/getItems',data)
-        .then(res => {
-            console.log(res)
-            callback(res)
+        // console.log(callback)
+        this.state.auth.currentUser.getIdToken().then(token => {
+            let data = {
+                uid : this.state.auth.currentUser.uid,
+                token : token
+            }
+            Axios.post(this.serverURL+'/api/v1/getItems',data)
+            .then(res => {
+                console.log(res)
+                callback(res)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
         }).catch(err => {
             console.log(err)
-            callback({
-                code : 'crashed',
-                message : 'Problem with something'
-            })
         })
     }
 
