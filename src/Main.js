@@ -1,5 +1,5 @@
 import React from 'react';
-import {BrowserRouter,Route,Switch} from 'react-router-dom';
+import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom';
 
 
 import Firebase from './Middleware';
@@ -41,26 +41,31 @@ class App extends React.Component {
       )
     else if(this.firebase.state.auth.currentUser)
       return (
-        <div>
-           <BrowserRouter className="App">
-            <Navbar middleware={this.firebase}/>
-            <Switch>
-              <Route path="/logout" Component={this.firebase.signout}/>
-              <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
-              <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
-            </Switch>
-          </BrowserRouter>
-        </div>
+        <BrowserRouter className="App">
+          <Navbar middleware={this.firebase}/>
+          
+          <Route path="/users/add" component={() => <Users middleware={this.firebase}/>} />
+          <Switch className="container">
+            <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
+            <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
+          </Switch>
+          <Redirect from="/logout" to="/"/>
+          {/* <Redirect from="/login" to="/"/> */}
+        </BrowserRouter>
       )
+    else if(this.firebase.state.auth)
+        return (<BrowserRouter className="App">
+        <Navbar middleware={this.firebase}/>
+      </BrowserRouter>)
     else
         return(
           <div>
             <BrowserRouter className="App">
+              <Navbar middleware={this.firebase}/>
               <Switch>
-                <Navbar middleware={this.firebase}/>
-                <Route exact path="/login" component={() => <Login middleware={this.firebase}/>} />
-                {/* <Redirect from="**" to="/"/> */}
+                <Route exact path="/" component={() => <Login middleware={this.firebase}/>} />
               </Switch>
+              <Redirect from="/login" to="/"/>
             </BrowserRouter>
           </div>
         )

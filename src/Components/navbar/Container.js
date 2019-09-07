@@ -14,7 +14,7 @@ class Container extends Component{
                     if(!action.code){
                         this.setState({
                             status : (
-                                <li>
+                                <li onClick={this.props.middleware.signout}>
                                     <Link to="/logout">
                                         LOGOUT <span className="glyphicon glyphicon-log-out"/>
                                     </Link>
