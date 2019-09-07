@@ -22,7 +22,6 @@ class Container extends Component{
     heads = (i) => {
         return this.state.services[i].map(l => {
             return(
-                
                     <li key={l} ><Link  to={"/"+i.toLowerCase()+"/"+l.toLowerCase()}>
                         {l}
                 </Link>

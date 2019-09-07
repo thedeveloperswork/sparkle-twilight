@@ -7,7 +7,7 @@ import Login from './Components/signin';
 // import ForgotPassword from './Components/forgotPassword';
 // import AddCustomer from './Components/customerRegistration';
 // import AddDetails from './Components/customerDetail';
-import Services from './Components/services';
+import Services from './Components/navbar';
 import Users from './Components/Users';
 import Catalogue from './Components/Catalogue'
 
