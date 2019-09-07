@@ -1,56 +1,86 @@
 import React, {Component } from 'react';
 import Presentation from './Presentation';
-import {Link} from 'react-router-dom';
+import {Link,NavLink} from 'react-router-dom';
 class Container extends Component{
-    response = (action) => {
-        
-        if(!action.code){
-            this.setState({
-                services : action.data
-            })
-        }
-    }
+
     state = {
         services : []
     }
     componentDidMount = () => {
-        const uid = this.props.middleware.state.auth.currentUser.uid
-       
-        this.props.middleware.getServices({uid : uid},this.response)
+        if(this.props.middleware.state)
+            if(this.props.middleware.state.user){
+                this.props.middleware.getServices((action) => {
+                    // console.log(action)
+                    if(!action.code){
+                        this.setState({
+                            status : (
+                                <li>
+                                    <Link to="/logout">
+                                        LOGOUT <span className="glyphicon glyphicon-log-out"/>
+                                    </Link>
+                                </li>
+                            )
+                        })
+                        action.data['CHANGE PASSWORD'] = []
+                        this.createNav(action.data)
+                    }
+                })
+            }else{
+                this.setState({
+                    status : (
+                        <li>
+                            <Link to="/login">
+                                <span className="glyphicon glyphicon-log-in"/> LOGIN
+                            </Link>
+                        </li>
+                    )
+                })
+                const services = {}
+                this.createNav(services)
+            }
         
     }
-    heads = (i) => {
-        return this.state.services[i].map(l => {
-            return(
-                    <li key={l} ><Link  to={"/"+i.toLowerCase()+"/"+l.toLowerCase()}>
-                        {l}
-                </Link>
-                    </li>
-            )
-        })
-    }
-    services = () => {
-        const servArrays = []
-        for(let i in this.state.services)
-            servArrays.push(i)
-        const li = servArrays.map(l => {
+    heads = (services,service) => {
+        return services[service].map(l => {
             return(
                 <li key={l}>
-                    <Link to={"/"+l.toLowerCase()}>{l}</Link>
-                    <ul>{this.heads(l)}</ul>
+                    <NavLink to={"/"+service.toLowerCase()+"/"+l.toLowerCase()}>
+                        {l}
+                    </NavLink>
                 </li>
             )
         })
-        return(
-            <ul>
-                {li}
-            </ul>
-        )
+    }
+    createNav = (services = null) => {
+
+        const servArrays = []
+        for(let i in services){
+            servArrays.push(i)
+        }
+        const li = servArrays.map(l => {
+            if(services[l].length > 0)
+                return(
+                    <li key={l}>
+                        <Link 
+                            className="dropdown-toggle" data-toggle="dropdown" 
+                        to={"/"+l.toLowerCase()}>{l}</Link>
+                        <ul className="dropdown-menu">{this.heads(services,l)}</ul>
+                    </li>
+                )
+            return(
+                <li key={l}>
+                    <NavLink to={"/"+l.toLowerCase()}>{l}</NavLink>
+                </li>
+            )
+        })
+        this.setState({
+            nav : li
+        })
     }
     render() {
         return(
             <Presentation
-                services = {this.services}
+                {...this.state}
             />
         );
     }

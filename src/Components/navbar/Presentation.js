@@ -1,29 +1,28 @@
 import React from 'react';
-// import {Link} from 'react-router-dom'
+import {NavLink,BrowserRouter,Link} from 'react-router-dom'
 
 class Presentation extends React.Component {
     
     render(){
         return (
-          <div>
-            <nav className="navbar navbar-inverse">
+          <BrowserRouter>
+            <nav className="navbar navbar-inverse #ff25a2">
               <div className="container-fluid">
                 <div className="navbar-header">
-                  <a className="navbar-brand" href="#">WebSiteName</a>
+                  <Link className="navbar-brand" to="/">SPARKLE TWILIGHT</Link>
                 </div>
                 <ul className="nav navbar-nav">
-                  <li className="active"><a href="#">Home</a></li>
-                  <li><a href="#">Page 1</a></li>
-                  <li><a href="#">Page 2</a></li>
+                  <li className="active"><NavLink to="/">HOME</NavLink></li>
+                  {this.props.nav}
                 </ul>
                 <ul className="nav navbar-nav navbar-right">
-                  <li><a href="#"><span className="glyphicon glyphicon-user"></span> Sign Up</a></li>
-                  <li><a href="#"><span className="glyphicon glyphicon-log-in"></span> Login</a></li>
+                  {this.props.status}
+                  {/* <li><a href="#"><span className="glyphicon glyphicon-user"></span>Sign Up</a></li>
+                  <li><a href="#"><span className="glyphicon glyphicon-log-in"></span>Login</a></li> */}
                 </ul>
               </div>
             </nav>
-            {this.props.services()}
-          </div>
+          </BrowserRouter>
         )
     }
 }

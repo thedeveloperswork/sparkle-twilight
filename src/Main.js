@@ -1,13 +1,14 @@
 import React from 'react';
-import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom'
+import {BrowserRouter,Route,Switch} from 'react-router-dom';
 
-import Firebase from './Middleware'
+
+import Firebase from './Middleware';
+import Navbar from './Components/Navbar';
 
 import Login from './Components/signin';
 // import ForgotPassword from './Components/forgotPassword';
 // import AddCustomer from './Components/customerRegistration';
 // import AddDetails from './Components/customerDetail';
-import Services from './Components/navbar';
 import Users from './Components/Users';
 import Catalogue from './Components/Catalogue'
 
@@ -15,16 +16,20 @@ import Catalogue from './Components/Catalogue'
 class App extends React.Component {
   state = {}
 
-  componentWillMount(){
+  constructor(props){
+    super(props);
+    
+    this.firebase = new Firebase()
+  }
+
+  componentDidMount = () => {
     this.intialCallback = (action) => {
-      console.log(action.uid)
+      console.log(action)
       this.setState({
         uid : action.uid
       })
     }
-    this.firebase = new Firebase()
     this.firebase.getFirebaseConfig(this.intialCallback)
-    // console.log(this.firebase)
   }
 
   render(){
@@ -38,19 +43,22 @@ class App extends React.Component {
       return (
         <div>
            <BrowserRouter className="App">
-            <a href="/"><button onClick={this.firebase.signout}>Logout</button></a>
-            <Services middleware={this.firebase}/>
-            <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
-            <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
-            </BrowserRouter>
-          </div>
+            <Navbar middleware={this.firebase}/>
+            <Switch>
+              <Route path="/logout" Component={this.firebase.signout}/>
+              <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
+              <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
+            </Switch>
+          </BrowserRouter>
+        </div>
       )
     else
         return(
           <div>
             <BrowserRouter className="App">
               <Switch>
-                <Route exact path="/" component={() => <Login middleware={this.firebase}/>} />
+                <Navbar middleware={this.firebase}/>
+                <Route exact path="/login" component={() => <Login middleware={this.firebase}/>} />
                 {/* <Redirect from="**" to="/"/> */}
               </Switch>
             </BrowserRouter>

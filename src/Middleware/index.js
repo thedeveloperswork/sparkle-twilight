@@ -55,10 +55,13 @@ class Middleware{
         }).catch(err => {})
     }
 
-    getServices = (data,callback) => {
+    getServices = (callback) => {
+        const data = {
+            uid : this.state.user.uid
+        }
         Axios.post(this.serverURL+'/api/v1/getServices',data)
         .then(res => {
-            console.log(res)
+            // console.log(res)
             callback(res)
         }).catch(err => {
             console.log(err)
