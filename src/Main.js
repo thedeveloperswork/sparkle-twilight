@@ -6,11 +6,12 @@ import Firebase from './Middleware';
 import Navbar from './Components/Navbar';
 
 import Login from './Components/signin';
-// import ForgotPassword from './Components/forgotPassword';
+import ChangePassword from './Components/ChangePassword';
 // import AddCustomer from './Components/customerRegistration';
 // import AddDetails from './Components/customerDetail';
 import Users from './Components/Users';
 import Catalogue from './Components/Catalogue'
+import Home from './Components/Home'
 
 
 class App extends React.Component {
@@ -23,13 +24,15 @@ class App extends React.Component {
   }
 
   componentDidMount = () => {
-    this.intialCallback = (action) => {
-      console.log(action)
+
+    this.firebase.getFirebaseConfig((response) => {
       this.setState({
-        uid : action.uid
+        response : response
       })
-    }
-    this.firebase.getFirebaseConfig(this.intialCallback)
+    })
+  }
+  componentDidUpdate = () => {
+    console.log(this.state)
   }
 
   render(){
@@ -43,13 +46,13 @@ class App extends React.Component {
       return (
         <BrowserRouter className="App">
           <Navbar middleware={this.firebase}/>
-          
-          <Route path="/users/add" component={() => <Users middleware={this.firebase}/>} />
-          <Switch className="container">
+          <Switch>
+            <Route exact path="/" component={() => <Home/>} />
             <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
             <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
+            <Route path="/change-password" component={() => <ChangePassword middleware={this.firebase}/>} />
           </Switch>
-          <Redirect from="/logout" to="/"/>
+          
           <Redirect from="/login" to="/"/>
         </BrowserRouter>
       )
@@ -59,9 +62,9 @@ class App extends React.Component {
             <BrowserRouter className="App">
               <Navbar/>
               <Switch>
-                <Route exact path="/login" component={() => <Login middleware={this.firebase}/>} />
+                <Route exact path="/" component={() => <Home/>} />
+                <Route path="/login" component={() => <Login middleware={this.firebase}/>} />
               </Switch>
-              <Redirect from="/login" to="/"/>
             </BrowserRouter>
           </div>
         )

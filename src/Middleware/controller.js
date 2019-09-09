@@ -40,6 +40,19 @@ class Controller{
     signout = () => {
         this.state.auth.signOut();
     }
+    changePassword = (data,callback) => {
+        const user = this.state.user
+        if(user.uid !== this.state.auth.currentUser.uid){
+            return this.signout()
+        }
+        return user.updatePassword(data.password).then(res => {
+            console.log(res)
+            return callback(res)
+        }).catch(err => {
+            console.log(err)
+            return callback(err)
+        })
+    }
 
     intialiseApp = (JSONConfig,callback) => {
         console.log(JSONConfig)
@@ -60,6 +73,7 @@ class Controller{
                     callback(user);
                 }).catch(err => console.log(err))
             } else {
+                callback(user);
             }
         });
     }

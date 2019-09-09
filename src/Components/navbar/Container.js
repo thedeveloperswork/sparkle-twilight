@@ -18,7 +18,7 @@ class Container extends Component{
                             status : (
                                 <li onClick={this.props.middleware.signout}>
                                     <Link to="/logout">
-                                        LOGOUT <span className="glyphicon glyphicon-log-out"/>
+                                        LOGOUT, {this.props.middleware.state.user.displayName} <span className="glyphicon glyphicon-log-out"/>
                                     </Link>
                                 </li>
                             )
@@ -47,7 +47,7 @@ class Container extends Component{
         return services[service].map(l => {
             return(
                 <li key={l}>
-                    <NavLink to={"/"+service.toLowerCase()+"/"+l.toLowerCase()}>
+                    <NavLink to={"/"+service.toLowerCase().split(' ').join("-")+"/"+l.toLowerCase().split(' ').join("-")}>
                         {l}
                     </NavLink>
                 </li>
@@ -66,13 +66,13 @@ class Container extends Component{
                     <li key={l}>
                         <Link 
                             className="dropdown-toggle" data-toggle="dropdown" 
-                        to={"/"+l.toLowerCase()}>{l}</Link>
+                        to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</Link>
                         <ul className="dropdown-menu">{this.heads(services,l)}</ul>
                     </li>
                 )
             return(
                 <li key={l}>
-                    <NavLink to={"/"+l.toLowerCase()}>{l}</NavLink>
+                    <NavLink to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</NavLink>
                 </li>
             )
         })
