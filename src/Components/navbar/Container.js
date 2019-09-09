@@ -7,10 +7,12 @@ class Container extends Component{
         services : []
     }
     componentDidMount = () => {
+        if(this.props.middleware){
         if(this.props.middleware.state)
             if(this.props.middleware.state.user){
+                console.log(this.props.middleware)
                 this.props.middleware.getServices((action) => {
-                    // console.log(action)
+                    console.log(action)
                     if(!action.code){
                         this.setState({
                             status : (
@@ -25,19 +27,20 @@ class Container extends Component{
                         this.createNav(action.data)
                     }
                 })
-            }else{
-                this.setState({
-                    status : (
-                        <li>
-                            <Link to="/login">
-                                <span className="glyphicon glyphicon-log-in"/> LOGIN
-                            </Link>
-                        </li>
-                    )
-                })
-                const services = {}
-                this.createNav(services)
             }
+        }else{
+            this.setState({
+                status : (
+                    <li>
+                        <Link to="/login">
+                            <span className="glyphicon glyphicon-log-in"/> LOGIN
+                        </Link>
+                    </li>
+                )
+            })
+            const services = {}
+            this.createNav(services)
+        }
         
     }
     heads = (services,service) => {

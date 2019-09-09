@@ -50,20 +50,16 @@ class App extends React.Component {
             <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
           </Switch>
           <Redirect from="/logout" to="/"/>
-          {/* <Redirect from="/login" to="/"/> */}
+          <Redirect from="/login" to="/"/>
         </BrowserRouter>
       )
-    else if(this.firebase.state.auth)
-        return (<BrowserRouter className="App">
-        <Navbar middleware={this.firebase}/>
-      </BrowserRouter>)
     else
         return(
           <div>
             <BrowserRouter className="App">
-              <Navbar middleware={this.firebase}/>
+              <Navbar/>
               <Switch>
-                <Route exact path="/" component={() => <Login middleware={this.firebase}/>} />
+                <Route exact path="/login" component={() => <Login middleware={this.firebase}/>} />
               </Switch>
               <Redirect from="/login" to="/"/>
             </BrowserRouter>

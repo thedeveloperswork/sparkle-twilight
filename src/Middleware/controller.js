@@ -53,6 +53,7 @@ class Controller{
 
         let scope = this
         this.state.auth.onAuthStateChanged((user) => {
+            console.log(user)
             if (user) {
                 this.state.firestore.collection('USERS').doc(this.state.auth.currentUser.uid).get().then(doc => {
                     scope.state.user = doc.data()
