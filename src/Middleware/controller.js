@@ -20,6 +20,7 @@ class Controller{
         this.state.auth.signInWithEmailAndPassword(data.email, data.password)
         .then(res => {
             console.log(res.user)
+            callback(res)
             //callback(res.user);
             // this.state.firestore.collection('PROFILES').doc(res.user.uid).get()
             // .then(result => {
@@ -30,6 +31,7 @@ class Controller{
         })
         .catch(err => {
             console.log(err)
+            callback(err)
             // callback({
             //     error: true,
             //     code: err.code,
@@ -38,16 +40,20 @@ class Controller{
         });
     }
     signout = () => {
-        this.state.auth.signOut();
+        return this.state.auth.signOut();
     }
     changePassword = (data,callback) => {
-        const user = this.state.user
-        if(user.uid !== this.state.auth.currentUser.uid){
-            return this.signout()
-        }
-        return user.updatePassword(data.password).then(res => {
-            console.log(res)
-            return callback(res)
+        // this.signout()
+        this.state.auth.signInWithEmailAndPassword(this.state.user.email,data.opassword)
+        .then(response => {
+            console.log(response.user)
+            return response.user.updatePassword(data.password).then(res => {
+                console.log(res)
+                return callback(res)
+            }).catch(err => {
+                console.log(err)
+                return callback(err)
+            })
         }).catch(err => {
             console.log(err)
             return callback(err)

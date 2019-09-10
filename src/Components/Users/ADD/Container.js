@@ -5,6 +5,7 @@ class Container extends Component{
         displayName : '' ,
         phoneNumber : '' ,
         email : '' ,
+        error : '',
         address : ''
     }
     componentDidMount = () => {
@@ -14,13 +15,18 @@ class Container extends Component{
     }
     callback = (action) => {
         console.log(action)
+        if(action.code){
+            this.setState({
+                error : action.message
+            })
+        }
     }
     submit = (e) => {
         e.preventDefault();
         console.log(this.state);
         const data = {
             displayName : this.state.displayName,
-            phoneNumber : "+91"+this.state.phoneNumber,
+            phoneNumber : this.state.phoneNumber,
             email : this.state.email
         }
         this.props.middleware.addUser(data,this.callback)

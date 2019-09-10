@@ -6,7 +6,6 @@ class Presentation extends React.Component {
         return (        
           <form onSubmit={this.props.submit}>
             {this.props.error}
-            
             <div>
               <label>Mobile No. / Uid *</label>
               <input type="text" required placeholder="0123456789" onChange={this.props.updation} name="phoneNumber"/>

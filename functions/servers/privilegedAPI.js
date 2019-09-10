@@ -1,7 +1,6 @@
 const TransactionAPI =  require('./transactionAPI')
 
-
-class privilegedAPI{
+class PrivilegedAPI{
     constructor(server,firebase){
         const app = server
         const admin = firebase
@@ -285,4 +284,4 @@ class privilegedAPI{
     }
 }
 
-module.exports = privilegedAPI
+module.exports = PrivilegedAPI

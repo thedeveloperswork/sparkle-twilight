@@ -4,27 +4,58 @@ class Container extends Component{
     state = {
         password : '',
         opassword : '',
-        cpassword : ''
+        cpassword : '',
+        error : ''
     }
 
     validate = () => {
-        if(this.state.password){
-
+        const password = this.state.password
+        if(password){
+            if(password.length < 6){
+                this.setState({
+                    error : "PASSWORD LENGTH SHOULD BE ATLEAST 6 CHARACTERS"
+                })
+                return false
+            }
+            if(password === this.state.opassword){
+                this.setState({
+                    error : "OLD AND NEW PASSWORD SHOULD BE DIFFERENT"
+                })
+                return false
+            }
+            if(password !== this.state.cpassword){
+                this.setState({
+                    error : "NEW AND CONFIRM PASSWORDS MUST MATCH"
+                })
+                return false
+            }
         }
+        return true
     }
 
     update = (e) => {
+        // console.log(e.target.name +":"+e.target.value)
         this.setState({
-            [e.target.name] : e.target.value
+            [e.target.name] : e.target.value,
+            error : ""
         })
+        this.validate()
     }
 
     submit = (e) => {
         e.preventDefault();
-        if(this.validate())
-            this.props.middleware.changePassword(this.state.password,(response) => {
-                console.log(response)
-            })
+        this.setState({
+            error : ''
+        })
+        if(!this.validate())
+            return false
+        const data = {
+            password : this.state.password,
+            opassword : this.state.opassword
+        }
+        this.props.middleware.changePassword(data,(response) => {
+            console.log(response)
+        })
     }
 
     render() {

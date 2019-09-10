@@ -5,6 +5,7 @@ class Presentation extends React.Component {
     render(){
         return (
           <form onSubmit={this.props.submit}>
+            {this.props.error}
             <div>
               <label>Old Password *</label>
               <input type="password" onChange={this.props.update} name="opassword" placeholder="********"/><br/>

@@ -19,6 +19,7 @@ class Middleware{
         this.getFirebaseConfig = this.middleware.getFirebaseConfig
         this.intialiseApp = this.middleware.intialiseApp
         this.signout = this.middleware.signout
+        this.changePassword = this.middleware.changePassword
     }
 
     createItem = (data,callback) => {
@@ -99,6 +100,25 @@ class Middleware{
             })
         }).catch(err => {
             console.log(err)
+        })
+    }
+
+    getUid = (uid,callback) => {
+        // console.log(data)
+        // console.log(callback)
+        const data = {
+            uid : uid
+        }
+        Axios.post(this.serverURL+'/api/v1/getUid',data)
+        .then(res => {
+            // console.log(res)
+            callback(res)
+        }).catch(err => {
+            console.log(err)
+            callback({
+                code : 'crashed',
+                message : 'Problem with something'
+            })
         })
     }
 

@@ -5,7 +5,7 @@ import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom';
 import Firebase from './Middleware';
 import Navbar from './Components/Navbar';
 
-import Login from './Components/signin';
+import Login from './Components/Signin';
 import ChangePassword from './Components/ChangePassword';
 // import AddCustomer from './Components/customerRegistration';
 // import AddDetails from './Components/customerDetail';

@@ -1,8 +1,10 @@
 
-class closedAPI{
+class ClosedAPI{
     constructor(server,firebase){
         const app = server
         const admin = firebase
+
+        new (require('./openAPI.js'))(app,admin)
 
         app.post('/getServices',(request,response) => {
             const uid = request.body.uid
@@ -100,8 +102,9 @@ class closedAPI{
             })
             
         });
+
     }
 
 }
 
-module.exports = closedAPI
+module.exports = ClosedAPI
