@@ -33,7 +33,8 @@ class Container extends Component{
         const data = {
             displayName : this.state.displayName,
             phoneNumber : this.state.phoneNumber,
-            email : this.state.email
+            email : this.state.email,
+            address : this.state.address
         }
         this.props.middleware.addUser(data,this.callback)
     }
@@ -48,7 +49,7 @@ class Container extends Component{
             }
         }
         else if(e.name==='phoneNumber'){
-            let reg=/^[0-9]{10}$/
+            let reg=/^\+[0-9]{1,}[0-9]{10}$/
             if(!e.value.match(reg)){
                 this.setState({
                     error : 'enter the valid  MobileNo  '

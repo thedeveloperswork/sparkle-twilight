@@ -9,7 +9,11 @@ class OpenAPI{
             // console.log(request.body)
             return firebase.auth().getUser(request.body.uid)
             .then(user => {
-                return response.send(user.toJSON())
+                // console.log(user.toJSON().uid)
+                return admin.firestore().collection('USERS').doc(user.toJSON().uid).get()
+            })
+            .then(user => {
+                return response.status(200).send(user.data())
             }).catch(err => {
                 // console.log(err)
                 return response.status(200).send(err)

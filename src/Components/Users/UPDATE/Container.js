@@ -2,14 +2,23 @@ import React, {Component} from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
     state = {
-        name : '' ,
-        MobileNo : '' ,
-        EmailId : '' ,
-        Description : '' ,
-        Address : '',
+        displayName : '' ,
+        phoneNumber : '' ,
+        email : '' ,
+        address : '',
+        btnDisabled : true
     }
     callback = (action) => {
         console.log(action)
+        if(action.code){
+            this.setState({
+                error : "UPDATION FIALED",
+                btnDisabled : false
+            })
+        }else
+            this.setState({
+                btnDisabled : true
+            })
     }
     submit = (e) => {
         e.preventDefault();
@@ -17,9 +26,14 @@ class Container extends Component{
         const data = {
             displayName : this.state.displayName,
             phoneNumber : this.state.phoneNumber,
-            email : this.state.email
+            email : this.state.email,
+            role : this.state.role,
+            address : this.state.address
         }
-        this.props.middleware.addUser(data,this.callback)
+        this.setState({
+            btnDisabled : true
+        })
+        this.props.middleware.updateUser(data,this.callback)
     }
     validate = (e) => {
         if(e.name==='displayName'){
@@ -32,12 +46,35 @@ class Container extends Component{
             }
         }
         else if(e.name==='phoneNumber'){
-            let reg=/^[0-9]{10}$/
+            let reg=/^\+[0-9]{1,}[0-9]{10}$/
             if(!e.value.match(reg)){
                 this.setState({
                     error : 'enter the valid  MobileNo  '
                 })
                 return false
+            }else{
+                this.props.middleware.getUid(e.value,(response)=>{
+                    if(response.data.code){
+                        this.setState({
+                            displayName : "",
+                            email : "",
+                            btnDisabled : true,
+                            address : "",
+                            role : ""
+                        })
+                    }
+                    else if(response.data){
+                        const data = response.data
+                        console.log(data)
+                        this.setState({
+                            displayName : data.displayName,
+                            email : data.email,
+                            btnDisabled : false,
+                            address : data.address,
+                            role : data.role
+                        })
+                    }
+                })
             }
         }
         else if(e.name==='email'){

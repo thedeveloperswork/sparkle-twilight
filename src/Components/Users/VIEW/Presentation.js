@@ -4,7 +4,7 @@ class Presentation extends React.Component {
     
     render(){
         return (        
-          <table width="100%">
+          <table width="100%" border="1">
             <tr>
               <th>ID</th>
               <th>NAME</th>

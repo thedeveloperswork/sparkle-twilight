@@ -30,7 +30,7 @@ exports.api = functions.https.onRequest(app)
 exports.newUserListener = functions.firestore.document("USERS/{user}").onCreate((change,context) => {
     const raw = change.data()
     const data = {
-        displaName: raw.displayName,
+        displayName: raw.displayName,
         uid : raw.uid,
         email : raw.email,
         password : "Sasi@123",
@@ -45,6 +45,29 @@ exports.newUserListener = functions.firestore.document("USERS/{user}").onCreate(
     })
     
 });
+
+exports.userUpdation = functions.firestore.document("USERS/{user}").onUpdate((change,context) => {
+    const raw = change.after.data()
+    // console.log(raw)
+    const data = {
+        displayName: raw.displayName,
+        email : raw.email
+    }
+    return admin.auth().updateUser(raw.uid,data)
+    .then(user => {
+        console.log(user)
+        return Promise.resolve(user)
+    }).catch(err => {
+        throw err
+    })
+})
+
+exports.resetPassword = functions.https.onRequest((request,response) => {
+    return response.status(200).send({
+        code : 'incorrect',
+        message : 'feature is not yet ready'
+    })
+})
 
 exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
     const firebaseConfigJSON = {
