@@ -103,6 +103,9 @@ class PrivilegedAPI{
 
         app.post('/assignRole',(request,response)=>{
             //console.log(request)
+            if(!request.body.uid || !request.body.role || !request.body.username){
+                throw new Error('data/incorrect-parameters')
+            }
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
             .then(res => {
@@ -124,6 +127,12 @@ class PrivilegedAPI{
                     return response.status(200).send({
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
+                    })
+                }else if(err.toString().split('\n')[0] === 'Error: data/incorrect-parameters'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "data/incorrect-parameters",
+                        message : "Parameters supplied are insufficient to complete the process."
                     })
                 }
                 return response.status(200).send(err)

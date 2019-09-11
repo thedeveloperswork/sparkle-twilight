@@ -77,6 +77,8 @@ class ClosedAPI{
             //console.log(request)
             const uid = request.body.uid
             const token = request.body.token
+            if(!uid || !token)
+                throw new Error('data/incorrect-parameters')
             // console.log(request.body)
             return admin.auth().verifyIdToken(token)
             .then(res => {
@@ -96,6 +98,12 @@ class ClosedAPI{
                     return response.status(200).send({
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
+                    })
+                }else if(err.toString().split('\n')[0] === 'Error: data/incorrect-parameters'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "data/incorrect-parameters",
+                        message : "Parameters supplied are insufficient to complete the process."
                     })
                 }
                 return response.status(200).send(err)

@@ -53,7 +53,7 @@ class App extends React.Component {
             <Route path="/change-password" component={() => <ChangePassword middleware={this.firebase}/>} />
           </Switch>
           
-          <Redirect from="/login" to="/"/>
+          {/* <Redirect from="/login" to="/"/> */}
         </BrowserRouter>
       )
     else

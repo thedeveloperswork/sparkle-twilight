@@ -7,8 +7,8 @@ class Presentation extends React.Component {
           <form onSubmit={this.props.submit}>
             {this.props.error}
             <div>
-              <label>Mobile No. / Uid *</label>
-              <input type="text" required placeholder="0123456789" onChange={this.props.updation} name="phoneNumber"/>
+              <label>Mobile No. *</label>
+              <input type="text" required placeholder="+919876543210" onChange={this.props.updation} name="phoneNumber"/>
             </div>   
             <div>
               <label>Name *</label>
@@ -20,7 +20,7 @@ class Presentation extends React.Component {
             </div>
             <div>
               <label>Address *</label>
-              <input type="text" required placeholder="Planet Earth" onChange={this.props.updation} name="address"/>
+              <textarea type="text" required placeholder="Planet Earth" onChange={this.props.updation} name="address"/>
             </div>
             <button type="submit" onClick={this.props.submit}>ADD</button>
           </form>

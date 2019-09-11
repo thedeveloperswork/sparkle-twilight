@@ -19,10 +19,16 @@ class Container extends Component{
             this.setState({
                 error : action.message
             })
+        }else{
+            this.setState({
+                error : "USER REGISTRATION COMPLETED"
+            })
         }
     }
     submit = (e) => {
         e.preventDefault();
+        if(this.state.error)
+            return;
         console.log(this.state);
         const data = {
             displayName : this.state.displayName,

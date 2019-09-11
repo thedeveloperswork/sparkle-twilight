@@ -7,6 +7,26 @@ class Container extends Component{
         EmailId : '' ,
         Description : '' ,
         Address : '',
+        users : ''
+    }
+    componentDidMount(){
+        this.props.middleware.getUsers((response) => {
+            const data = response.data
+            const users = data.map(user => {
+                return(
+                    <tr>
+                        <td>{user.uid}</td>
+                        <td>{user.displayName}</td>
+                        <td>{user.email}</td>
+                        <td>{user.phoneNumber}</td>
+                        <td>{user.role}</td>
+                    </tr>
+                )
+            })
+            this.setState({
+                users : users
+            })
+        })
     }
     callback = (action) => {
         console.log(action)

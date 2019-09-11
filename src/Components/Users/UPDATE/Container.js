@@ -16,7 +16,7 @@ class Container extends Component{
         console.log(this.state);
         const data = {
             displayName : this.state.displayName,
-            phoneNumber : "+91"+this.state.phoneNumber,
+            phoneNumber : this.state.phoneNumber,
             email : this.state.email
         }
         this.props.middleware.addUser(data,this.callback)

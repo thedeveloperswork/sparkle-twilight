@@ -4,14 +4,16 @@ class Presentation extends React.Component {
     
     render(){
         return (        
-          <form onSubmit={this.props.submit}>
-            {this.props.error}      
-            <div>
-              <label> *</label>
-              <input type="text" required placeholder="Developers@Work" onChange={this.props.updation} name="displayName"/>
-            </div>
-            <button type="submit" onClick={this.props.submit}>VIEW</button>
-          </form>
+          <table width="100%">
+            <tr>
+              <th>ID</th>
+              <th>NAME</th>
+              <th>EMAIL</th>
+              <th>MOBILE</th>
+              <th>ROLE</th>
+            </tr>
+            {this.props.users}
+          </table>
         )
     }
 }
