@@ -34,7 +34,8 @@ exports.newUserListener = functions.firestore.document("USERS/{user}").onCreate(
         uid : raw.uid,
         email : raw.email,
         password : "Sasi@123",
-        phoneNumber : raw.phoneNumber
+        phoneNumber : raw.phoneNumber,
+        photoURL: "https://firebasestorage.googleapis.com/v0/b/sparkle-twilight.appspot.com/o/PROFILES%2Fdefault.jpg?alt=media&token=aa1ed9d3-b955-4081-921f-fef73d315d1d"
     }
     return admin.auth().createUser(data)
     .then( user=> {
@@ -51,7 +52,8 @@ exports.userUpdation = functions.firestore.document("USERS/{user}").onUpdate((ch
     // console.log(raw)
     const data = {
         displayName: raw.displayName,
-        email : raw.email
+        email : raw.email,
+        photoURL: raw.photoURL
     }
     return admin.auth().updateUser(raw.uid,data)
     .then(user => {

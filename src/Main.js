@@ -11,6 +11,7 @@ import ChangePassword from './Components/ChangePassword';
 // import AddDetails from './Components/customerDetail';
 import Users from './Components/Users';
 import Catalogue from './Components/Catalogue'
+import Billing from './Components/Billing'
 import Home from './Components/Home'
 
 
@@ -50,10 +51,11 @@ class App extends React.Component {
             <Route exact path="/" component={() => <Home/>} />
             <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
             <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
+            <Route path="/billing" component={() => <Billing middleware={this.firebase}/>} />
             <Route path="/change-password" component={() => <ChangePassword middleware={this.firebase}/>} />
           </Switch>
           
-          {/* <Redirect from="/login" to="/"/> */}
+          <Redirect exact from="/login" to="/"/>
         </BrowserRouter>
       )
     else
