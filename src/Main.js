@@ -53,9 +53,9 @@ class App extends React.Component {
             <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
             <Route path="/billing" component={() => <Billing middleware={this.firebase}/>} />
             <Route path="/change-password" component={() => <ChangePassword middleware={this.firebase}/>} />
+            
+            <Redirect exact from="/login" to="/"/>
           </Switch>
-          
-          <Redirect exact from="/login" to="/"/>
         </BrowserRouter>
       )
     else
@@ -66,6 +66,7 @@ class App extends React.Component {
               <Switch>
                 <Route exact path="/" component={() => <Home/>} />
                 <Route path="/login" component={() => <Login middleware={this.firebase}/>} />
+                <Redirect exact from="/logout" to="/"/>
               </Switch>
             </BrowserRouter>
           </div>
