@@ -10,44 +10,6 @@ class Container extends Component{
         users : ''
     }
     componentDidMount(){
-        this.props.middleware.getUsers((response) => {
-            const data = response.data
-            if(!data)
-                return
-            const users = data.map(user => {
-                return(
-                    <tr>
-                        <td>{user.uid}</td>
-                        <td>{user.displayName}</td>
-                        <td>{user.email}</td>
-                        <td>{user.phoneNumber}</td>
-                        <td>{user.role}</td>
-                    </tr>
-                )
-            })
-            window.recaptchaVerifier = new this.props.middleware.state.firebase.auth.RecaptchaVerifier('sign-in-button', {
-                'size': 'invisible',
-                'callback': function(response) {
-                  // reCAPTCHA solved, allow signInWithPhoneNumber.
-                //   onSignInSubmit();
-                }
-            });
-            // var phoneNumber = getPhoneNumberFromUserInput();
-            // var appVerifier = window.recaptchaVerifier;
-            // firebase.auth().signInWithPhoneNumber(phoneNumber, appVerifier)
-            // .then(function (confirmationResult) {
-            //     // SMS sent. Prompt user to type the code from the message, then sign the
-            //     // user in with confirmationResult.confirm(code).
-            //     console.log(confirmationResult)
-            //     window.confirmationResult = confirmationResult;
-            // }).catch(function (error) {
-            //     // Error; SMS not sent
-            //     // ...
-            // });
-            this.setState({
-                users : users
-            })
-        })
     }
     callback = (action) => {
         console.log(action)
@@ -56,46 +18,36 @@ class Container extends Component{
         e.preventDefault();
         console.log(this.state);
         const data = {
-            displayName : this.state.displayName,
-            phoneNumber : "+91"+this.state.phoneNumber,
-            email : this.state.email
+            username : this.state.username
         }
-        this.props.middleware.addUser(data,this.callback)
+        this.props.middleware.resetPassword(data,(response)=>{
+            console.log(response)
+        })
     }
     validate = (e) => {
-        if(e.name==='displayName'){
-            let reg=/^[A-z\s]{3,}$/
-            if(!e.value.match(reg)){
-                this.setState({
-                    error : 'enter the correct name '
+        if(e.target.name==='username'){
+            if(!e.target.value.match(/^\+[0-9]{1,}[0-9]{10}$/)){
+                return this.setState({
+                    error : "Mobile number is incorrect, please include the country code too",
+                    parents : ''
                 })
-                return false
-            }
-        }
-        else if(e.name==='phoneNumber'){
-            let reg=/^[0-9]{10}$/
-            if(!e.value.match(reg)){
-                this.setState({
-                    error : 'enter the valid  MobileNo  '
+            }else{
+                this.props.middleware.getUid(e.target.value,(response) => {
+                    if(!response.code){
+                        const data = response.data
+                        this.setState({
+                            customerInfo : (
+                                <div>
+                                    <div>Name : {data.displayName}</div>
+                                    <div>Address : {data.address}</div>
+                                    <div>Email : {data.email}</div>
+                                </div>
+                            ),
+                            user : response.data,
+                            error : ''
+                        })
+                    }
                 })
-                return false
-            }
-        }
-        else if(e.name==='email'){
-            let reg=/^\S+@\S+$/
-            if(!e.value.match(reg)){
-                this.setState({
-                    error : 'enter the valid EmailId@  '
-                })
-                return false
-            }
-        }
-        else if(e.name==='address'){
-            if(!e.value){
-                this.setState({
-                    error : 'enter the Address'
-                })
-                return false
             }
         }
         return true
@@ -104,11 +56,15 @@ class Container extends Component{
     updation = (e) => {
         this.setState({
             [e.target.name] : e.target.value ,
-            error:''
+            error:'',
+            customerInfo : '',
+            user : ''
         })
         this.validate({
-            name : e.target.name,
-            value : e.target.value
+            target : {
+                name : e.target.name,
+                value : e.target.value
+            }
         })
     }
 

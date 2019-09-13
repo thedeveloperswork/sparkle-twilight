@@ -64,13 +64,6 @@ exports.userUpdation = functions.firestore.document("USERS/{user}").onUpdate((ch
     })
 })
 
-exports.resetPassword = functions.https.onRequest((request,response) => {
-    return response.status(200).send({
-        code : 'incorrect',
-        message : 'feature is not yet ready'
-    })
-})
-
 exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
     const firebaseConfigJSON = {
         apiKey: "AIzaSyAGx1czMI8JCK7DEOrUrqgd_sLgia_ludA",

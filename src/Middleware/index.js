@@ -22,6 +22,24 @@ class Middleware{
         this.changePassword = this.middleware.changePassword
     }
 
+    resetPassword = (data,callback) => {
+        console.log(data)
+        this.state.auth.currentUser.getIdToken().then(token => {
+            data.uid = this.state.auth.currentUser.uid
+            Axios.post(this.serverURL+'/api/v1/'+token+'/resetPassword',data)
+            .then(res => {
+                console.log(res)
+                callback(res)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
+        }).catch(err => {})
+    }
+
     createItem = (data,callback) => {
         this.state.auth.currentUser.getIdToken().then(token => {
             data.uid = this.state.auth.currentUser.uid
@@ -112,7 +130,10 @@ class Middleware{
         Axios.post(this.serverURL+'/api/v1/getUid',data)
         .then(res => {
             // console.log(res)
-            callback(res)
+                if(!res.data.code)
+                callback(res)
+            else
+                callback(res.data)
         }).catch(err => {
             console.log(err)
             callback({
@@ -133,7 +154,10 @@ class Middleware{
             Axios.post(this.serverURL+'/api/v1/getItems',data)
             .then(res => {
                 console.log(res)
-                callback(res)
+                if(!res.data.code)
+                    callback(res)
+                else
+                    callback(res.data)
             }).catch(err => {
                 console.log(err)
                 callback({
@@ -152,7 +176,10 @@ class Middleware{
             Axios.post(this.serverURL+'/api/v1/'+token+'/addUser',data)
             .then(res => {
                 console.log(res)
-                callback(res)
+                if(!res.data.code)
+                    callback(res)
+                else
+                    callback(res.data)
             }).catch(err => {
                 console.log(err)
                 callback({
@@ -166,11 +193,14 @@ class Middleware{
     updateUser = (data,callback) => {
         this.state.auth.currentUser.getIdToken().then(token => {
             data.uid = this.state.auth.currentUser.uid
-            // console.log(data)
+            console.log(data)
             Axios.post(this.serverURL+'/api/v1/'+token+'/updateUser',data)
             .then(res => {
                 console.log(res)
-                callback(res)
+                if(!res.data.code)
+                    callback(res)
+                else
+                    callback(res.data)
             }).catch(err => {
                 console.log(err)
                 callback({

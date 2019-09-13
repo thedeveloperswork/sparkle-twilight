@@ -5,7 +5,7 @@ class Container extends Component{
         displayName : '' ,
         phoneNumber : '' ,
         email : '' ,
-        address : '',
+        address : '-',
         btnDisabled : true
     }
     callback = (action) => {
@@ -27,8 +27,8 @@ class Container extends Component{
             displayName : this.state.displayName,
             phoneNumber : this.state.phoneNumber,
             email : this.state.email,
-            role : this.state.role,
-            address : this.state.address
+            role : this.state.role ? this.state.role : 'USER',
+            address : this.state.address ? this.state.address : '-'
         }
         this.setState({
             btnDisabled : true
@@ -86,7 +86,7 @@ class Container extends Component{
                 return false
             }
         }
-        else if(e.name==='address'){
+        else if(e.name === 'address'){
             if(!e.value){
                 this.setState({
                     error : 'enter the Address'

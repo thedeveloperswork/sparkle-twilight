@@ -42,11 +42,13 @@ class Container extends Component{
                             const val = res.val()
                             if(val)
                                 this.setState({
-                                    cart : val
+                                    cart : val,
+                                    cartBlock : this.showCart(val)
                                 })
                             else
                                 this.setState({
-                                    cart : {items : {},total : ''}
+                                    cart : {items : {},total : ''},
+                                    cartBlock : <div>NO ITEMS IN CART</div>
                                 })
                         })
                         this.setState({
@@ -74,6 +76,29 @@ class Container extends Component{
         })
         this.validate({target : { name : e.target.name,value : e.target.value}})
     }
+    showCart = (cart) => {
+        // console.log(cart)
+        const cartBlock = []
+        for(let i in cart.items){
+            if(!cart.items[i])
+                continue
+            const jsx = (
+                <div key={cart.items[i].id}>
+                    <div>Name : {cart.items[i].name}</div>
+                    <div>Price : {cart.items[i].price}</div>
+                </div>
+            )
+            cartBlock.push(jsx)
+        }
+        const jsx = (
+            <div key="total">
+                <div>Total : {cart.total}</div>
+            </div>
+        )
+        cartBlock.push(jsx)
+        return cartBlock
+    }
+
     laodChild = e => {
         // console.log(this.state)
         if(this.state.data.filter(item => item.parent === e.target.id).length === 0){
@@ -92,7 +117,8 @@ class Container extends Component{
                 {...cart}
             )
             return this.setState({
-                cart : cart
+                cart : cart,
+                cartBlock : this.showCart(cart)
             })
         }
         const level = this.state.level

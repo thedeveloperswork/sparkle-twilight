@@ -102,7 +102,7 @@ class PrivilegedAPI{
         });
 
         app.post('/updateUser',(request,response)=>{
-            //console.log(request)
+            // console.log(request.body)
             if(!request.body.role || !request.body.uid || !request.body.phoneNumber || !request.body.email || !request.body.displayName || !request.body.address)
                 throw new Error('data/incorrect-parameters')
             
@@ -122,6 +122,44 @@ class PrivilegedAPI{
                 // console.log(res)
                 return response.send({
                     data : "USER UPDATED"
+                })
+            }).catch(err => {
+                console.log(err)
+                if(err.toString().split('\n')[0] === 'Error: auth/wrong-password'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "auth/wrong-password",
+                        message : "The password is invalid or the user does not have a password."
+                    })
+                }else if(err.toString().split('\n')[0] === 'Error: data/incorrect-parameters'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "data/incorrect-parameters",
+                        message : "Parameters supplied are insufficient to complete the process."
+                    })
+                }
+                return response.status(200).send(err)
+            })
+        });
+
+        app.post('/resetPassword',(request,response)=>{
+            console.log(request.body)
+            if(!request.body.uid || !request.body.username)
+                throw new Error('data/incorrect-parameters')
+            
+            const token = request.baseUrl.toString().split('/')[2]
+            return admin.auth().verifyIdToken(token)
+            .then(res => {
+                // console.log(res.user_id,request.body.uid)
+                if(res.user_id !== request.body.uid)
+                    throw new Error('auth/wrong-password')
+                return firebase.auth().updateUser(request.body.username,{
+                    password : request.body.password ? request.body.password : 'Sasi@123'
+                })
+            }).then(res => {
+                // console.log(res)
+                return response.send({
+                    data : "USER RESET COMPLETED"
                 })
             }).catch(err => {
                 console.log(err)

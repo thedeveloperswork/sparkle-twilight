@@ -18,6 +18,10 @@ class Presentation extends React.Component {
                 <div>
                     {this.props.parents}
                 </div>
+
+                <div>
+                    {this.props.cartBlock}
+                </div>
               </form>
             </div>
         )

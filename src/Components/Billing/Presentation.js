@@ -3,7 +3,7 @@ import {Route,Redirect,Switch} from 'react-router-dom'
 
 import ADD from './ADD'
 import VIEW from './VIEW'
-import EDIT from './EDIT'
+import EDIT from './PAYMENT'
 
 class Presentation extends React.Component {
 
@@ -14,7 +14,7 @@ class Presentation extends React.Component {
                   <Switch>
                     <Route path="/billing/add" component={() => <ADD middleware={this.props.middleware}/>}/>
                     <Route path="/billing/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
-                    <Route Path="/billing/edit" component={() => <EDIT middleware={this.props.middleware}/>}/>
+                    <Route Path="/billing/payment" component={() => <EDIT middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/billing/add"/>
                 </Switch>
               </div>
