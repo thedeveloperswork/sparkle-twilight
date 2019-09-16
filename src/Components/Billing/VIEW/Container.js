@@ -1,176 +1,54 @@
 import React, {Component } from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
-    state = {
-        cart : {},
-        level : {}
-    }
+    state = {}
     componentDidMount(){
-        this.props.middleware.getItems((response) => {
-            console.log(response)
-            if(!response.code){
-                this.setState({
-                    data : response.data,
-                    db : this.props.middleware.state.database
-                })
-                const parents = response.data.filter(item => item.parent === "").map((item) => {
-                    console.log(item)
-                    // const e = <div></div>
-                    return <button type="button" key={item.id} onClick={this.laodChild} id={item.id} name="0">{item.name}</button>
-                }) 
-                const list = [<div>{parents}</div>]
-                this.setState({
-                    list : list
-                })
-                // console.log(this.state)
-            }
-        })
-    }
-    validate = (e) => {
-        console.log(e)
-        if(e.target.name === "username"){
-            if(!e.target.value.match(/^\+[0-9]{1,}[0-9]{10}$/)){
-                return this.setState({
-                    error : "Mobile number is incorrect, please include the country code too",
-                    parents : ''
-                })
-            }else{
-                this.props.middleware.getUid(e.target.value,(response) => {
-                    if(!response.code){
-                        const data = response.data
-                        this.state.db.ref('/'+data.uid).once('value').then(res => {
-                            const val = res.val()
-                            if(val)
-                                this.setState({
-                                    cart : val,
-                                    cartBlock : this.showCart(val)
-                                })
-                            else
-                                this.setState({
-                                    cart : {items : {},total : ''},
-                                    cartBlock : <div>NO ITEMS IN CART</div>
-                                })
-                        })
-                        this.setState({
-                            customerInfo : (
-                                <div>
-                                    <div>Name : {data.displayName}</div>
-                                    <div>Address : {data.address}</div>
-                                    <div>Email : {data.email}</div>
+        const uid = this.props.middleware.state.user.uid
+        const date = new Date()
+        const collectionURI = 'TRANSACTIONS/'+uid+"/"+date.getFullYear()
+        const documentURI = date.getMonth()+"-"+date.getDate()
+        const ref = this.props.middleware.state.firestore.collection(collectionURI).doc(documentURI)
+        console.log(ref)
+        ref.get().then(docs => {
+            const data = docs.data()
+            const table = []
+            for(let i in data){
+                console.log(i)
+                for(let j in data[i]){
+                    // console.log(j)
+                    const divs =[]
+                    for(let k in data[i][j].items){
+                        // console.log(k)
+                        if(data[i][j].items[k]){
+                            const jsx = (
+                                <div key={k}>
+                                    {data[i][j].items[k].name}
                                 </div>
-                            ),
-                            user : response.data,
-                            parents : this.state.list[0],
-                            error : ''
-                        })
+                            )
+                            divs.push(jsx)
+                        }
                     }
-                })
-            }
-        }
-    }
-
-    update = (e) => {
-        this.setState({
-            [e.target.name] : e.target.value,
-            error : ''
-        })
-        this.validate({target : { name : e.target.name,value : e.target.value}})
-    }
-    showCart = (cart) => {
-        // console.log(cart)
-        const cartBlock = []
-        for(let i in cart.items){
-            if(!cart.items[i])
-                continue
-            const jsx = (
-                <div key={cart.items[i].id}>
-                    <div>Name : {cart.items[i].name}</div>
-                    <div>Price : {cart.items[i].price}</div>
-                </div>
-            )
-            cartBlock.push(jsx)
-        }
-        const jsx = (
-            <div key="total">
-                <div>Total : {cart.total}</div>
-            </div>
-        )
-        cartBlock.push(jsx)
-        return cartBlock
-    }
-
-    laodChild = e => {
-        // console.log(this.state)
-        if(this.state.data.filter(item => item.parent === e.target.id).length === 0){
-            let cart = this.state.cart.items
-            cart[e.target.id] = cart[e.target.id] ? false : this.state.data.filter(item => item.id === e.target.id)[0]
-            let total = 0
-            for(let i in cart){
-                if(cart[i].price)
-                    total += parseInt(cart[i].price)
+                    const jsx = (
+                        <tr key={j}>
+                            <td>{i}</td>
+                            <td>{divs}</td>
+                            <td>{data[i][j].total}</td>
+                            <td>{j}</td>
+                        </tr>
+                    )
+                    table.push(jsx)
+                }
             }
             this.setState({
-                totalCost : total
+                transactionsToday : table
             })
-            cart = {items : cart,total : total}
-            this.state.db.ref('/'+this.state.user.uid).set(
-                {...cart}
-            )
-            return this.setState({
-                cart : cart,
-                cartBlock : this.showCart(cart)
-            })
-        }
-        const level = this.state.level
-        
-        // console.log(this.state)
-        if(level[e.target.name])
-            if(level[e.target.name][e.target.id] !== null){
-                let old = [...this.state.list]
-                // old.pop()
-                const list = []
-                for(let i=0;i<parseInt(e.target.name)+1;i++){
-                    list.push(old[i])
-                }
-                let c = parseInt(e.target.name)
-                while(level[c]){
-                    level[c]  = null
-                    c+=1
-                }
-                old = [...list]
-                // level[e.target.name] = null
-                console.log(this.state)
-                return this.setState({
-                    list : old,
-                    parents : old[old.length-1]
-                })
-            }
-        level[e.target.name] = {[e.target.id]:true}
-        this.setState({
-            level : level
         })
-        const childs = this.state.data.filter(item => item.parent === e.target.id).map(item => {
-            return <button type="button" key={item.id} onClick={this.laodChild} name={parseInt(e.target.name)+1} id={item.id}>{item.name}</button>
-        })
-        let old = [...this.state.list]
-        // old.pop()
-        const list = []
-        for (let i = 0; i < parseInt(e.target.name) + 1; i++) {
-            list.push(old[i])
-        }
-        list.push(<div>{list[list.length-1]}{childs}</div>)
-        // console.log(list)
-        this.setState({
-            list : list,
-            parents : list[list.length-1]
-        })
-        
+
     }
     render() {  
         return(
             <Presentation 
                 {...this.state}
-                update = {this.update}
             />
         );
     }
