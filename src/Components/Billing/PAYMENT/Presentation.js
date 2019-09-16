@@ -14,14 +14,11 @@ class Presentation extends React.Component {
                     </div>
                     {this.props.customerInfo}
                 </div>
-            
-                <div>
-                    {this.props.parents}
-                </div>
 
                 <div>
                     {this.props.cartBlock}
                 </div>
+                <button onClick={this.props.submit}>PAY</button>
               </form>
             </div>
         )

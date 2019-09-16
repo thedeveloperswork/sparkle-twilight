@@ -210,5 +210,33 @@ class Middleware{
             })
         }).catch(err => {})
     }
+
+    makePayment = (data,callback) => {
+        this.state.auth.currentUser.getIdToken().then(token => {
+            const date = new Date()
+            data.uid = this.state.auth.currentUser.uid
+            data.date = {
+                timestamp : date,
+                year : date.getFullYear(),
+                month : date.getMonth(),
+                day : date.getDate()
+            }
+            console.log(data)
+            Axios.post(this.serverURL+'/api/v1/'+token+'/securePayment',data)
+            .then(res => {
+                console.log(res)
+                if(!res.data.code)
+                    callback(res)
+                else
+                    callback(res.data)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
+        }).catch(err => {})
+    }
 }
 export default Middleware
