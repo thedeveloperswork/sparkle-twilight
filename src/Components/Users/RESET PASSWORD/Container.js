@@ -46,7 +46,10 @@ class Container extends Component{
                             user : response.data,
                             error : ''
                         })
-                    }
+                    }else
+                        this.setState({
+                            error : "USER NOT FOUND"
+                        })
                 })
             }
         }

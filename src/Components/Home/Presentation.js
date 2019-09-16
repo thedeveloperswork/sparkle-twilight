@@ -5,7 +5,7 @@ class Presentation extends React.Component {
   render(){
     return (
       <div className="container">
-          <h1>Sparkle Twilight here</h1>
+          <h1>Home Page</h1>
       </div>
     )
   }

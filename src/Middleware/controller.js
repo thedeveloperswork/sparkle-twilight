@@ -15,7 +15,7 @@ class Controller{
     }
 
     signin = (data,callback) => {
-        console.log(this.state)
+        // console.log(this.state)
         // console.log(data)
         this.state.auth.signInWithEmailAndPassword(data.email, data.password)
         .then(res => {
@@ -61,7 +61,7 @@ class Controller{
     }
 
     intialiseApp = (JSONConfig,callback) => {
-        console.log(JSONConfig)
+        // console.log(JSONConfig)
         this.state.firebase.initializeApp(JSONConfig)
         this.state.auth = this.state.firebase.auth();
         this.state.firestore = this.state.firebase.firestore();

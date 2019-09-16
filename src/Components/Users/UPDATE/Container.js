@@ -55,18 +55,19 @@ class Container extends Component{
                 return false
             }else{
                 this.props.middleware.getUid(e.value,(response)=>{
-                    if(response.data.code){
+                    if(response.code){
                         this.setState({
                             displayName : "",
                             email : "",
                             btnDisabled : true,
                             address : "",
-                            role : ""
+                            role : "",
+                            error : "USER ID NOT FOUND"
                         })
                     }
-                    else if(response.data){
+                    else{
                         const data = response.data
-                        console.log(data)
+                        // console.log(data)
                         this.setState({
                             displayName : data.displayName,
                             email : data.email,

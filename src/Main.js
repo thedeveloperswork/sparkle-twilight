@@ -4,6 +4,7 @@ import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom';
 
 import Firebase from './Middleware';
 import Navbar from './Components/Navbar';
+import Footer from './Components/Footer';
 
 import Login from './Components/Signin';
 import ChangePassword from './Components/ChangePassword';
@@ -41,6 +42,7 @@ class App extends React.Component {
       return(
         <h1 align="center">
           loading...
+          <Footer />
         </h1>
       )
     else if(this.firebase.state.auth.currentUser)
@@ -56,6 +58,7 @@ class App extends React.Component {
             
             <Redirect exact from="/login" to="/"/>
           </Switch>
+          <Footer/>
         </BrowserRouter>
       )
     else
@@ -68,6 +71,7 @@ class App extends React.Component {
                 <Route path="/login" component={() => <Login middleware={this.firebase}/>} />
                 <Redirect exact from="/logout" to="/"/>
               </Switch>
+              <Footer />
             </BrowserRouter>
           </div>
         )

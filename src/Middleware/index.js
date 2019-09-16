@@ -130,7 +130,7 @@ class Middleware{
         Axios.post(this.serverURL+'/api/v1/getUid',data)
         .then(res => {
             // console.log(res)
-                if(!res.data.code)
+            if(!res.data.code)
                 callback(res)
             else
                 callback(res.data)

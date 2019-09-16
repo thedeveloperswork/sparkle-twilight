@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button,FormControl} from 'react-bootstrap';
+import {Button,FormControl} from 'react-bootstrap';
 import FormLabel from 'react-bootstrap/Form';
 
 class Presentation extends React.Component {
