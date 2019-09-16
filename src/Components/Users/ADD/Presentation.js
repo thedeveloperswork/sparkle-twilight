@@ -1,4 +1,6 @@
 import React from 'react';
+import { Button,FormControl} from 'react-bootstrap';
+import FormLabel from 'react-bootstrap/Form';
 
 class Presentation extends React.Component {
     
@@ -7,22 +9,24 @@ class Presentation extends React.Component {
           <form onSubmit={this.props.submit}>
             {this.props.error}
             <div>
-              <label>Mobile No. *</label>
-              <input type="text" required placeholder="+919876543210" onChange={this.props.updation} name="phoneNumber"/>
+              <FormLabel style={{fontSize: 17}}>Mobile No. / Uid *</FormLabel>
+              <FormControl style={{width: '250px'}} type="text" required placeholder="0123456789" onChange={this.props.updation} name="phoneNumber"/>
             </div>   
             <div>
-              <label>Name *</label>
-              <input type="text" required placeholder="Developers@Work" onChange={this.props.updation} name="displayName"/>
+              <FormLabel style={{fontSize: 17}}>Name *</FormLabel>
+              <FormControl style={{width: '250px'}}  type="text" required placeholder="Developers@Work" onChange={this.props.updation} name="displayName"/>
             </div>
             <div>
-              <label>Email *</label>
-              <input type="text" required placeholder="developerswork@developers.work" onChange={this.props.updation} name="email"/>
+              <FormLabel style={{fontSize: 17}}>Email *</FormLabel>
+              <FormControl style={{width: '250px'}}  type="text" required placeholder="developerswork@developers.work" onChange={this.props.updation} name="email"/>
             </div>
             <div>
-              <label>Address *</label>
-              <textarea type="text" required placeholder="Planet Earth" onChange={this.props.updation} name="address"/>
+              <FormLabel style={{fontSize: 17}}>Address *</FormLabel>
+              <FormControl type="text" style={{width: '250px',marginBottom: '10px'}}  required placeholder="Planet Earth" onChange={this.props.updation}  name="address"/>
             </div>
-            <button type="submit" onClick={this.props.submit}>ADD</button>
+            <div>
+            <Button type="submit" onClick={this.props.submit}>ADD</Button>
+            </div>
           </form>
         )
     }

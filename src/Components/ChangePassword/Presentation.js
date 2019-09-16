@@ -1,4 +1,6 @@
 import React from 'react';
+import { Button,FormControl} from 'react-bootstrap';
+import FormLabel from 'react-bootstrap/Form';
 
 class Presentation extends React.Component {
     
@@ -7,19 +9,19 @@ class Presentation extends React.Component {
           <form onSubmit={this.props.submit}>
             {this.props.error}
             <div>
-              <label>Old Password *</label>
-              <input type="password" onChange={this.props.update} name="opassword" placeholder="********"/><br/>
+              <FormLabel style={{fontSize: 17}}>Old Password *</FormLabel>
+              <FormControl style={{width: '250px'}} type="password" onChange={this.props.update} name="opassword" placeholder="********"/><br/>
             </div>
             <div>
-              <label>New Password *</label>
-              <input type="password" onChange={this.props.update} name="password" placeholder="********"/><br/>
+              <FormLabel style={{fontSize: 17}}>New Password *</FormLabel>
+              <FormControl style={{width: '250px'}} type="password" onChange={this.props.update} name="password" placeholder="********"/><br/>
             </div>
             <div>
-              <label>Confirm New Password *</label>
-              <input type="password" onChange={this.props.update} name="cpassword" placeholder="********"/><br/>
+              <FormLabel style={{fontSize: 17}}>Confirm New Password *</FormLabel>
+              <FormControl style={{width: '250px'}} type="password" onChange={this.props.update} name="cpassword" placeholder="********"/><br/>
             </div>
             <div>
-              <button type="submit" onClick={this.props.submit}>UPDATE</button>
+              <Button type="submit" onClick={this.props.submit}>UPDATE</Button>
             </div>
           </form>
         )
