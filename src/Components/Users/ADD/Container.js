@@ -29,6 +29,14 @@ class Container extends Component{
         e.preventDefault();
         if(this.state.error)
             return;
+        for(let i in this.state){
+            if(!this.validate({
+                target : {
+                    name : i,
+                    value : this.state[i]
+                }
+            })) return;
+        }
         console.log(this.state);
         const data = {
             displayName : this.state.displayName,
@@ -39,20 +47,22 @@ class Container extends Component{
         this.props.middleware.addUser(data,this.callback)
     }
     validate = (e) => {
-        if(e.name==='displayName'){
+        // console.log(this.state)
+        if(e.target.name==='displayName'){
             let reg=/^[A-z\s]{3,}$/
-            if(!e.value.match(reg)){
+            if(!e.target.value.match(reg)){
                 this.setState({
-                    error : 'enter the correct name '
+                    error : 'NAME OF THE USER IS INVALID'
                 })
                 return false
             }
         }
-        else if(e.name==='phoneNumber'){
+        else if(e.target.name==='phoneNumber'){
             let reg=/^\+[0-9]{1,}[0-9]{10}$/
-            if(!e.value.match(reg)){
+            // console.log(e.target.value.match(reg))
+            if(!e.target.value.match(reg)){
                 this.setState({
-                    error : 'enter the valid  MobileNo  '
+                    error : "MOBILE NO. IS INVALID, PLEASE INCLUDE COUNTRY CODE TOO"
                 })
                 return false
             }
@@ -62,26 +72,18 @@ class Container extends Component{
                 for(let i in users){
                     if(users[i].uid === e.value || users[i].phoneNumber === e.value){
                         this.setState({
-                            error : "Uid already exists"
+                            error : "USER WITH PROVIDED MOBILE NO. ALREADY EXISTS"
                         })
                         return false
                     }
                 }
             })
         }
-        else if(e.name==='email'){
+        else if(e.target.name==='email'){
             let reg=/^\S+@\S+$/
-            if(!e.value.match(reg)){
+            if(!e.target.value.match(reg)){
                 this.setState({
-                    error : 'enter the valid EmailId@  '
-                })
-                return false
-            }
-        }
-        else if(e.name==='address'){
-            if(!e.value){
-                this.setState({
-                    error : 'enter the Address'
+                    error : 'INVALID EMIAL ID'
                 })
                 return false
             }
@@ -95,8 +97,10 @@ class Container extends Component{
             error:''
         })
         this.validate({
-            name : e.target.name,
-            value : e.target.value
+            target:{
+                name : e.target.name,
+                value : e.target.value
+            }
         })
     }
 

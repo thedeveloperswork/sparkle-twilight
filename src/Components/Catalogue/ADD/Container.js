@@ -12,12 +12,20 @@ class Container extends Component{
     }
     submit = (e) => {
         e.preventDefault();
-        console.log(this.state)
+        // console.log(this.state)
+        for(let i in this.state){
+            if(!this.validate({
+                target : {
+                    name : i,
+                    value : this.state[i]
+                }
+            })) return;
+        }
         const data = {
             name : this.state.productName,
             price : this.state.price,
             parent : this.state.parent,
-            description : this.state.description 
+            description : this.state.description
         }
         this.props.middleware.createItem(data,(response) => {
             // console.log(response)
@@ -32,35 +40,26 @@ class Container extends Component{
             }
         })
     }
-    validate = (e) =>{
-        if(e.name==='productName'){
-            let reg= /^[A-z0-9\s_.]{3,}/
-            if(!e.value.match(reg)){
+    validate = (e) => {
+        if(e.target.name === 'productName'){
+            let reg= /^.{3,}$/
+            if(!e.target.value.match(reg)){
                 this.setState({
-                    error : 'enter the name correctly'
-                })
-                
-                return false
-            }
-        }
-        else if(e.name==='category'){
-            if(!e.value || e.value === '---'){
-                this.setState({
-                    error : 'select the cat correctly'
+                    error : 'PRODUCT NAME INCORRECT'
                 })
                 return false
             }
         }
-        else if(e.name==='price'){
+        else if(e.target.name==='price'){
             let reg = /[0-9]+/
-            if(!e.value.match(reg)){
+            if(!e.target.value.match(reg)){
                 this.setState({
-                    error : 'enter the price correctly'
+                    error : 'PRICE IS INVALID'
                 })
                 return false
-            }else if(parseInt(e.value) < 0){
+            }else if(parseInt(e.target.value) < 0){
                 this.setState({
-                    error : 'enter the price correctly'
+                    error : 'PRICE IS INVALID'
                 })
                 return false
             }
@@ -76,8 +75,10 @@ class Container extends Component{
         })
 
         this.validate({
-            name : e.target.name,
-            value : e.target.value
+            target : {
+                name : e.target.name,
+                value : e.target.value
+            }
         })
        
     }

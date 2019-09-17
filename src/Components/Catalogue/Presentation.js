@@ -10,7 +10,6 @@ class Presentation extends React.Component {
     render(){
         return (
               <div>
-                  <h1>Catalogue</h1>
                   <Switch>
                     <Route path="/catalogue/add" component={() => <ADD middleware={this.props.middleware}/>}/>
                     <Route path="/catalogue/view" component={() => <VIEW middleware={this.props.middleware}/>}/>

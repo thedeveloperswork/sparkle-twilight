@@ -34,7 +34,7 @@ class Container extends Component{
             str += " - "
         this.state.availableItems.filter(item => item.parent === parent).map(item => {
             // console.log(item)
-                console.log(item)
+                // console.log(item)
                 this.categorieItems.push(
                     <option 
                         key={item.parent+"@"+item.id} 
@@ -54,7 +54,7 @@ class Container extends Component{
     render() {  
         return(
             <Presentation 
-            {...this.state}
+                {...this.state}
             />
         );
     }

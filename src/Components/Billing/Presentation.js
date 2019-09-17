@@ -9,15 +9,14 @@ class Presentation extends React.Component {
 
     render(){
         return (
-              <div>
-                  <h1>Billing</h1>
-                  <Switch>
+            <div>
+                <Switch>
                     <Route path="/billing/add" component={() => <ADD middleware={this.props.middleware}/>}/>
                     <Route path="/billing/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
                     <Route Path="/billing/payment" component={() => <EDIT middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/billing/add"/>
                 </Switch>
-              </div>
+            </div>
         )
     }
 }

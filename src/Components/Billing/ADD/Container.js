@@ -16,9 +16,9 @@ class Container extends Component{
                 const parents = response.data.filter(item => item.parent === "").map((item) => {
                     console.log(item)
                     // const e = <div></div>
-                    return <button type="button" key={item.id} onClick={this.laodChild} id={item.id} name="0">{item.name}</button>
+                    return <button type="button" className="btn btn-sm btn-outline-dark ml-auto mr-auto" key={item.id} onClick={this.laodChild} id={item.id} name="0">{item.name}</button>
                 }) 
-                const list = [<div>{parents}</div>]
+                const list = [<div className="container border">{parents}</div>]
                 this.setState({
                     list : list
                 })
@@ -31,7 +31,7 @@ class Container extends Component{
         if(e.target.name === "username"){
             if(!e.target.value.match(/^\+[0-9]{1,}[0-9]{10}$/)){
                 return this.setState({
-                    error : "Mobile number is incorrect, please include the country code too",
+                    error : "INVALID MOBILE NUMBER",
                     parents : ''
                 })
             }else{
@@ -48,7 +48,7 @@ class Container extends Component{
                             else
                                 this.setState({
                                     cart : {items : {},total : ''},
-                                    cartBlock : <div>NO ITEMS IN CART</div>
+                                    cartBlock : <tr><td>NO ITEMS IN CART</td></tr>
                                 })
                         })
                         this.setState({
@@ -83,17 +83,18 @@ class Container extends Component{
             if(!cart.items[i])
                 continue
             const jsx = (
-                <div key={cart.items[i].id}>
-                    <div>Name : {cart.items[i].name}</div>
-                    <div>Price : {cart.items[i].price}</div>
-                </div>
+                <tr key={cart.items[i].id}>
+                    <td>{cart.items[i].name}</td>
+                    <td>{cart.items[i].price}</td>
+                </tr>
             )
             cartBlock.push(jsx)
         }
         const jsx = (
-            <div key="total">
-                <div>Total : {cart.total}</div>
-            </div>
+            <tr key="total">
+                <td>Total</td>
+                <td>{cart.total}</td>
+            </tr>
         )
         cartBlock.push(jsx)
         return cartBlock
@@ -150,7 +151,7 @@ class Container extends Component{
             level : level
         })
         const childs = this.state.data.filter(item => item.parent === e.target.id).map(item => {
-            return <button type="button" key={item.id} onClick={this.laodChild} name={parseInt(e.target.name)+1} id={item.id}>{item.name}</button>
+            return <button type="button" className="btn btn-sm btn-outline-dark ml-auto mr-auto" key={item.id} onClick={this.laodChild} name={parseInt(e.target.name)+1} id={item.id}>{item.name}</button>
         })
         let old = [...this.state.list]
         // old.pop()
@@ -158,7 +159,7 @@ class Container extends Component{
         for (let i = 0; i < parseInt(e.target.name) + 1; i++) {
             list.push(old[i])
         }
-        list.push(<div>{list[list.length-1]}{childs}</div>)
+        list.push(<div className="border">{list[list.length-1]}<div className="container">{childs}</div></div>)
         // console.log(list)
         this.setState({
             list : list,

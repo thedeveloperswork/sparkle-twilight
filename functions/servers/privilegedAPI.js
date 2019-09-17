@@ -8,12 +8,17 @@ class PrivilegedAPI{
 
         app.post('/createItem',(request,response)=>{
             //console.log(request)
+            if(!request.body.uid || !request.body.parent || !request.body.price || !request.body.name)
+                throw new Error('data/incorrect-parameters')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
                 if(res.user_id !== request.body.uid)
                     throw new Error('auth/wrong-password')
+
+                return firebase.firestore().collection('CATALOGUE_ITEMS').where("name","==",request.body.name)
+            }).then(res => {
                 const ref = firebase.firestore().collection('CATALOGUE_ITEMS').doc()
                 const id = ref.id
                 console.log(id,request.body)
@@ -37,6 +42,12 @@ class PrivilegedAPI{
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
                     })
+                }else if(err.toString().split('\n')[0] === 'Error: data/incorrect-parameters'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "data/incorrect-parameters",
+                        message : "Parameters supplied are insufficient to complete the process."
+                    })
                 }
                 return response.status(200).send(err)
             })
@@ -44,6 +55,8 @@ class PrivilegedAPI{
 
         app.post('/updateItem',(request,response)=>{
             //console.log(request)
+            if(!request.body.uid || !request.body.parent || !request.body.price || !request.body.name)
+                throw new Error('data/incorrect-parameters')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
             .then(res => {
@@ -69,6 +82,12 @@ class PrivilegedAPI{
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
                     })
+                }else if(err.toString().split('\n')[0] === 'Error: data/incorrect-parameters'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "data/incorrect-parameters",
+                        message : "Parameters supplied are insufficient to complete the process."
+                    })
                 }
                 return response.status(200).send(err)
             })
@@ -76,6 +95,8 @@ class PrivilegedAPI{
 
         app.post('/removeItem',(request,response)=>{
             //console.log(request)
+            if(!request.body.uid || !request.body.id)
+                throw new Error('data/incorrect-parameters')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
             .then(res => {
@@ -95,6 +116,12 @@ class PrivilegedAPI{
                     return response.status(200).send({
                         code : "auth/wrong-password",
                         message : "The password is invalid or the user does not have a password."
+                    })
+                }else if(err.toString().split('\n')[0] === 'Error: data/incorrect-parameters'){
+                    // console.log('user id wrong')
+                    return response.status(200).send({
+                        code : "data/incorrect-parameters",
+                        message : "Parameters supplied are insufficient to complete the process."
                     })
                 }
                 return response.status(200).send(err)
