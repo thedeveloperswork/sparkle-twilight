@@ -1,14 +1,16 @@
 import React from 'react';
 
 class Presentation extends React.Component {
-    
-  render(){
+  state = {}
+
+  render() {
     return (
-      <div className="container">
-          <h1>Hello</h1>
+      <div className="container text-center">
+        <h1>HOME PAGE OF SPARKLE TWILIGHT</h1>
       </div>
-    )
+    );
   }
+  
 }
 
 export default Presentation;
