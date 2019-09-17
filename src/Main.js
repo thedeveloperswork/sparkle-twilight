@@ -5,6 +5,7 @@ import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom';
 import Firebase from './Middleware';
 import Navbar from './Components/Navbar';
 import Footer from './Components/Footer';
+import GoogleAd from './Components/GoogleAd'
 
 import Login from './Components/Signin';
 import ChangePassword from './Components/ChangePassword';
@@ -55,9 +56,9 @@ class App extends React.Component {
             <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
             <Route path="/billing" component={() => <Billing middleware={this.firebase}/>} />
             <Route path="/change-password" component={() => <ChangePassword middleware={this.firebase}/>} />
-            
             <Redirect exact from="/login" to="/"/>
           </Switch>
+          <GoogleAd/>
           <Footer/>
         </BrowserRouter>
       )
@@ -71,6 +72,7 @@ class App extends React.Component {
                 <Route path="/login" component={() => <Login middleware={this.firebase}/>} />
                 <Redirect exact from="/logout" to="/"/>
               </Switch>
+              <GoogleAd/>
               <Footer />
             </BrowserRouter>
           </div>

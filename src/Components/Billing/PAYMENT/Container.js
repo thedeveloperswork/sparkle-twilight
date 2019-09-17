@@ -3,7 +3,8 @@ import Presentation from './Presentation';
 class Container extends Component{
     state = {
         cart : {},
-        level : {}
+        level : {},
+        cartBlock: <tr><td>NO ITEMS IN CART</td></tr>
     }
     componentDidMount(){
         this.props.middleware.getItems((response) => {
@@ -97,18 +98,22 @@ class Container extends Component{
             if(!cart.items[i])
                 continue
             const jsx = (
-                <div key={cart.items[i].id}>
-                    <div>Name : {cart.items[i].name}</div>
-                    <div>Price : {cart.items[i].price}</div>
-                    <button type="button" onClick={this.updateCart} id={cart.items[i].id}>REMOVE</button>
-                </div>
+                <tr key={cart.items[i].id}>
+                    <td className="text-dark">{cart.items[i].name}</td>
+                    <td className="text-dark">{cart.items[i].price}</td>
+                    <td>
+                        <button type="button" className="btn btn-danger" onClick={this.updateCart} id={cart.items[i].id}>X</button>
+                    </td>
+                </tr>
             )
             cartBlock.push(jsx)
         }
         const jsx = (
-            <div key="total">
-                <div>Total : {cart.total}</div>
-            </div>
+            <tr key="total">
+                <td>Total</td>
+                <td>{cart.total}</td>
+                <td></td>
+            </tr>
         )
         cartBlock.push(jsx)
         return cartBlock

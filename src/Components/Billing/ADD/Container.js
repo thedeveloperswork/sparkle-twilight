@@ -3,7 +3,8 @@ import Presentation from './Presentation';
 class Container extends Component{
     state = {
         cart : {},
-        level : {}
+        level : {},
+        cartBlock: <tr><td>NO ITEMS IN CART</td></tr>
     }
     componentDidMount(){
         this.props.middleware.getItems((response) => {
