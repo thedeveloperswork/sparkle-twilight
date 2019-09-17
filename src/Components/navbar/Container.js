@@ -16,8 +16,8 @@ class Container extends Component{
                     if(!action.code){
                         this.setState({
                             status : (
-                                <li onClick={this.props.middleware.signout}>
-                                    <Link to="/logout">
+                                <li className="nav-item" onClick={this.props.middleware.signout}>
+                                    <Link to="/logout" className="nav-link btn btn-danger">
                                         LOGOUT, {this.props.middleware.state.user.displayName} <span className="glyphicon glyphicon-log-out"/>
                                     </Link>
                                 </li>
@@ -31,8 +31,8 @@ class Container extends Component{
         }else{
             this.setState({
                 status : (
-                    <li>
-                        <Link to="/login">
+                    <li className="nav-item">
+                        <Link to="/login" className="nav-link btn btn-info">
                             <span className="glyphicon glyphicon-log-in"/> LOGIN
                         </Link>
                     </li>
@@ -46,11 +46,11 @@ class Container extends Component{
     heads = (services,service) => {
         return services[service].map(l => {
             return(
-                <li key={l}>
-                    <NavLink to={"/"+service.toLowerCase().split(' ').join("-")+"/"+l.toLowerCase().split(' ').join("-")}>
+                // <li key={l}>
+                    <NavLink className="dropdown-item" to={"/"+service.toLowerCase().split(' ').join("-")+"/"+l.toLowerCase().split(' ').join("-")}>
                         {l}
                     </NavLink>
-                </li>
+                // </li>
             )
         })
     }
@@ -63,16 +63,16 @@ class Container extends Component{
         const li = servArrays.map(l => {
             if(services[l].length > 0)
                 return(
-                    <li key={l}>
+                    <li className="nav-item dropdown" key={l}>
                         <Link 
-                            className="dropdown-toggle" data-toggle="dropdown" 
+                            className="dropdown-toggle nav-link" data-toggle="dropdown" 
                         to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</Link>
-                        <ul className="dropdown-menu">{this.heads(services,l)}</ul>
+                        <div className="dropdown-menu">{this.heads(services,l)}</div>
                     </li>
                 )
             return(
-                <li key={l}>
-                    <NavLink to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</NavLink>
+                <li className="nav-item" key={l}>
+                    <NavLink className="nav-link" to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</NavLink>
                 </li>
             )
         })
