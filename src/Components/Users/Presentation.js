@@ -1,5 +1,6 @@
 import React from 'react';
 import {Route,Redirect,Switch} from 'react-router-dom'
+import GoogleAd from '../GoogleAd'
 
 import ADD from './ADD'
 import VIEW from './VIEW'
@@ -18,6 +19,7 @@ class Presentation extends React.Component {
                     <Route path="/users/reset-password" component={() => <RESETPASSWORD middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/users/add"/>
                 </Switch>
+                <GoogleAd/>
               </div>
         )
     }

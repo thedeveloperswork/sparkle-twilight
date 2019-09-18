@@ -141,7 +141,7 @@ class PrivilegedAPI{
                     throw new Error('auth/wrong-password')
                 return firebase.firestore().collection('USERS').doc(request.body.phoneNumber).set({
                     role : request.body.role,
-                    displayName : request.body.displayName,
+                    displayName : request.body.displayName.toUpperCase(),
                     address : request.body.address,
                     email : request.body.email
                 },{merge:true})
@@ -222,7 +222,7 @@ class PrivilegedAPI{
                     role : "USER",
                     uid : request.body.phoneNumber,
                     email : request.body.email,
-                    displayName : request.body.displayName,
+                    displayName : request.body.displayName.toUpperCase(),
                     phoneNumber : request.body.phoneNumber,
                     parent : request.body.uid,
                     address : request.body.address

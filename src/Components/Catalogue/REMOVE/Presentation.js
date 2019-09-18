@@ -27,7 +27,7 @@ class Presentation extends React.Component {
                         <div className="row mt-3 mb-3 form-group">
                             <div className="col-lg-4 col-2" />
                             <div className="col-lg-2 col-4">
-                                <button className="btn btn-outline-info" type="submit" onClick={this.props.submit}>REMOVE</button>
+                                <button className="btn btn-outline-danger" type="submit" onClick={this.props.submit}>REMOVE</button>
                             </div>
                             <div className="col-lg-2 col-4">
                                 <button className="btn btn-outline-dark" type="reset" variant="primary" disabled={this.props.btnDisabled} >RESET</button>

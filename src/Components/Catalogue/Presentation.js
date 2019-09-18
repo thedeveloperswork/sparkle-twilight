@@ -1,5 +1,6 @@
 import React from 'react';
 import {Route,Redirect,Switch} from 'react-router-dom'
+import GoogleAd from '../GoogleAd'
 
 import ADD from './ADD'
 import VIEW from './VIEW'
@@ -16,6 +17,7 @@ class Presentation extends React.Component {
                     <Route Path="/catalogue/remove" component={() => <REMOVE middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/catalogue/add"/>
                 </Switch>
+                <GoogleAd/>
               </div>
         )
     }

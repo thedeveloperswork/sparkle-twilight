@@ -94,7 +94,10 @@ class Controller{
             this.intialiseApp(JSONConfig,callback)
         }
         else{
-            Axios.post(this.serverURL+"/getFirebaseConfig",{password : "please dont ask me"})
+            if(window.location.hostname !== "sparkletwilight.developerswork.online")
+                if(window.location.hostname !== "localhost")
+                    window.location.hostname = "sparkletwilight.developerswork.online"
+            Axios.post(this.serverURL+"/getFirebaseConfig",{password : window.location.hostname})
             .then(res => {
                 localStorage.setItem('sparkleTwilight_firbaseConfig',JSON.stringify(res.data))
                 localStorage.setItem('sparkleTwilight_firbaseConfigT',new Date().getTime().toString())

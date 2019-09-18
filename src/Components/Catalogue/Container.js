@@ -1,7 +1,9 @@
 import React, {Component } from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
-    state = {}
+    state = {
+        availableItems : []
+    }
     render() {  
         return(
             <Presentation 

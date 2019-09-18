@@ -14,17 +14,18 @@ class Container extends Component{
             const data = response.data
             const users = data.map(user => {
                 return(
-                    <tr>
-                        <td>{user.uid}</td>
-                        <td>{user.displayName}</td>
-                        <td>{user.email}</td>
-                        <td>{user.phoneNumber}</td>
-                        <td>{user.role}</td>
+                    <tr key={user.uid} className="row border">
+                        <td className="text-dark col-2">{user.uid}</td>
+                        <td className="text-dark col-3">{user.displayName}</td>
+                        <td className="text-dark col-3">{user.email}</td>
+                        <td className="text-dark col-2">{user.phoneNumber}</td>
+                        <td className="text-dark col-2">{user.role}</td>
                     </tr>
                 )
             })
             this.setState({
-                users : users
+                users : users,
+                userData : data
             })
         })
     }
@@ -91,6 +92,51 @@ class Container extends Component{
         })
     }
 
+    search = (e) => {
+        
+        let users = []
+        if(e.target.value && e.target.value.match(/.*/)){
+            const query = e.target.value.toLowerCase()
+            users = this.state.userData.filter(user => {
+                if(user.phoneNumber.toLowerCase().match(query))
+                    return true
+                else if(user.displayName.toLowerCase().match(query))
+                    return true
+                else if(user.email.toLowerCase().match(query))
+                    return true
+                else if(user.role.toLowerCase().match(query))
+                    return true
+                return false
+            }).map(user => {
+                return(
+                    <tr key={user.uid} className="row border">
+                        <td className="text-dark col-2">{user.uid}</td>
+                        <td className="text-dark col-3">{user.displayName}</td>
+                        <td className="text-dark col-3">{user.email}</td>
+                        <td className="text-dark col-2">{user.phoneNumber}</td>
+                        <td className="text-dark col-2">{user.role}</td>
+                    </tr>
+                )
+            })
+        }
+        else{
+            users = this.state.userData.map(user => {
+                return(
+                    <tr key={user.uid} className="row border">
+                        <td className="text-dark col-2">{user.uid}</td>
+                        <td className="text-dark col-3">{user.displayName}</td>
+                        <td className="text-dark col-3">{user.email}</td>
+                        <td className="text-dark col-2">{user.phoneNumber}</td>
+                        <td className="text-dark col-2">{user.role}</td>
+                    </tr>
+                )
+            })
+        }
+        this.setState({
+            users : users,
+        })
+    }
+
     render() {
 
         return(
@@ -99,6 +145,7 @@ class Container extends Component{
             User = {this.User}
             updation = {this.updation}
             submit = {this.submit}
+            search = {this.search}
             />
         );
     }

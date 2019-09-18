@@ -77,13 +77,13 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
     const conditions = { hostname: request.hostname, type: request.method, parameters: request.body }
     response.set('Cache-Control','public, max-age=300, s-maxage=600');
     if (conditions.type !== 'POST') {
-        console.log(conditions);
+        // console.log(conditions);
         return cors(request, response, () => {
             response.status(200).send('HOW ON EARTH YOU EXISTS...')
         });
     }
-    else if (conditions.parameters.password !== "please dont ask me") {
-        console.log(conditions);
+    else if (conditions.parameters.password !== "sparkletwilight.developerswork.online" && conditions.parameters.password !==  "localhost") {
+        // console.log(conditions);
         return cors(request, response, () => {
             response.status(200).send('LANGUAGE WILL BE BADASS NOW :)')
         });
