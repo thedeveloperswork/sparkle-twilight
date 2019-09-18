@@ -99,14 +99,19 @@ class Controller{
                     window.location.hostname = "sparkletwilight.developerswork.online"
             Axios.post(this.serverURL+"/getFirebaseConfig",{password : window.location.hostname})
             .then(res => {
+                if(res.data){
+                    if (!res.data.apiKey){
+                        throw new Error('something failed')
+                    }
+                }
                 localStorage.setItem('sparkleTwilight_firbaseConfig',JSON.stringify(res.data))
                 localStorage.setItem('sparkleTwilight_firbaseConfigT',new Date().getTime().toString())
                 this.intialiseApp(res.data,callback)
             }).catch(err => {
                 console.log(err)
                 callback({
-                    code : 'network-error',
-                    message : 'please check your internet connection and try again'
+                    code : 'network/connection-failed',
+                    message : 'Sorry for the trouble seems to be services are not working'
                 })
             });
         }
