@@ -9,10 +9,9 @@ class Presentation extends React.Component {
       <div className="container text-center">
         <h1>HOME PAGE OF SPARKLE TWILIGHT</h1>
         <div className="row">
-          <div className="col-3"><GoogleAd/></div>
-          <div className="col-3"><GoogleAd/></div>
-          <div className="col-3"><GoogleAd/></div>
-          <div className="col-3"><GoogleAd/></div>
+          <div className="col-6"><GoogleAd/></div>
+          <div className="col-6"><GoogleAd/></div>
+          {/* <div className="col-4"><GoogleAd/></div> */}
         </div>
       </div>
     );

@@ -60,6 +60,7 @@ class App extends React.Component {
             <Route path="/reports" component={() => <Reports middleware={this.firebase}/>}/>
             <Redirect exact from="/login" to="/"/>
           </Switch>
+          <GoogleAd />
           <Footer/>
         </BrowserRouter>
       )

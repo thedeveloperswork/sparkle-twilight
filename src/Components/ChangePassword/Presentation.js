@@ -54,7 +54,6 @@ class Presentation extends React.Component {
                 </div>
               </div>
             </div>
-            <GoogleAd/>
           </form>
         )
     }

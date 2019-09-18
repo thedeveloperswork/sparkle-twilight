@@ -17,8 +17,6 @@ class Presentation extends React.Component {
                     <Route Path="/billing/payment" component={() => <EDIT middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/billing/add"/>
                 </Switch>
-                
-                <GoogleAd/>
             </div>
         )
     }

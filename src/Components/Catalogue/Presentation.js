@@ -17,7 +17,6 @@ class Presentation extends React.Component {
                     <Route Path="/catalogue/remove" component={() => <REMOVE middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/catalogue/add"/>
                 </Switch>
-                <GoogleAd/>
               </div>
         )
     }

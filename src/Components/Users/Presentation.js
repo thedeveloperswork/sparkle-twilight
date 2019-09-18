@@ -19,7 +19,6 @@ class Presentation extends React.Component {
                     <Route path="/users/reset-password" component={() => <RESETPASSWORD middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/users/add"/>
                 </Switch>
-                <GoogleAd/>
               </div>
         )
     }

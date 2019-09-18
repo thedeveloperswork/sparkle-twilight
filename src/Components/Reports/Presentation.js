@@ -13,7 +13,6 @@ class Presentation extends React.Component {
                     <Route path="/reports/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
                     <Redirect from="**" to="/reports/view"/>
                 </Switch>
-                <GoogleAd/>
               </div>
         )
     }
