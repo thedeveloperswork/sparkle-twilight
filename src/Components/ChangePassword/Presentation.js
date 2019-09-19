@@ -1,5 +1,5 @@
 import React from 'react';
-import GoogleAd from '../GoogleAd'
+// import GoogleAd from '../GoogleAd'
 class Presentation extends React.Component {
     
     render(){

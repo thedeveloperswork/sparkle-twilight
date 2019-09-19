@@ -1,6 +1,6 @@
 import React from 'react';
 import {Route,Redirect,Switch} from 'react-router-dom'
-import GoogleAd from '../GoogleAd'
+// import GoogleAd from '../GoogleAd'
 
 import VIEW from './VIEW'
 

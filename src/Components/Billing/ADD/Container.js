@@ -93,8 +93,8 @@ class Container extends Component{
         }
         const jsx = (
             <tr key="total">
-                <td>Total</td>
-                <td>{cart.total}</td>
+                <td><strong>Total</strong></td>
+                <td className="text-dark"><strong>{cart.total}</strong></td>
             </tr>
         )
         cartBlock.push(jsx)
@@ -168,11 +168,37 @@ class Container extends Component{
         })
         
     }
+
+    print = () => {
+        if(!this.state.cart.items || !this.state.cart.total)
+            return;
+        var pri = document.getElementById("ifmcontentstoprint").contentWindow;
+        pri.document.open();
+        pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+        pri.document.write("<h3 align='center'>SPARKLE TWILIGHT</h3><hr/>")
+        const date = new Date()
+        pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+date.getMonth()+"-"+date.getFullYear()+"</h4>")
+
+        pri.document.write("<h3 align='center'>Customer name : "+this.state.user.displayName+"</h3><hr/>")
+
+        var content = document.getElementById("cart");
+        pri.document.write(content.outerHTML);
+        pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
+        pri.document.write("<h5 align='right'>SIGNATURE<br/>("+this.props.middleware.state.user.displayName+")</h5>")
+        pri.document.write("<br/><br/>")
+
+        pri.document.write("</div>")
+        pri.document.close();
+        pri.focus();
+        pri.print();
+    }
+
     render() {  
         return(
             <Presentation 
                 {...this.state}
                 update = {this.update}
+                print = {this.print}
             />
         );
     }

@@ -30,6 +30,7 @@ class Container extends Component{
                     }
                     const jsx = (
                         <tr key={j}>
+                            <td><button className="btn btn-light" type="button" onClick={this.print_bill}>PRINT</button></td>
                             <td>{i}</td>
                             <td>{divs}</td>
                             <td>{data[i][j].total}</td>
@@ -44,6 +45,9 @@ class Container extends Component{
             })
         })
 
+    }
+    print_bill = () => {
+        console.log()
     }
     render() {  
         return(

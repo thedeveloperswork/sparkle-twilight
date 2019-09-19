@@ -10,6 +10,11 @@ class Container extends Component{
         this.props.middleware.getItems((response) => {
             console.log(response)
             if(!response.code){
+                if(!this.props.middleware.state.database){
+                    this.setState({
+                        error : "CONNECTION ERROR, PLEASE REFRESH THE PAGE"
+                    })
+                }
                 this.setState({
                     data : response.data,
                     db : this.props.middleware.state.database,
@@ -31,6 +36,7 @@ class Container extends Component{
                 this.props.middleware.getUid(e.target.value,(response) => {
                     if(!response.code){
                         const data = response.data
+                        console.log(this.state)
                         this.state.db.ref('/'+data.uid).once('value').then(res => {
                             const val = res.val()
                             if(val)
