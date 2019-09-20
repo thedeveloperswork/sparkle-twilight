@@ -4,6 +4,7 @@ class Presentation extends React.Component {
     render(){
         return (
             <form onSubmit={this.props.submit} className="mt-5 mb-5 container text-center">
+                <iframe id="ifmcontentstoprint" title="ifmcontentstoprint" style={{height: "0px",width: "0px",position: "absolute",display:"none"}}></iframe>
                 <div className="card mt-5 mb-5">
                     <div className="card-header text-danger">
                         {this.props.error}
@@ -30,14 +31,13 @@ class Presentation extends React.Component {
                         <div className="row mt-3 mb-3 form-group">
                             <div className="col-1"/>
                             <div className="col-10">
-                                <table width="100%" className="border">
+                                <table id="cart" width="100%" className="border">
                                     <tbody>
                                         <tr>
                                             <th>NAME</th>
                                             <th>PRICE</th>
                                             <th></th>
                                         </tr>
-
                                         {this.props.cartBlock}
                                     </tbody>
                                 </table>

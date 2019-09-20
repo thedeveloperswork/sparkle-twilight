@@ -9,7 +9,7 @@ class Container extends Component{
     getItems = () => {
         let scope = this
         this.props.middleware.getItems((response) => {
-            if(!response.code && response.data){
+            if(response.data){
                 response.data.push({
                     name : ""
                 })
@@ -23,7 +23,6 @@ class Container extends Component{
         })
     }
 
-    categorieItems = {}
     loadItems = (nextLoad,parent = "") => {
         // let array = []
         if(parent === ""){
@@ -39,10 +38,12 @@ class Container extends Component{
                     <option 
                         key={item.parent+"@"+item.id} 
                         value={nextLoad+"@"+item.id+"@"+item.parent} 
-                        onClick={this.loadCategories}>
+                        onClick={this.loadCategories}
+                        >
                             {str + item.name}
                     </option>
                 )
+                // console.log(this.categorieItems[this.categorieItems.length-1])
                 this.loadItems(nextLoad+1,item.id)
                 // if(arr.length > 0)
                 //     this.categorieItems.push(arr)
@@ -51,10 +52,14 @@ class Container extends Component{
         return this.categorieItems
     }
 
+    search = (e) => {
+    }
+
     render() {  
         return(
             <Presentation 
                 {...this.state}
+                search = {this.search}
             />
         );
     }

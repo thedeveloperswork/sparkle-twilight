@@ -177,7 +177,7 @@ class Container extends Component{
         pri.document.write("<div style='border:1px solid black;padding:5%;'>")
         pri.document.write("<h3 align='center'>SPARKLE TWILIGHT</h3><hr/>")
         const date = new Date()
-        pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+date.getMonth()+"-"+date.getFullYear()+"</h4>")
+        pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+(date.getMonth()+1)+"-"+date.getFullYear()+"</h4>")
 
         pri.document.write("<h3 align='center'>Customer name : "+this.state.user.displayName+"</h3><hr/>")
 
@@ -185,7 +185,6 @@ class Container extends Component{
         pri.document.write(content.outerHTML);
         pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
         pri.document.write("<h5 align='right'>SIGNATURE<br/>("+this.props.middleware.state.user.displayName+")</h5>")
-        pri.document.write("<br/><br/>")
 
         pri.document.write("</div>")
         pri.document.close();

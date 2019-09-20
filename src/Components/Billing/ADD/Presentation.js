@@ -33,7 +33,7 @@ class Presentation extends React.Component {
                                 {this.props.parents}
                             </div>
                             <div className="col-4 col-lg-4">
-                                <div class="row mb-3 form-group">                                   
+                                <div className="row mb-3 form-group">                                   
                                     <div className="col-3"/>
                                     <div className="col-6">
                                         <button className="btn btn-outline-info" type="button" onClick={this.props.print}>PRINT</button>

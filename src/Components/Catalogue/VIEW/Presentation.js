@@ -13,6 +13,17 @@ class Presentation extends React.Component {
                     </div>
                     <div className="card-body">
                         <h4 className="card-title text-dark">VIEW CATEGORIES / ITEMS</h4>
+                        {/* <div className="row mt-3 mb-3 form-group">
+                            <div className="col col-lg-8"/>
+                            <div className="col col-lg-4">
+                                <div className="input-group">
+                                    <div className="input-group-prepend">
+                                        <span className="input-group-text">@</span>
+                                    </div>
+                                    <input className="btn-outline-secondary btn form-control" onChange={this.props.search} type="text" placeholder="details"/>
+                                </div>
+                            </div>
+                        </div> */}
                         <div className="container text-left">
                             {this.props.items}
                         </div>

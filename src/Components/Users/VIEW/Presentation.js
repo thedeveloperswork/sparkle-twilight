@@ -13,7 +13,6 @@ class Presentation extends React.Component {
               <div className="card-body">
                 <h4 className="card-title text-dark">USERS LIST</h4>
                 <div className="row mt-3 mb-3 form-group">
-                  
                   <div className="col col-lg-8"/>
                   <div className="col col-lg-4">
                     <div className="input-group">

@@ -47,7 +47,7 @@ class Container extends Component{
                             else
                                 this.setState({
                                     cart : {items : {},total : ''},
-                                    cartBlock : <div>NO ITEMS IN CART</div>
+                                    cartBlock : <tr><td>NO ITEMS IN CART</td></tr>
                                 })
                         })
                         this.setState({
@@ -116,9 +116,8 @@ class Container extends Component{
         }
         const jsx = (
             <tr key="total">
-                <td>Total</td>
-                <td>{cart.total}</td>
-                <td></td>
+                <td><strong>Total</strong></td>
+                <td className="text-dark"><strong>{cart.total}</strong></td>
             </tr>
         )
         cartBlock.push(jsx)
@@ -138,6 +137,25 @@ class Container extends Component{
         this.props.middleware.makePayment({username:this.state.username},(response) => {
             console.log(response)
             if(!response.code){
+                var pri = document.getElementById("ifmcontentstoprint").contentWindow;
+                pri.document.open();
+                pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+                pri.document.write("<h3 align='center'>SPARKLE TWILIGHT</h3><hr/>")
+                const date = new Date()
+                pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+(date.getMonth()+1)+"-"+date.getFullYear()+"</h4>")
+
+                pri.document.write("<h3 align='center'>Customer name : "+this.state.user.displayName+"</h3><hr/>")
+
+                var content = document.getElementById("cart");
+                pri.document.write(content.outerHTML);
+                pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
+                pri.document.write("<h5 align='right'>SIGNATURE<br/>("+this.props.middleware.state.user.displayName+")</h5>")
+
+                pri.document.write("</div>")
+                pri.document.close();
+                pri.focus();
+                pri.print();
+                pri.print();
                 return this.setState({
                     error : "TRANSATION COMPLETED SUCCESFULLY",
                     username : '',
