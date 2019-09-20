@@ -9,7 +9,7 @@ class Presentation extends React.Component {
 
               <div className="navbar-header">
                 <Link className="navbar-brand" to="/">
-                  <img alt="logo" style={{height:"80px"}} src="../favico.png"/>
+                  <img alt="logo" style={{height:"40px"}} src="https://firebasestorage.googleapis.com/v0/b/sparkle-twilight.appspot.com/o/IMAGES%2FLogoMakr_7b6EzY.png?alt=media&token=ab962ee2-548c-4c2f-8512-ddfd2d43663f"/>
                 </Link>
               </div>
               <button className="navbar-toggler d-md-none" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">

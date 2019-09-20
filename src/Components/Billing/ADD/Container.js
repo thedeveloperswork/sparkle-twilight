@@ -7,6 +7,11 @@ class Container extends Component{
         cartBlock: <tr><td>NO ITEMS IN CART</td></tr>
     }
     componentDidMount(){
+        this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
+        this.pri.document.open();
+        this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+        this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://firebasestorage.googleapis.com/v0/b/sparkle-twilight.appspot.com/o/IMAGES%2FLogoMakr_7b6EzY.png?alt=media&token=ab962ee2-548c-4c2f-8512-ddfd2d43663f'/></div><hr/>")
+        
         this.props.middleware.getItems((response) => {
             console.log(response)
             if(!response.code){
@@ -172,24 +177,21 @@ class Container extends Component{
     print = () => {
         if(!this.state.cart.items || !this.state.cart.total)
             return;
-        var pri = document.getElementById("ifmcontentstoprint").contentWindow;
-        pri.document.open();
-        pri.document.write("<div style='border:1px solid black;padding:5%;'>")
-        pri.document.write("<h3 align='center'>SPARKLE TWILIGHT</h3><hr/>")
         const date = new Date()
-        pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+(date.getMonth()+1)+"-"+date.getFullYear()+"</h4>")
-
-        pri.document.write("<h3 align='center'>Customer name : "+this.state.user.displayName+"</h3><hr/>")
+        
+        this.pri.document.write("<h3 align='center'>Customer name : "+this.state.user.displayName+"</h3><hr/>")
+        this.pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+(date.getMonth()+1)+"-"+date.getFullYear()+"</h4>")
 
         var content = document.getElementById("cart");
-        pri.document.write(content.outerHTML);
-        pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
-        pri.document.write("<h5 align='right'>SIGNATURE<br/>("+this.props.middleware.state.user.displayName+")</h5>")
+        this.pri.document.write(content.outerHTML);
+        this.pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
+        this.pri.document.write("<h5 align='right'>SIGNATURE<br/>("+this.props.middleware.state.user.displayName+")</h5>")
 
-        pri.document.write("</div>")
-        pri.document.close();
-        pri.focus();
-        pri.print();
+        this.pri.document.write("</div>")
+        this.pri.document.close();
+        this.pri.focus();
+        this.pri.print();
+        this.pri.document.clear();
     }
 
     render() {  
