@@ -1,7 +1,7 @@
 import React from 'react'
 
 const Presentation = props =>(
-    <footer className="page-footer justify-content-center navbar-dark font-small sticky-bottom pagination-centered" style={{backgroundColor:"#814C94"}}>
+    <footer className="page-footer justify-content-center bg-dark navbar-dark font-small sticky-bottom pagination-centered" style={{backgroundColor:"#814C94"}}>
         {/* <div className="container">
             <div className="row text-center">
                 <div className="footer-copyright container text-white">

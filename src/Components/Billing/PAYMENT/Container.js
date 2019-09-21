@@ -4,9 +4,12 @@ class Container extends Component{
     state = {
         cart : {},
         level : {},
-        cartBlock: <tr><td>NO ITEMS IN CART</td></tr>
+        cartBlock: <tr><td>NO ITEMS IN CART</td></tr>,
+        btnDisabled : false
     }
     componentDidMount(){
+        this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
+        this.pri.document.open()
         this.props.middleware.getItems((response) => {
             console.log(response)
             if(!response.code){
@@ -33,6 +36,11 @@ class Container extends Component{
                     cart : ""
                 })
             }else{
+                this.pri.document.clear()
+                this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+                this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
+                
+                this.pri.document.write("<div align='center'><stong>BILL</strong></div><hr/>")
                 this.props.middleware.getUid(e.target.value,(response) => {
                     if(!response.code){
                         const data = response.data
@@ -108,7 +116,7 @@ class Container extends Component{
                     <td className="text-dark">{cart.items[i].name}</td>
                     <td className="text-dark">{cart.items[i].price}</td>
                     <td>
-                        <button type="button" className="btn btn-danger" onClick={this.updateCart} id={cart.items[i].id}>X</button>
+                        <button type="button" disabled={this.state.btnDisabled} className="btn btn-danger" onClick={this.updateCart} id={cart.items[i].id}>X</button>
                     </td>
                 </tr>
             )
@@ -125,6 +133,9 @@ class Container extends Component{
     }
     submit = (e) => {
         e.preventDefault();
+        this.setState({
+            btnDisabled : true
+        })
         console.log(this.state)
         this.setState({
             error : ''
@@ -135,33 +146,32 @@ class Container extends Component{
             })
         }
         this.props.middleware.makePayment({username:this.state.username},(response) => {
-            console.log(response)
+            // console.log(response)
             if(!response.code){
-                var pri = document.getElementById("ifmcontentstoprint").contentWindow;
-                pri.document.open();
-                pri.document.write("<div style='border:1px solid black;padding:5%;'>")
-                pri.document.write("<h3 align='center'>SPARKLE TWILIGHT</h3><hr/>")
                 const date = new Date()
-                pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+(date.getMonth()+1)+"-"+date.getFullYear()+"</h4>")
-
-                pri.document.write("<h3 align='center'>Customer name : "+this.state.user.displayName+"</h3><hr/>")
+                this.pri.document.write("<div align='center'>Customer name: <strong>"+this.state.user.displayName+"</strong></div><hr/>")
+                this.pri.document.write("<h5 style='display:inline'><p align='left'>Reciept Id: "+response.data.recieptId+"</p>")
+                this.pri.document.write("<p align='right'>Date: "+date.getDate()+"-"+(date.getMonth()+1)+"-"+date.getFullYear()+"</p></h5>")
 
                 var content = document.getElementById("cart");
-                pri.document.write(content.outerHTML);
-                pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
-                pri.document.write("<h5 align='right'>SIGNATURE<br/>("+this.props.middleware.state.user.displayName+")</h5>")
+                this.pri.document.write(content.outerHTML);
+                this.pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
+                this.pri.document.write("<h5 align='right'>SIGNATURE<br/>("+this.props.middleware.state.user.displayName+")</h5>")
 
-                pri.document.write("</div>")
-                pri.document.close();
-                pri.focus();
-                pri.print();
-                pri.print();
+                this.pri.document.write("</div>")
+                this.pri.document.close();
+                this.pri.focus();
+                this.pri.print();
+                this.pri.print();
+                this.pri.document.clear();
                 return this.setState({
                     error : "TRANSATION COMPLETED SUCCESFULLY",
+                    recieptId : response.data.recieptId,
                     username : '',
                     cart : {},
                     cartBlock : "",
-                    customerInfo : ""
+                    customerInfo : "",
+                    btnDisabled : false
                 })
             }
             this.setState({
@@ -169,7 +179,8 @@ class Container extends Component{
                 username : '',
                 cart : {},
                 cartBlock : "",
-                customerInfo : ""
+                customerInfo : "",
+                btnDisabled : false
             })
         })
     }

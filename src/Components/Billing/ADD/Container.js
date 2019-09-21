@@ -8,9 +8,7 @@ class Container extends Component{
     }
     componentDidMount(){
         this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
-        this.pri.document.open();
-        this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
-        this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://firebasestorage.googleapis.com/v0/b/sparkle-twilight.appspot.com/o/IMAGES%2FLogoMakr_7b6EzY.png?alt=media&token=ab962ee2-548c-4c2f-8512-ddfd2d43663f'/></div><hr/>")
+        this.pri.document.open()
         
         this.props.middleware.getItems((response) => {
             console.log(response)
@@ -41,6 +39,11 @@ class Container extends Component{
                     parents : ''
                 })
             }else{
+                this.pri.document.clear()
+                this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+                this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
+        
+                this.pri.document.write("<div align='center'><stong>ESTIMATION SLIP</strong></div><hr/>")
                 this.props.middleware.getUid(e.target.value,(response) => {
                     if(!response.code){
                         const data = response.data
@@ -179,7 +182,7 @@ class Container extends Component{
             return;
         const date = new Date()
         
-        this.pri.document.write("<h3 align='center'>Customer name : "+this.state.user.displayName+"</h3><hr/>")
+        this.pri.document.write("<div align='center'>Customer name: <strong>"+this.state.user.displayName+"</strong></div><hr/>")
         this.pri.document.write("<h4 align='right'>Date : "+date.getDate()+"-"+(date.getMonth()+1)+"-"+date.getFullYear()+"</h4>")
 
         var content = document.getElementById("cart");

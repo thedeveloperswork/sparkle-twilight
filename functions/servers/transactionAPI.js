@@ -5,9 +5,13 @@ class TransactionAPI{
 
         app.post('/securePayment',(request,response)=>{
             //console.log(request)
-            if(!request.body.username || !request.body.uid || !request.body.date)
+            if(!request.body.username || !request.body.uid || !request.body.date || !request.body.timestamp)
                 throw new Error('data/incorrect-parameters')
             const token = request.baseUrl.toString().split('/')[2]
+            const collectionName = 'TRANSACTIONS/'+request.body.uid+'/'+request.body.date.year+'/'+request.body.date.month+'-'+request.body.date.day+'/'+request.body.username
+            var documentName = ""
+            var totalTransactions = 0
+            var presentTransactions = 0
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 //console.log(res.user_id,request.body.uid)
@@ -30,25 +34,60 @@ class TransactionAPI{
                 // if(cost !== data.total)
                 //     throw new Error('data/wrong-information')
                 return data
+            })
+            .then(res => {
+                // res = res.val()
+                // console.log(res)
+                const ref = firebase.firestore().collection(collectionName).doc()
+                documentName = ref.id
+                return ref.set({
+                    items : res.items,
+                    total : res.total,
+                    date : request.body.date,
+                    id : documentName,
+                    timestamp : request.body.timestamp,
+                    customerId : request.body.username,
+                    operatorId : request.body.uid
+                },{merge:true})
+            }).then(res => {
+                return firebase.database().ref('METADATA/TOTAL TRANSACTIONS').once('value')
+            }).then(res => {
+                const val = parseInt(res.val())+1
+                totalTransactions = val
+                return firebase.database().ref('METADATA/TOTAL TRANSACTIONS').set(val)
+            }).then(res => {
+                return firebase.database().ref('METADATA/PRESENT TRANSACTIONS').once('value')
+            }).then(res => {
+                const val = res.val()
+                let data = {}
+                if(val.date !== new Date().toLocaleDateString())
+                    data = {
+                        date : new Date().toLocaleDateString(),
+                        value : 1
+                    }
+                else
+                    data = {
+                        date : val.date,
+                        value : parseInt(val.value)+1
+                    }
+                presentTransactions = data.value
+                return firebase.database().ref('METADATA/PRESENT TRANSACTIONS').set(data)
             }).then(res => {
                 // res = res.val()
                 // console.log(res)
-                return firebase.firestore().collection('TRANSACTIONS/'+request.body.uid+'/'+request.body.date.year).doc(request.body.date.month+'-'+request.body.date.day).set({
-                    [request.body.username] : {
-                        [request.body.date.timestamp] : {
-                            items : res.items,
-                            total : res.total,
-                            date : request.body.date
-                        }
+                const ref = firebase.firestore().collection(collectionName).doc(documentName)
+                return ref.set({
+                    transactionNumber : totalTransactions,
+                    meta : {
+                        totalTransactions : totalTransactions,
+                        presentTransactions : presentTransactions
                     }
                 },{merge:true})
             }).then(res => {
-                const url = request.body.username
-                return firebase.database().ref(url).set({})
+                return firebase.database().ref(request.body.username).set({})
             }).then(res => {
                 return response.send({
-                    data : res,
-                    message: "Ready"
+                    recieptId : totalTransactions
                 })
             }).catch(err => {
                 console.log(err)

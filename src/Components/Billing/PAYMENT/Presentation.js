@@ -18,7 +18,7 @@ class Presentation extends React.Component {
                                 <label>Customer Mobile No.</label>
                             </div>
                             <div className="col-8 col-lg-4">
-                                <input type="text" className="form-control" name="username" placeholder="+919999999990" onChange={this.props.update} />
+                                <input type="text" disabled={this.props.btnDisabled} className="form-control" name="username" placeholder="+919999999990" onChange={this.props.update} />
                             </div>
                             <div className="col-0 col-lg-5 border">
                                 {this.props.customerInfo}
@@ -48,7 +48,7 @@ class Presentation extends React.Component {
                         <div className="row mt-3 mb-3 form-group">
                             <div className="col-4" />
                             <div className="col-4">
-                                <button className="btn btn-outline-danger" type="submit" onClick={this.props.submit}>PAY</button>
+                                <button disabled={this.props.btnDisabled} className="btn btn-outline-danger" type="submit" onClick={this.props.submit}>PAY</button>
                             </div>
                             <div className="col-4" />
                         </div>

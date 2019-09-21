@@ -25,16 +25,18 @@ class Presentation extends React.Component {
                 </div>
                 <div className="row mt-3 mb-3 form-group">
                   <div className="col-12">
-                    <table className="" width="100%" style={{maxHeight:"100px",overflow:"scroll"}} border="0"><tbody>
-                      <tr className="row">
-                        <th className="col-2">ID</th>
-                        <th className="col-3">NAME</th>
-                        <th className="col-3">EMAIL</th>
-                        <th className="col-2">MOBILE</th>
-                        <th className="col-2">ROLE</th>
-                      </tr>
-                      {this.props.users}
-                    </tbody></table>
+                    <table className="" width="100%" style={{maxHeight:"100px",overflow:"scroll"}} border="0">
+                      <tbody>
+                        <tr className="row">
+                          <th className="col-2">ID</th>
+                          <th className="col-3">NAME</th>
+                          <th className="col-3">EMAIL</th>
+                          <th className="col-2">MOBILE</th>
+                          <th className="col-2">ROLE</th>
+                        </tr>
+                        {this.props.users}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               </div>

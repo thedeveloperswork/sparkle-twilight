@@ -3,38 +3,47 @@ import Presentation from './Presentation';
 class Container extends Component{
     state = {}
     componentDidMount(){
-        const uid = this.props.middleware.state.user.uid
-        const date = new Date()
-        const collectionURI = 'TRANSACTIONS/'+uid+"/"+date.getFullYear()
-        const documentURI = date.getMonth()+"-"+date.getDate()
-        const ref = this.props.middleware.state.firestore.collection(collectionURI).doc(documentURI)
-        console.log(ref)
-        ref.get().then(docs => {
-            const data = docs.data()
+        this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
+        this.pri.addEventListener('afterprint',this.setHeader()) 
+        this.setHeader()
+        this.props.middleware.reports.userTransactions(response => {
+            if(response.code)
+                return this.setState({
+                    error : "UNABLE TO GET THE REQUIRED DATA"
+                })
+            const data = response.data.transactions
+            if(data.length === 0){
+                return this.setState({
+                    error : "NO TRANSACTIONS YET TO SHOW TODAY"
+                })
+            }
+            console.log(data)
+            this.setState({
+                data : data
+            })
             const table = []
             for(let i in data){
-                console.log(i)
-                for(let j in data[i]){
-                    // console.log(j)
-                    const divs =[]
-                    for(let k in data[i][j].items){
-                        // console.log(k)
-                        if(data[i][j].items[k]){
-                            const jsx = (
-                                <div key={k}>
-                                    {data[i][j].items[k].name}
-                                </div>
-                            )
-                            divs.push(jsx)
-                        }
+                console.log(data[i])
+                const divs = []
+                for(let k in data[i].items){
+                    // console.log(k)
+                    if(data[i].items[k]){
+                        const jsx = (
+                            <div key={k}>
+                                {data[i].items[k].name}
+                            </div>
+                        )
+                        divs.push(jsx)
                     }
+                    console.log(divs)
                     const jsx = (
-                        <tr key={j}>
-                            <td><button className="btn btn-light" type="button" onClick={this.print_bill}>PRINT</button></td>
-                            <td>{i}</td>
+                        <tr id={i} key={i}>
+                            <td><button className="btn btn-light" type="button" value={i} onClick={this.printBill}>PRINT</button></td>
+                            <td>{data[i].transactionNumber}</td>
+                            <td>{data[i].customerId}</td>
                             <td>{divs}</td>
-                            <td>{data[i][j].total}</td>
-                            <td>{j}</td>
+                            <td>{data[i].total}</td>
+                            <td>{data[i].timestamp}</td>
                         </tr>
                     )
                     table.push(jsx)
@@ -46,8 +55,40 @@ class Container extends Component{
         })
 
     }
-    print_bill = () => {
-        console.log()
+    setHeader = () => {
+        this.pri.document.open()
+        this.pri.document.clear()
+        this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+        this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
+        this.pri.document.write("<div align='center'><stong>BILL</strong></div><hr/>")
+    }
+    printBill = (e) => {
+        const data = this.state.data[e.target.value]
+
+        this.pri.document.write("<div align='center'>Customer: <strong>"+data.customerId+"</strong></div><hr/>")
+
+        this.pri.document.write("<h5 style='display:inline'><p align='left'>Reciept Id: "+data.transactionNumber+"</p>")
+        this.pri.document.write("<p align='right'>Date: "+data.date.day+"-"+(parseInt(data.date.month)+1)+"-"+data.date.year+"</p></h5>")
+
+        var content = '<table width="100%"><tbody><tr><th>NAME</th><th>COST</th></tr>'
+        console.log(data.items)
+        for(let i in data.items){
+            const item = data.items[i]
+            content += "<tr><td>"+item.name+"</td><td>"+item.price+"</td></tr>"
+        }
+        content += "<tr><td>Total</td><td>"+data.total+"</td></tr>"
+        content += '</tbody></table>'
+        this.pri.document.write(content)
+        this.pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
+        this.pri.document.write("<h5 align='right'>SIGNATURE<br/>("+data.operatorId+")</h5>")
+
+        this.pri.document.write("</div>")
+
+        this.pri.document.close()
+        this.pri.focus();
+        this.pri.print();
+        this.pri.document.clear()
+
     }
     render() {  
         return(

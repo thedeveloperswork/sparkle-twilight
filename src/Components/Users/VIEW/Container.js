@@ -11,15 +11,20 @@ class Container extends Component{
     }
     componentDidMount(){
         this.props.middleware.getUsers((response) => {
+            if(response.code){
+                return this.setState({
+                    error : "FACING ISSUE WITH GETTING USERS LIST"
+                })
+            }
             const data = response.data
             const users = data.map(user => {
                 return(
-                    <tr key={user.uid} className="row border">
-                        <td className="text-dark col-2">{user.uid}</td>
-                        <td className="text-dark col-3">{user.displayName}</td>
-                        <td className="text-dark col-3">{user.email}</td>
-                        <td className="text-dark col-2">{user.phoneNumber}</td>
-                        <td className="text-dark col-2">{user.role}</td>
+                    <tr key={user.uid} className="row">
+                        <td className="text-dark col-2 border">{user.uid}</td>
+                        <td className="text-dark col-3 border">{user.displayName}</td>
+                        <td className="text-dark col-3 border">{user.email}</td>
+                        <td className="text-dark col-2 border">{user.phoneNumber}</td>
+                        <td className="text-dark col-2 border">{user.role}</td>
                     </tr>
                 )
             })

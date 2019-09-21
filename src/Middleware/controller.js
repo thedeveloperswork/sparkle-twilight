@@ -8,10 +8,10 @@ import 'firebase/storage';
 class Controller{
 
     constructor(state){
-        // this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
-        this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
-
+        this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
+        // this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
         this.state = state
+        this.state.serverURL = this.serverURL
     }
 
     signin = (data,callback) => {

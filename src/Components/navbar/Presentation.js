@@ -5,11 +5,11 @@ class Presentation extends React.Component {
     
     render(){
         return (
-          <nav className="navbar navbar-expand-sm navbar-dark sticky-top" style={{backgroundColor:"#814C94"}}>
+          <nav className="navbar navbar-expand-sm navbar-dark sticky-top bg-dark">
 
               <div className="navbar-header">
                 <Link className="navbar-brand" to="/">
-                  <img alt="logo" style={{height:"40px"}} src="https://firebasestorage.googleapis.com/v0/b/sparkle-twilight.appspot.com/o/IMAGES%2FLogoMakr_7b6EzY.png?alt=media&token=ab962ee2-548c-4c2f-8512-ddfd2d43663f"/>
+                  <img alt="logo" style={{height:"60px"}} src="https://bit.ly/2ms5Krk"/>
                 </Link>
               </div>
               <button className="navbar-toggler d-md-none" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">

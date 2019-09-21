@@ -6,6 +6,7 @@ import 'firebase/database';
 import 'firebase/storage';
 
 import Controller from './controller'
+import Reports from './reports'
 
 class Middleware{
     state = {
@@ -14,6 +15,8 @@ class Middleware{
     }
     constructor(){
         this.middleware = new Controller(this.state)
+        this.reports = new Reports(this.state)
+        
         this.serverURL = this.middleware.serverURL
         this.signin = this.middleware.signin
         this.getFirebaseConfig = this.middleware.getFirebaseConfig
@@ -216,11 +219,11 @@ class Middleware{
             const date = new Date()
             data.uid = this.state.auth.currentUser.uid
             data.date = {
-                timestamp : date,
                 year : date.getFullYear(),
                 month : date.getMonth(),
                 day : date.getDate()
             }
+            data.timestamp = date.toString()
             console.log(data)
             Axios.post(this.serverURL+'/api/v1/'+token+'/securePayment',data)
             .then(res => {
