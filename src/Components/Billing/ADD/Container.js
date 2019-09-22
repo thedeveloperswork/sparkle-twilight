@@ -8,7 +8,6 @@ class Container extends Component{
     }
     componentDidMount(){
         this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
-        this.pri.document.open()
         
         this.props.middleware.getItems((response) => {
             console.log(response)
@@ -39,6 +38,7 @@ class Container extends Component{
                     parents : ''
                 })
             }else{
+                this.pri.document.open()
                 this.pri.document.clear()
                 this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
                 this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
@@ -194,7 +194,6 @@ class Container extends Component{
         this.pri.document.close();
         this.pri.focus();
         this.pri.print();
-        this.pri.document.clear();
     }
 
     render() {  
