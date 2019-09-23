@@ -35,7 +35,8 @@ class Container extends Component{
                         )
                         divs.push(jsx)
                     }
-                    console.log(divs)
+                }
+                console.log(divs)
                     const jsx = (
                         <tr id={i} key={i}>
                             <td><button className="btn btn-light" type="button" value={i} onClick={this.printBill}>PRINT</button></td>
@@ -47,7 +48,6 @@ class Container extends Component{
                         </tr>
                     )
                     table.push(jsx)
-                }
             }
             this.setState({
                 transactionsToday : table
@@ -74,9 +74,10 @@ class Container extends Component{
         console.log(data.items)
         for(let i in data.items){
             const item = data.items[i]
-            content += "<tr><td>"+item.name+"</td><td>"+item.price+"</td></tr>"
+            if(item)
+                content += "<tr><td>"+item.name+"</td><td>"+item.price+"</td></tr>"
         }
-        content += "<tr><td>Total</td><td>"+data.total+"</td></tr>"
+        content += "<tr><td><strong>Total</strong></td><td><strong>"+data.total+"</strong></td></tr>"
         content += '</tbody></table>'
         this.pri.document.write(content)
         this.pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")

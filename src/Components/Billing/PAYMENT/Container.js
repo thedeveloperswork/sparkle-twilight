@@ -36,7 +36,8 @@ class Container extends Component{
                     cart : ""
                 })
             }else{
-                this.pri.document.clear()
+                this.pri.document.open()
+                this.pri.document.clear();
                 this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
                 this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
                 
@@ -163,7 +164,6 @@ class Container extends Component{
                 this.pri.focus();
                 this.pri.print();
                 this.pri.print();
-                this.pri.document.clear();
                 return this.setState({
                     error : "TRANSATION COMPLETED SUCCESFULLY",
                     recieptId : response.data.recieptId,
