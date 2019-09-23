@@ -8,6 +8,7 @@ class Container extends Component{
     }
     componentDidMount(){
         this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
+        
         this.pri.document.open()
         
         this.props.middleware.getItems((response) => {
@@ -31,6 +32,14 @@ class Container extends Component{
         })
     }
     validate = (e) => {
+        this.pri.document.clear()
+        this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+        this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
+
+        this.pri.document.write("<div align='center'><stong>ESTIMATION SLIP</strong></div><hr/>")
+        this.setState({
+            printHeaderReady : true
+        })
         console.log(e)
         if(e.target.name === "username"){
             if(!e.target.value.match(/^\+[0-9]{1,}[0-9]{10}$/)){
@@ -39,16 +48,6 @@ class Container extends Component{
                     parents : ''
                 })
             }else{
-                this.pri.document.open()
-                this.pri.document.clear()
-                this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
-                this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
-
-                this.pri.document.write("<div align='center'><stong>ESTIMATION SLIP</strong></div><hr/>")
-                this.setState({
-                    printHeaderReady : true
-                })
-                this.pri.document.close()
                 this.props.middleware.getUid(e.target.value,(response) => {
                     if(!response.code){
                         const data = response.data
@@ -127,7 +126,6 @@ class Container extends Component{
             this.setState({
                 totalCost : total
             })
-            this.pri.document.open()
             this.pri.document.clear()
             this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
             this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
@@ -136,7 +134,6 @@ class Container extends Component{
             this.setState({
                 printHeaderReady : true
             })
-            this.pri.document.close()
             cart = {items : cart,total : total}
             this.state.db.ref('/'+this.state.user.uid).set(
                 {...cart}
