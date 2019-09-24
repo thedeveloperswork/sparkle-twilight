@@ -58,7 +58,7 @@ class Container extends Component{
             }
         }
         else if(e.target.name==='phoneNumber'){
-            let reg=/^\+[0-9]{1,}[0-9]{10}$/
+            let reg=/^\+[0-9]{1,4}[0-9]{10}$/
             // console.log(e.target.value.match(reg))
             if(!e.target.value.match(reg)){
                 this.setState({
@@ -80,7 +80,7 @@ class Container extends Component{
             })
         }
         else if(e.target.name==='email'){
-            let reg=/^\S+@\S+$/
+            let reg=/^[A-z_.-]+@[A-z]+\..+$/
             if(!e.target.value.match(reg)){
                 this.setState({
                     error : 'INVALID EMIAL ID'
