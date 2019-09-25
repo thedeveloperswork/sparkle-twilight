@@ -8,7 +8,7 @@ class PrivilegedAPI{
 
         app.post('/createItem',(request,response)=>{
             //console.log(request)
-            if(!request.body.uid || !request.body.parent || !request.body.price || !request.body.name)
+            if(!request.body.uid || !request.body.price || !request.body.name)
                 throw new Error('data/incorrect-parameters')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)

@@ -35,9 +35,12 @@ class Container extends Component{
                     parent : "",
                     productName : "",
                     price : "",
-                    description: ""
+                    description: "",
+                    error : "ITEM ADDED SUCESSFULLY"
                 })
+                // this.shouldComponentUpdate()
                 this.getItems()
+                this.render()
             }
         })
     }
