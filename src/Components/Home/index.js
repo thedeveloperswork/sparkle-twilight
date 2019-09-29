@@ -1,3 +1,3 @@
-import Container from './Containers';
+import Container from './Container';
 
 export default Container;

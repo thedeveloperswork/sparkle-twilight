@@ -1,0 +1,28 @@
+.banner{
+    background-image: url('/images/banner.jpg');
+    background-repeat: no-repeat;
+    height: 99vh;
+    width: 100%;
+    background-size: 100%;
+    background-position: center;
+}
+
+.banner-logo{
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    vertical-align: middle;
+}
+
+.banner-bottom{
+    vertical-align: bottom;
+}
+
+.block-image{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 500px;
+    height: 350px;
+    object-fit: fill;
+}

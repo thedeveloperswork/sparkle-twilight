@@ -5,7 +5,7 @@ class TransactionAPI{
 
         app.post('/securePayment',(request,response)=>{
             //console.log(request)
-            if(!request.body.username || !request.body.uid || !request.body.date || !request.body.timestamp)
+            if(!request.body.username || !request.body.uid || !request.body.date || !request.body.timestamp || !request.body.beautician || !request.body.discount)
                 throw new Error('data/incorrect-parameters')
             const token = request.baseUrl.toString().split('/')[2]
             const collectionName = 'TRANSACTIONS/'+request.body.uid+'/'+request.body.date.year+'/'+request.body.date.month+'-'+request.body.date.day+'/'+request.body.username
@@ -31,6 +31,7 @@ class TransactionAPI{
                     // console.log(i)
                     cost += data.items[i].cost
                 }
+                data.paid = cost-parseInt(request.body.discount)
                 // if(cost !== data.total)
                 //     throw new Error('data/wrong-information')
                 return data
@@ -43,22 +44,25 @@ class TransactionAPI{
                 return ref.set({
                     items : res.items,
                     total : res.total,
+                    payment : res.total-request.body.discount,
                     date : request.body.date,
                     id : documentName,
                     timestamp : request.body.timestamp,
                     customerId : request.body.username,
-                    operatorId : request.body.uid
+                    operatorId : request.body.uid,
+                    beauticianId : request.body.beautician,
+                    discount : request.body.discount
                 },{merge:true})
             }).then(res => {
                 return firebase.database().ref('METADATA/TOTAL TRANSACTIONS').once('value')
             }).then(res => {
-                const val = parseInt(res.val())+1
+                const val = res.val() ? parseInt(res.val())+1 : 1
                 totalTransactions = val
                 return firebase.database().ref('METADATA/TOTAL TRANSACTIONS').set(val)
             }).then(res => {
                 return firebase.database().ref('METADATA/PRESENT TRANSACTIONS').once('value')
             }).then(res => {
-                const val = res.val()
+                const val = res.val() ? res.val() : 1
                 let data = {}
                 if(val.date !== new Date().toLocaleDateString())
                     data = {

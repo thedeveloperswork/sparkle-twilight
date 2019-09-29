@@ -29,8 +29,8 @@ class Presentation extends React.Component {
                 <div className="card mt-5 mb-5">
                     <div className="card-body">
                         <div className="row mt-3 mb-3 form-group">
-                            <div className="col-1"/>
-                            <div className="col-10">
+                            <div className="col-0"/>
+                            <div className="col-12">
                                 <table id="cart" width="100%" className="border">
                                     <tbody>
                                         <tr>
@@ -43,8 +43,52 @@ class Presentation extends React.Component {
                                 </table>
 
                             </div>
-                            <div className="col-1" />
+                            <div className="col-0" />
                         </div>
+                        <div className="row mt-3 mb-3 form-group">
+                            <div className="col-0 col-lg-1" />
+                            <div className="col-3 col-lg-2">
+                                <label>Beautician</label>
+                            </div>
+                            <div className="col-8 col-lg-4">
+                                <select disabled={this.props.btnDisabled} className="form-control" name="beautician" onChange={this.props.update}>
+                                    {this.props.beauticians}
+                                </select>
+                            </div>
+                            <div className="col-0 col-lg-5 border">
+                                {this.props.beauticianInfo}
+                            </div>
+                        </div>
+                        
+                        <div className="row mt-3 mb-3 form-group">
+                            <div className="col-0 col-lg-1" />
+                            <div className="col-3 col-lg-2">
+                                <label>Discount</label>
+                            </div>
+                            <div className="col-3 col-lg-2">
+                                <input type="radio" className="form-control" disabled={this.props.btnDisabled} checked={this.props.discountType === "percentage"} onChange={this.props.update} value="percentage" name="discountType" id="percentageD"/>
+                                <label htmlFor="percentageD">Percentage</label>
+                            </div>
+                            <div className="col-3 col-lg-2">
+                                <input type="radio" className="form-control" disabled={this.props.btnDisabled} onChange={this.props.update} value="amount" name="discountType" id="amountD"/>
+                                <label htmlFor="amountD">Amount</label>
+                            </div>
+                            <div className="col col-lg-5">
+                                <input type="text" className="form-control" disabled={this.props.btnDisabled} name="discount" value={this.props.discount} onChange={this.props.update}/>
+                            </div>
+                        </div>
+                        <div className="row mt-3 mb-3 form-group">
+                            <div className="col-0 col-lg-1" />
+                            <div className="col-3 col-lg-2">
+                                <label>Payment : </label>
+                            </div>
+                            <div className="col">
+                                <strong className="">
+                                    {this.props.payable}
+                                </strong>
+                            </div>
+                        </div>
+                
                         <div className="row mt-3 mb-3 form-group">
                             <div className="col-4" />
                             <div className="col-4">

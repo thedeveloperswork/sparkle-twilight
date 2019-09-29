@@ -52,6 +52,7 @@ class Presentation extends React.Component {
                             <select disabled={this.props.btnDisabled} className="form-control" onChange={this.props.updation} name="role" value={this.props.role}>
                               <option value="">---</option>
                               <option value="ADMIN">ADMIN</option>
+                              <option value="BEAUTICIAN">BEAUTICIAN</option>
                               <option value="OPERATOR">OPERATOR</option>
                               <option value="USER">CUSTOMER</option>
                             </select>

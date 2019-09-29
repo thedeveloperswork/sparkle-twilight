@@ -1,6 +1,12 @@
 import React from 'react';
-import GoogleAd from '../GoogleAd'
-import './index.css';
+import Slides from './slide';
+import Schedule from './Schedule';
+import Places from './Places';
+import Sponser from './sponser';
+import Items from './items';
+import Lastfooter from './lastfooter';
+// import About from './About';
+
 
 class Presentation extends React.Component {
   state = {}
@@ -8,14 +14,17 @@ class Presentation extends React.Component {
   render() {
     return (
       <div>
-        <div className="bg"></div>
-        <div className="container text-center">
-          <div className="row">
-            <div className="col-6"><GoogleAd/></div>
-            <div className="col-6"><GoogleAd/></div>
-            {/* <div className="col-4"><GoogleAd/></div> */}
-          </div>
-        </div>
+        <Slides />
+        {/* <About/> */}
+        {/* <Schedule /> */}
+        {/* <Places /> */}
+        
+        {/* <Sponser/> */}
+        {/* <Items /> */}
+        {/* <Lastfooter/> */}
+        {/* 
+        <Gallery/>
+         */}
       </div>
     );
   }

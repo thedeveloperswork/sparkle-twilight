@@ -23,6 +23,8 @@ class Presentation extends React.Component {
                                         <th>CUSTOMER MOBILE NO.</th>
                                         <th>ITEMS PURCHASED</th>
                                         <th>COST</th>
+                                        <th>DISCOUNT</th>
+                                        <th>PAID</th>
                                         <th>TIME</th>
                                     </tr>
                                     {this.props.transactionsToday}

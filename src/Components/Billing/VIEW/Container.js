@@ -44,6 +44,8 @@ class Container extends Component{
                             <td>{data[i].customerId}</td>
                             <td>{divs}</td>
                             <td>{data[i].total}</td>
+                            <td>{data[i].discount}</td>
+                            <td>{data[i].payment}</td>
                             <td>{data[i].timestamp}</td>
                         </tr>
                     )
@@ -67,8 +69,8 @@ class Container extends Component{
 
         this.pri.document.write("<div align='center'>Customer: <strong>"+data.customerId+"</strong></div><hr/>")
 
-        this.pri.document.write("<h5 style='display:inline'><p align='left'>Reciept Id: "+data.transactionNumber+"</p>")
-        this.pri.document.write("<p align='right'>Date: "+data.date.day+"-"+(parseInt(data.date.month)+1)+"-"+data.date.year+"</p></h5>")
+        this.pri.document.write("<strong><p>Reciept Id: "+data.transactionNumber+"</p>")
+        this.pri.document.write("<p align='right'>Date: "+data.date.day+"-"+(parseInt(data.date.month)+1)+"-"+data.date.year+"</p><p>Beautician: "+(data.beauticianId?data.beauticianId:'---')+"</p></strong>")
 
         var content = '<table width="100%"><tbody><tr><th>NAME</th><th>COST</th></tr>'
         console.log(data.items)
@@ -77,7 +79,9 @@ class Container extends Component{
             if(item)
                 content += "<tr><td>"+item.name+"</td><td>"+item.price+"</td></tr>"
         }
-        content += "<tr><td><strong>Total</strong></td><td><strong>"+data.total+"</strong></td></tr>"
+        content += "<tr><td><strong>Total</strong></td><td><strong>"+data.total+"</strong></td></tr><hr>"
+        content += "<tr><td><strong>Discount</strong></td><td><strong>"+data.discount+"</strong></td></tr>"
+        content += "<tr><td><strong>PAID</strong></td><td><strong>"+data.payment+"</strong></td></tr>"
         content += '</tbody></table>'
         this.pri.document.write(content)
         this.pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
