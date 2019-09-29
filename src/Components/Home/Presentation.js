@@ -1,10 +1,10 @@
 import React from 'react';
 import Slides from './slide';
-import Schedule from './Schedule';
-import Places from './Places';
-import Sponser from './sponser';
-import Items from './items';
-import Lastfooter from './lastfooter';
+// import Schedule from './Schedule';
+// import Places from './Places';
+// import Sponser from './sponser';
+// import Items from './items';
+// import Lastfooter from './lastfooter';
 // import About from './About';
 
 

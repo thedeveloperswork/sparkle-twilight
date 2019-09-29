@@ -9,7 +9,7 @@ class Presentation extends React.Component {
 
               <div className="navbar-header">
                 <Link className="navbar-brand" to="/">
-                  <img alt="logo" style={{height:"60px"}} src="https://bit.ly/2ms5Krk"/>
+                  <img alt="logo" style={{maxWidth:"100%",maxHeight:"10vh"}} src="https://bit.ly/2ms5Krk"/>
                 </Link>
               </div>
               <button className="navbar-toggler d-md-none" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">

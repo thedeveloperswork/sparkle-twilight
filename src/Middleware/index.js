@@ -26,7 +26,7 @@ class Middleware{
     }
 
     resetPassword = (data,callback) => {
-        console.log(data)
+        // console.log(data)
         this.state.auth.currentUser.getIdToken().then(token => {
             data.uid = this.state.auth.currentUser.uid
             Axios.post(this.serverURL+'/api/v1/'+token+'/resetPassword',data)
@@ -84,9 +84,12 @@ class Middleware{
         Axios.post(this.serverURL+'/api/v1/getServices',data)
         .then(res => {
             // console.log(res)
-            callback(res)
+            if(!res.data.code)
+                callback(res)
+            else
+                callback(res.data)
         }).catch(err => {
-            console.log(err)
+            // console.log(err)
             callback({
                 code : 'crashed',
                 message : 'Problem with something'
@@ -157,8 +160,10 @@ class Middleware{
             Axios.post(this.serverURL+'/api/v1/getItems',data)
             .then(res => {
                 console.log(res)
-                if(!res.data.code)
+                if(!res.data.code){
+                    
                     callback(res)
+                }
                 else
                     callback(res.data)
             }).catch(err => {

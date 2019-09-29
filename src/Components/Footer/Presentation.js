@@ -10,10 +10,12 @@ const Presentation = props =>(
                 </div>
             </div>
         </div> */}
-        <h2 className="footer-copyright container text-center text-white py-3">
-            <a className="text-white" href="https://developerswork.online" target="_blank" rel="noopener noreferrer">
-                <img src="https://i0.wp.com/developerswork.online/wp-content/uploads/2019/03/DESIGNS-Copy.png?fit=360%2C60&amp;ssl=1" alt="developers@work"/>
-            </a>
+        <h2 className="footer-copyright container text-center text-white py-3" style={{marginBlockEnd:"0"}}>
+            <div className="row">
+                <a className="col text-white" href="https://developerswork.online" target="_blank" rel="noopener noreferrer">
+                    <img src="https://i0.wp.com/developerswork.online/wp-content/uploads/2019/03/DESIGNS-Copy.png" style={{maxWidth:'100%'}} alt="developers@work"/>
+                </a>
+            </div>
         </h2>
     </footer>
 )

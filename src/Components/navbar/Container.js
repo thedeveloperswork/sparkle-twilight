@@ -12,8 +12,10 @@ class Container extends Component{
             if(this.props.middleware.state.user){
                 console.log(this.props.middleware)
                 this.props.middleware.getServices((action) => {
-                    console.log(action)
+                    // console.log(action)
                     if(!action.code){
+                        this.props.middleware.state.user.services = action.data
+                        console.log(this.props.middleware.state.user.services)
                         this.setState({
                             status : (
                                 <li className="nav-item" onClick={this.props.middleware.signout}>
@@ -80,6 +82,7 @@ class Container extends Component{
             nav : li
         })
     }
+
     render() {
         return(
             <Presentation

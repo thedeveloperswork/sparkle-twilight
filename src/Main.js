@@ -8,13 +8,12 @@ import Footer from './Components/Footer';
 import GoogleAd from './Components/GoogleAd'
 
 import Login from './Components/Signin';
+import Home from './Components/Home';
+
 import ChangePassword from './Components/ChangePassword';
-// import AddCustomer from './Components/customerRegistration';
-// import AddDetails from './Components/customerDetail';
 import Users from './Components/Users';
 import Catalogue from './Components/Catalogue'
 import Billing from './Components/Billing'
-import Home from './Components/Home'
 import Reports from './Components/Reports'
 
 
@@ -52,12 +51,12 @@ class App extends React.Component {
         <BrowserRouter className="App">
           <Navbar middleware={this.firebase}/>
           <Switch>
-            <Route exact path="/" component={() => <Home/>} />
             <Route path="/users" component={() => <Users middleware={this.firebase}/>} />
             <Route path="/catalogue" component={() => <Catalogue middleware={this.firebase}/>} />
             <Route path="/billing" component={() => <Billing middleware={this.firebase}/>} />
             <Route path="/change-password" component={() => <ChangePassword middleware={this.firebase}/>} />
             <Route path="/reports" component={() => <Reports middleware={this.firebase}/>}/>
+            <Route exact path="/" component={() => <Home/>} />
             <Redirect exact from="/login" to="/"/>
           </Switch>
           <GoogleAd />
