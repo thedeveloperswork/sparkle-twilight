@@ -56,7 +56,7 @@ class App extends React.Component {
             <Route path="/billing" component={() => <Billing middleware={this.firebase}/>} />
             <Route path="/change-password" component={() => <ChangePassword middleware={this.firebase}/>} />
             <Route path="/reports" component={() => <Reports middleware={this.firebase}/>}/>
-            <Route exact path="/" component={() => <Home/>} />
+            <Route exact path="/" component={() => <Home middleware={this.firebase}/>} />
             <Redirect exact from="/login" to="/"/>
           </Switch>
           <GoogleAd />
@@ -69,7 +69,7 @@ class App extends React.Component {
             <BrowserRouter className="App">
               <Navbar/>
               <Switch>
-                <Route exact path="/" component={() => <Home/>} />
+                <Route exact path="/" component={() => <Home middleware={this.firebase}/>} />
                 <Route path="/login" component={() => <Login middleware={this.firebase}/>} />
                 <Redirect exact from="/logout" to="/"/>
               </Switch>

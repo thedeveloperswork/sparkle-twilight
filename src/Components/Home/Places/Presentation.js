@@ -10,7 +10,7 @@ class Presentation extends React.Component {
   render() {
     return (
       <div>
-        <section id="venue" class="">
+        <section id="venue" >
           <div class="section-header">
             <h2>Event Venue</h2>
             <p>Event venue location info and gallery</p>
@@ -19,42 +19,42 @@ class Presentation extends React.Component {
             <div class="row no-gutters px-2">
               <div class="col-lg-3 col-md-4">
                 <div class="venue-gallery">
-                  <img src='/images/banner.jpg' alt="block" className="block-image"/>
+                  <img src='/images/14.jpg' alt="block-image" className="block-image" />
                 </div>
               </div>
             <div class="col-lg-3 col-md-4">
               <div class="venue-gallery">
-                <img src='/images/2.jpg'  alt="block" className="block-image" />
+                <img src='/images/15.jpg'  alt="block-image" className="block-image" />
               </div>
             </div>
             <div class="col-lg-3 col-md-4">
               <div class="venue-gallery">
-                <img src='/images/3.jpg'  alt="block" className="block-image"/>
+                <img src='/images/13.jpg'  alt="block-image" className="block-image"/>
               </div>
             </div>
             <div class="col-lg-3 col-md-4">
               <div class="venue-gallery">
-                <img src='/images/4.jpg'  alt="block" className="block-image"/>
+                <img src='/images/4.jpg'  alt="block-image" className="block-image"/>
               </div>
             </div>
             <div class="col-lg-3 col-md-4">
               <div class="venue-gallery">
-                <img src='/images/5.jpg'  alt="block" className="block-image" />
+                <img src='/images/16.jpg'  alt="block-image" className="block-image" />
               </div>
             </div>
             <div class="col-lg-3 col-md-4">
               <div class="venue-gallery">
-                <img src='/images/6.jpg'  alt="block" className="block-image"/>
+                <img src='/images/6.jpg'  alt="block-image" className="block-image"/>
               </div>
             </div>
             <div class="col-lg-3 col-md-4">
               <div class="venue-gallery">
-                <img src='/images/7.jpg' alt="block" className="block-image"/>
+                <img src='/images/7.jpg' alt="block-image" className="block-image" />
               </div>
             </div>
             <div class="col-lg-3 col-md-4">
               <div class="venue-gallery">
-                <img src='/images/8.jpg'  alt="block" className="block-image" />
+                <img src='/images/8.jpg'  alt="block-image" className="block-image" />
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@ class Presentation extends React.Component {
           <div class="col-lg-4 col-md-6">
             <div class="hotel">
               <div class="hotel-img">
-                <img src='/images/b1.jpg'alt={"logo"} />
+                <img src='/images/b1.jpg'alt={"branch1"} />
               </div>
                 <h3><a href="1">Branch 1</a></h3>
                 <p>50.4 Mile from the Venue</p>
@@ -81,7 +81,7 @@ class Presentation extends React.Component {
           <div class="col-lg-4 col-md-6">
             <div class="hotel">
               <div class="hotel-img">
-              <img src='/images/b2.jpg'alt={"logo"} />
+              <img src='/images/b2.jpg'alt={"branch2"} />
               </div>
               <h3><a href="1">Branch 2</a></h3>
               <p>100.5 Mile from the Venue</p>
@@ -91,7 +91,7 @@ class Presentation extends React.Component {
           <div className="col-lg-4 col-md-6">
             <div className="hotel">
               <div className="hotel-img">
-              <img src='/images/b3.jpg'alt={"logo"} />
+              <img src='/images/b3.jpg'alt={"branch3"} />
               </div>
               <h3><a href="1">Branch 3</a></h3>
               <p>70.6 Mile from the Venue</p>
