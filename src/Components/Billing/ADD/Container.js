@@ -21,7 +21,7 @@ class Container extends Component{
                 const parents = response.data.filter(item => item.parent === "").map((item) => {
                     console.log(item)
                     // const e = <div></div>
-                    return <button type="button" className="btn btn-sm btn-outline-dark ml-auto mr-auto" key={item.id} onClick={this.laodChild} id={item.id} name="0">{item.name}</button>
+                    return <button type="button" className="btn btn-outline-dark m-2 btn-lg" key={item.id} onClick={this.laodChild} id={item.id} name="0">{item.name}</button>
                 }) 
                 const list = [<div className="container border">{parents}</div>]
                 this.setState({
@@ -172,7 +172,7 @@ class Container extends Component{
             level : level
         })
         const childs = this.state.data.filter(item => item.parent === e.target.id).map(item => {
-            return <button type="button" className="btn btn-sm btn-outline-dark ml-auto mr-auto" key={item.id} onClick={this.laodChild} name={parseInt(e.target.name)+1} id={item.id}>{item.name}</button>
+            return <button type="button" className="btn btn-outline-dark m-2 btn-lg" key={item.id} onClick={this.laodChild} name={parseInt(e.target.name)+1} id={item.id}>{item.name}</button>
         })
         let old = [...this.state.list]
         // old.pop()
