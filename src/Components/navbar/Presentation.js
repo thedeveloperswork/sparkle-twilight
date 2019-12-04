@@ -16,8 +16,8 @@ class Presentation extends React.Component {
       return (
         
 		<div className="bann">
-			<div className="">
-				<div class="containerin navbarpage">
+			<div className="navbar2">
+				<div class="containerinnavbarpage">
 					<div class="brand">
 						<div className="logobrand">
 							<img alt="logo" style={{maxWidth:"100%",maxHeight:"20vh"}} src="https://bit.ly/2ms5Krk"/>
