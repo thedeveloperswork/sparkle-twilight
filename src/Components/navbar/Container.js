@@ -6,6 +6,10 @@ class Container extends Component{
     state = {
         services : []
     }
+    constructor(props){
+        super(props)
+        console.log(this.props)
+    }
     componentDidMount = () => {
         if(this.props.middleware){
         if(this.props.middleware.state)
@@ -84,8 +88,10 @@ class Container extends Component{
     }
 
     render() {
+        console.log(this.props)
         return(
             <Presentation
+                middleware={this.props.middleware}
                 {...this.state}
             />
         );

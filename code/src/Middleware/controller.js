@@ -1,0 +1,121 @@
+import Axios from 'axios'
+import 'firebase/app';
+import 'firebase/auth';
+import 'firebase/firestore';
+import 'firebase/database';
+import 'firebase/storage';
+
+class Controller{
+
+    constructor(state){
+        this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
+        // this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
+        this.state = state
+        this.state.serverURL = this.serverURL
+    }
+
+    signin = (data,callback) => {
+        // console.log(this.state)
+        // console.log(data)
+        this.state.auth.signInWithEmailAndPassword(data.email, data.password)
+        .then(res => {
+            console.log(res.user)
+            callback(res)
+            //callback(res.user);
+            // this.state.firestore.collection('PROFILES').doc(res.user.uid).get()
+            // .then(result => {
+            //     localStorage.setItem(res.user.uid, JSON.stringify(result.data()))
+            // }).catch(err => {
+            //     console.log(err)
+            // })
+        })
+        .catch(err => {
+            console.log(err)
+            callback(err)
+            // callback({
+            //     error: true,
+            //     code: err.code,
+            //     message: err.message
+            // })
+        });
+    }
+    signout = () => {
+        return this.state.auth.signOut();
+    }
+    changePassword = (data,callback) => {
+        // this.signout()
+        this.state.auth.signInWithEmailAndPassword(this.state.user.email,data.opassword)
+        .then(response => {
+            console.log(response.user)
+            return response.user.updatePassword(data.password).then(res => {
+                console.log(res)
+                return callback(res)
+            }).catch(err => {
+                console.log(err)
+                return callback(err)
+            })
+        }).catch(err => {
+            console.log(err)
+            return callback(err)
+        })
+    }
+
+    intialiseApp = (JSONConfig,callback) => {
+        // console.log(JSONConfig)
+        this.state.firebase.initializeApp(JSONConfig)
+        this.state.auth = this.state.firebase.auth();
+        this.state.firestore = this.state.firebase.firestore();
+        this.state.database = this.state.firebase.database();
+        this.state.storage = this.state.firebase.storage();
+        this.state.ready = true
+        callback(this.state.ready)
+
+        let scope = this
+        this.state.auth.onAuthStateChanged((user) => {
+            console.log(user)
+            if (user) {
+                this.state.firestore.collection('USERS').doc(this.state.auth.currentUser.uid).get().then(doc => {
+                    scope.state.user = doc.data()
+                    callback(user);
+                }).catch(err => console.log(err))
+            } else {
+                callback(user);
+            }
+        });
+    }
+
+    getFirebaseConfig = (callback) => {
+        const expire = new Date().getTime() - localStorage.getItem('sparkleTwilight_firbaseConfigT')
+        if(parseInt(expire)/(1000*60*60) >= 1)
+            localStorage.removeItem('sparkleTwilight_firbaseConfig')
+        const JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
+        //console.log(JSONConfig)
+        if(JSONConfig){
+            this.intialiseApp(JSONConfig,callback)
+        }
+        else{
+            if(window.location.hostname !== "sparkletwilight.developerswork.online")
+                if(window.location.hostname !== "localhost")
+                    window.location.hostname = "sparkletwilight.developerswork.online"
+            Axios.post(this.serverURL+"/getFirebaseConfig",{password : window.location.hostname})
+            .then(res => {
+                if(res.data){
+                    if (!res.data.apiKey){
+                        throw new Error('something failed')
+                    }
+                }
+                localStorage.setItem('sparkleTwilight_firbaseConfig',JSON.stringify(res.data))
+                localStorage.setItem('sparkleTwilight_firbaseConfigT',new Date().getTime().toString())
+                this.intialiseApp(res.data,callback)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'network/connection-failed',
+                    message : 'Sorry for the trouble seems to be services are not working'
+                })
+            });
+        }
+    }
+}
+
+export default Controller;
