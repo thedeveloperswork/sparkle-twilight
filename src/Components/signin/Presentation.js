@@ -7,16 +7,15 @@ class Presentation extends React.Component {
       return (     
         <div class="text-center">
           <img id="banner-bg" style={{marginRight:"25px"}} src='/images/logo.png' alt="logo" class="banner-logo " />
-       
         <div class="container mt-5 text-center">
     <div class="row mt-5">
-      <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
-        <div class="cards card-signin ">
-        <div className="card-header text-danger">
+              <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
+              <div className="card-header text-danger">
                 {this.props.error}
                 {/* <img className="card-img-top" src="https://developerswork.online/wp-content/uploads/2019/02/ChannelArt.png" alt="Card image"></img> */}
               </div>
-          <div class="card-body ">
+        <div class="cards card-signin ">
+          <div class="card-bodyx">
             <h5 class="card-title text-center">Login</h5>
             <form class="form-signin">
               <div class="form-label-group">
