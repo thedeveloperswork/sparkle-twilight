@@ -33,11 +33,10 @@ body {
 .cards{
   border-radius: 25px;
   background-color: rgba(50, 58, 65, 0.53);
-}
-.card-body{
   border-radius: 25px;
   border: 3px solid #73AD21;
 }
+
 .card-signin .card-body {
   padding: 2rem;
 
