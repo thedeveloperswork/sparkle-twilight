@@ -10,7 +10,9 @@ html,body
   --input-padding-x: 1.5rem;
   --input-padding-y: .75rem;
 }
-
+#a{
+  color: cornsilk;
+}
 body {
   background: #007bff;
   background: linear-gradient(to bottom right, #ff6699 0%, #3399ff 100%);
@@ -35,6 +37,12 @@ body {
   background-color: rgba(50, 58, 65, 0.53);
   border-radius: 25px;
   border: 3px solid #73AD21;
+}
+
+.card-bodyx{
+  border-radius: 25px;
+  border: 3px solid rgba(17, 16, 17, 0.767);
+  padding: 2rem;
 }
 
 .card-signin .card-body {
