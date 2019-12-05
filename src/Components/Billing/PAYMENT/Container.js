@@ -82,8 +82,12 @@ class Container extends Component{
                 beautician : e.target.value
             })
         }
-        if(e.target.name === "username" ||e.target.name === "beautician" ){
-            if(!e.target.value.match(/^\+[0-9]{1,}[0-9]{10}$/) && e.target.name === "username"){
+        if(e.target.name === "username" || e.target.name === "beautician" ){
+            e.target.value = "+91" + e.target.value
+            this.setState({
+                username : e.target.value
+            })
+            if(!e.target.value.match(/^\+[0-9]{12}$/)&& e.target.name === "username"){
                 return this.setState({
                     error : "Mobile number is incorrect, please include the country code too",
                     parents : '',

@@ -42,14 +42,19 @@ class Container extends Component{
         })
         console.log(e)
         if(e.target.name === "username"){
-            if(!e.target.value.match(/^\+[0-9]{1,}[0-9]{10}$/)){
+            e.target.value = "+91" + e.target.value
+            this.setState({
+                username : e.target.value
+            })
+            if(!e.target.value.match(/^\+[0-9]{12}$/)){
                 return this.setState({
                     error : "INVALID MOBILE NUMBER",
                     parents : ''
                 })
             }else{
                 this.props.middleware.getUid(e.target.value,(response) => {
-                    if(!response.code){
+                    console.log(response)
+                    if(!response.code && response.data){
                         const data = response.data
                         this.state.db.ref('/'+data.uid).once('value').then(res => {
                             const val = res.val()
@@ -75,6 +80,14 @@ class Container extends Component{
                             user : response.data,
                             parents : this.state.list[0],
                             error : ''
+                        })
+                    }else{
+                        this.setState({
+                            cart : "",
+                            cartBlock : "",
+                            customerInfo : "",
+                            error : "INVALID MOBILE NUMBER",
+                            parents : ''
                         })
                     }
                 })
@@ -172,7 +185,7 @@ class Container extends Component{
             level : level
         })
         const childs = this.state.data.filter(item => item.parent === e.target.id).map(item => {
-            return <button type="button" className="btn btn-outline-dark m-2 btn-lg" key={item.id} onClick={this.laodChild} name={parseInt(e.target.name)+1} id={item.id}>{item.name}</button>
+            return <button type="button" className="btn btn-info m-1 btn-lg" key={item.id} onClick={this.laodChild} name={parseInt(e.target.name)+1} id={item.id}>{item.name}</button>
         })
         let old = [...this.state.list]
         // old.pop()
@@ -213,6 +226,9 @@ class Container extends Component{
         this.pri.focus();
         this.pri.print();
     }
+    submit = (e) => {
+        e.preventDefault();
+    }
 
     render() {  
         return(
@@ -220,6 +236,7 @@ class Container extends Component{
                 {...this.state}
                 update = {this.update}
                 print = {this.print}
+                submit={this.submit}
             />
         );
     }

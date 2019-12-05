@@ -5,7 +5,7 @@ class Presentation extends React.Component {
     render(){
         return (
           <form onSubmit={this.props.submit} className="mt-5 mb-5 container text-center">
-                <div className="card mt-5 mb-5">
+                <div className="card0 mt-5 mb-5">
                     <div className="card-header text-danger">
                         {this.props.error}
                         {/* <img className="card-img-top" src="https://developerswork.online/wp-content/uploads/2019/02/ChannelArt.png" alt="Card image"></img> */}
@@ -55,10 +55,10 @@ class Presentation extends React.Component {
                         <div className="row mt-3 mb-3 form-group">
                             <div className="col-lg-4 col-2"/>
                             <div className="col-lg-2 col-4">
-                                <button className="btn btn-outline-info" type="submit" onClick={this.props.submit}>ADD</button>
+                                <button className="btn btn-outline-primary btn-lg active" type="submit" onClick={this.props.submit}>ADD</button>
                             </div>
                             <div className="col-lg-2 col-4">                
-                                <button className="btn btn-outline-dark" type="reset" variant="primary" disabled={this.props.btnDisabled} >RESET</button>
+                                <button className="btn btn-outline-dark btn-lg active" type="reset" variant="primary" disabled={this.props.btnDisabled} >RESET</button>
                             </div>
                             <div className="col-lg-4 col-2"/>
                         </div>

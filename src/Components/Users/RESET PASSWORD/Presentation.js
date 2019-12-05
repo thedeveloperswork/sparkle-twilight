@@ -5,7 +5,7 @@ class Presentation extends React.Component {
     render(){
         return (
           <form onSubmit={this.props.submit} className="mt-5 mb-5 container text-center">
-                <div className="card mt-5 mb-5">
+                <div className="card0 mt-5 mb-5">
                     <div className="card-header text-danger">
                         {this.props.error}
                         {/* <img className="card-img-top" src="https://developerswork.online/wp-content/uploads/2019/02/ChannelArt.png" alt="Card image"></img> */}
