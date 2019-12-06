@@ -137,7 +137,7 @@ class Presentation extends React.Component {
 					</button>
 					<div id="bu4" class="collapse">
 						<div class="body4" id="body4">
-							<button class="btn btn-success btn-lg m-1 b-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"112px"}}>
+							<button class="btn btn-success btn-lg m-1 b-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
 								<Link to="/Reports/view"style={{color:"white"}}>View</Link>
 							</button>
 						</div>
