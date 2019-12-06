@@ -1,3 +1,6 @@
+.custom6{
+  width: 78px !important;
+}
 html,body
 {
     width: 100%;
@@ -47,7 +50,7 @@ html,body
   .hello{
     position: relative;
     top: -74px;
-    right: -1300px;
+    right: -1550px;
   }
 
   .card-body{
@@ -111,7 +114,7 @@ html,body
 .hello{
       position: relative;
       top: -1px;
-      right: -270px;
+      right: -202px;
     }
     .body1 {
       margin-left: 41px;

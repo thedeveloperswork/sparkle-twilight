@@ -26,7 +26,7 @@ class Presentation extends React.Component {
 						<input type="text" disabled={this.props.btnDisabled} className="form-control" name="username" placeholder="9999999990" onChange={this.props.update} />
 					</div>
 				</div>
-				<div className="col-0 col-lg-2 border">
+				<div className="col-0 col-lg-2">
                                 {this.props.customerInfo}
                             </div>
 			</div>
