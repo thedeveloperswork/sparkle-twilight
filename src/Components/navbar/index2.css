@@ -10,12 +10,12 @@ html,body
     overflow-x: hidden; 
     
 }
-  h1,h3 {
+  h1 {
     font-family: "arial";
     font-weight: 400;
     margin: 0 0 10px 0;
     padding: 0;
-    color: #ad0d98;
+
     -webkit-text-stroke-width: 2px;
      -webkit-text-stroke-color: rgb(8, 226, 226);
   }
@@ -50,7 +50,7 @@ html,body
   .hello{
     position: relative;
     top: -74px;
-    right: -1550px;
+    right: -1170px;
   }
 
   .card-body{
@@ -114,16 +114,16 @@ html,body
 .hello{
       position: relative;
       top: -1px;
-      right: -202px;
+      right: -178px;
     }
     .body1 {
-      margin-left: 41px;
+      margin-left: 1px;
   }
   .body2 {
-    margin-left: 25px;
+    margin-left: 4px;
   }
   .body3 {
-    margin-left: 43px;
+    margin-left: 2px;
   }
   .body4 {
     margin-left: 11px;

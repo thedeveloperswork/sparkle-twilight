@@ -1,6 +1,6 @@
 import React from 'react';
 import {Route} from 'react-router-dom';
-import {Switch,Link} from 'react-router-dom';
+import {Switch,Link,Redirect} from 'react-router-dom';
 
 import ChangePassword from '../ChangePassword';
 import Users from '../Users';
@@ -26,12 +26,17 @@ class Presentation extends React.Component {
 					  </div>
 					  <div className="hello">
 					<button  class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#a2">
-						Hello
+						Hello,{this.props.middleware.state.user.displayName}
 					</button>
 					<div id="a2" class="collapse">
 						<div >
 							<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
 							<Link to="/change-password" style={{color:"white"}}>ChangePassword</Link>
+							</button>							
+						</div>
+						<div >
+							<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
+							<Link to="/logout" onClick={this.props.middleware.signout} style={{color:"white"}}>Logout</Link>
 							</button>							
 						</div>
 						</div>
@@ -62,22 +67,22 @@ class Presentation extends React.Component {
 	<div class="containernavbarbutton">
 		<div class="row">
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
-				<div className="btn-groups">
-					<button onClick={this.props.handleMain1}id="main3" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu1">
+				<div className="btn-groups ml-5">
+					<button onClick={this.props.handleMain1} id="main3" class="btn btn-lg  ml-5" data-toggle="collapse" data-target="#bu1" style={{backgroundColor:"#800080"}}>
 						<h1>Billing</h1>
 					</button>
 					<div id="bu1" class="collapse">
 						<div class="body1" id="body1">
-							<button class="btn  btn-lg d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/billing/add" style={{color:"white"}}>Cart</Link>
+							<button class="btn  btn-lg d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>
+							<Link to="/billing/add" style={{color:"Black"}}>Cart</Link>
 							</button>
-							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/billing/view"style={{color:"white"}}>
+							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/billing/view"style={{color:"Black"}}>
 													View
 												</Link>
 							</button>
-							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/billing/payment"style={{color:"white"}}>
+							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/billing/payment"style={{color:"Black"}}>
 													Payment
 												</Link>
 							</button>
@@ -86,59 +91,59 @@ class Presentation extends React.Component {
 				</div>
 			</div>
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
-				<div className="btn-groups">
-					<button onClick={this.props.handleMain2} id="main2" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu2">
+				<div className="btn-groups ml-5">
+					<button onClick={this.props.handleMain2} id="main2" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu2"  style={{backgroundColor:"#800080"}}>
 						<h1>Catalogue</h1>
 					</button>
 					<div id="bu2" class="body2 collapse">
 						<div class="body2" id="body2">
-							<button class="btn btn-lg d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/catalogue/add"style={{color:"white"}}>
+							<button class="btn btn-lg d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/catalogue/add"style={{color:"Black"}}>
 													Add
 												</Link>
 							</button>
-							<button class="btn btn-lg d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/catalogue/view"style={{color:"white"}}>View</Link>
+							<button class="btn btn-lg d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/catalogue/view"style={{color:"Black"}}>View</Link>
 							</button>
-							<button class="btn btn-lg d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/catalogue/remove"style={{color:"white"}}>Remove</Link>
+							<button class="btn btn-lg d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/catalogue/remove"style={{color:"Black"}}>Remove</Link>
 							</button>
 						</div>
 					</div>
 				</div>
 			</div>
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
-				<div className="btn-groups">
-					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu3">
+				<div className="btn-groups ml-5" >
+					<button onClick={this.props.handleMain3} style={{backgroundcolor:"red"}} id="main3" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu3"  style={{backgroundColor:"#800080"}} >
 						<h1>Users</h1>
 					</button>
 					<div id="bu3" class="collapse ">
 						<div class="body3" id="body3">
-							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"168px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/users/add"style={{color:"white"}}>Add</Link>
+							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"134px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/users/add"style={{color:"Black"}}>Add</Link>
 							</button>
-							<button class="btn btn-lg   d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"168px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/users/update"style={{color:"white"}}>Update</Link>
+							<button class="btn btn-lg   d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"134px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/users/update"style={{color:"Black"}}>Update</Link>
 							</button>
-							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"168px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/users/view"style={{color:"white"}}>View</Link>
+							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"134px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/users/view"style={{color:"Black"}}>View</Link>
 							</button>
-							<button class="btn btn-lg  d-block ml-5 mt-2 text-auto custom" data-target="#mah4" data-toggle="collapse"style={{width:"168px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/users/reset-password"style={{color:"white"}}>Reset Password</Link>
+							<button class="btn btn-lg  d-block ml-5 mt-2 text-auto custom" data-target="#mah4" data-toggle="collapse"style={{width:"134px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/users/reset-password"style={{color:"Black",fontSize:"16px"}}>Reset Password</Link>
 							</button>
 						</div>
 					</div>
 				</div>
 			</div>
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
-				<div className="btn-groups">
-					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu4">
+				<div className="btn-groups ml-5">
+					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu4"  style={{backgroundColor:"#800080"}}>
 						<h1>Report</h1>
 					</button>
 					<div id="bu4" class="collapse">
 						<div class="body4" id="body4">
-							<button class="btn btn-success btn-lg m-1 b-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"112px",backgroundColor:"#fc0fc0"}}>
-								<Link to="/Reports/view"style={{color:"white"}}>View</Link>
+							<button class="btn btn-success btn-lg m-1 b-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"140px",backgroundColor:"#fc0fc0"}}>
+								<Link to="/Reports/view"style={{color:"Black"}}>View</Link>
 							</button>
 						</div>
 					</div>
@@ -158,10 +163,7 @@ class Presentation extends React.Component {
 							<ChangePassword middleware={this.props.middleware}/>} />
 							<Route path="/reports" component={() =>
 								<Reports middleware={this.props.middleware}/>}/>
-
-					{/* 
-								<Redirect exact from="/login" to="/"/> */}
-				
+								<Redirect exact from="/logout" to="/login"/>
 							</Switch>
 						</div>
 					</div>
