@@ -7,6 +7,7 @@ class PrivilegedAPI{
         new (require('./transactionAPI'))(app,admin)
 
         app.post('/createItem',(request,response)=>{
+            console.log('/createItem')
             //console.log(request)
             if(!request.body.uid || !request.body.price || !request.body.name)
                 throw new Error('data/incorrect-parameters')
@@ -54,6 +55,7 @@ class PrivilegedAPI{
         });
 
         app.post('/updateItem',(request,response)=>{
+            console.log('/updateItem')
             //console.log(request)
             if(!request.body.uid || !request.body.parent || !request.body.price || !request.body.name)
                 throw new Error('data/incorrect-parameters')
@@ -94,6 +96,7 @@ class PrivilegedAPI{
         });
 
         app.post('/removeItem',(request,response)=>{
+            console.log('/removeItem')
             //console.log(request)
             if(!request.body.uid || !request.body.id)
                 throw new Error('data/incorrect-parameters')
@@ -129,6 +132,7 @@ class PrivilegedAPI{
         });
 
         app.post('/updateUser',(request,response)=>{
+            console.log('/updateUser')
             // console.log(request.body)
             if(!request.body.role || !request.body.uid || !request.body.phoneNumber || !request.body.email || !request.body.displayName || !request.body.address)
                 throw new Error('data/incorrect-parameters')
@@ -170,7 +174,8 @@ class PrivilegedAPI{
         });
 
         app.post('/resetPassword',(request,response)=>{
-            console.log(request.body)
+            console.log('/resetPassword')
+            // console.log(request.body)
             if(!request.body.uid || !request.body.username)
                 throw new Error('data/incorrect-parameters')
             
@@ -208,6 +213,7 @@ class PrivilegedAPI{
         });
 
         app.post('/addUser',(request,response) => {
+            console.log('/addUser')
             //console.log(request)
             if(!request.body.uid || !request.body.phoneNumber || !request.body.email || !request.body.displayName || !request.body.address)
                 throw new Error('data/incorrect-parameters')
@@ -252,6 +258,7 @@ class PrivilegedAPI{
         });
 
         app.post('/addToCart',(request,response) => {
+            console.log('/addToCart')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
                 .then(res => {
@@ -281,6 +288,7 @@ class PrivilegedAPI{
         });
 
         app.post('/removeFromCart', (request, response) => {
+            console.log('/removeFromCart')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
                 .then(res => {
@@ -307,6 +315,7 @@ class PrivilegedAPI{
         });
 
         app.post('/updateInCart', (request, response) => {
+            console.log('/updateInCart')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
                 .then(res => {
@@ -336,6 +345,7 @@ class PrivilegedAPI{
         });
 
         app.post('/makeTransaction', (request, response) => {
+            console.log('/makeTransaction')
             const token = request.baseUrl.toString().split('/')[2]
             return admin.auth().verifyIdToken(token)
                 .then(res => {

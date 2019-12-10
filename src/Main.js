@@ -7,13 +7,13 @@ import Navbar from './Components/Navbar';
 
 
 
-import Login from './Components/signin';
+import Login from './Components/Signin';
 
-import ChangePassword from './Components/ChangePassword';
-import Users from './Components/Users';
-import Catalogue from './Components/Catalogue'
-import Billing from './Components/Billing'
-import Reports from './Components/Reports'
+// import ChangePassword from './Components/ChangePassword';
+// import Users from './Components/Users';
+// import Catalogue from './Components/Catalogue'
+// import Billing from './Components/Billing'
+// import Reports from './Components/Reports'
 
 
 class App extends React.Component {

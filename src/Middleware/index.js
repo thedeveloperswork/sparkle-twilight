@@ -220,6 +220,7 @@ class Middleware{
     }
 
     makePayment = (data,callback) => {
+        console.log(data)
         this.state.auth.currentUser.getIdToken().then(token => {
             const date = new Date()
             data.uid = this.state.auth.currentUser.uid

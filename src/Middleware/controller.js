@@ -5,6 +5,17 @@ import 'firebase/firestore';
 import 'firebase/database';
 import 'firebase/storage';
 
+// eslint-disable-next-line no-extend-native
+String.prototype.hashCode = function (key = 26) {
+    var hash = 0, i, chr;
+    if (this.length === 0) return hash;
+    for (i = 0; i < this.length; i++) {
+        chr = this.charCodeAt(i);
+        hash = ((hash << key) - hash) + chr;
+        hash |= 0; // Convert to 32bit integer
+    }
+    return hash;
+};
 class Controller{
 
     constructor(state){
@@ -90,13 +101,21 @@ class Controller{
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
         const JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
         //console.log(JSONConfig)
-        if(JSONConfig){
+        if(!JSONConfig){
             this.intialiseApp(JSONConfig,callback)
         }
         else{
-            if(window.location.hostname !== "sparkletwilight.developerswork.online")
-                if(window.location.hostname !== "localhost")
-                    window.location.hostname = "sparkletwilight.developerswork.online"
+            // let id = document.getElementById('developerswork')
+            // console.log(id.outerHTML)
+            // id = id.outerHTML.toString().toLowerCase()
+            // let code = id.hashCode(id.length) % 100009
+            // console.log(code)
+            // code = code + "sparkletwilight.developerswork.online"
+            // code = code.hashCode() % 100009
+            // console.log(code)
+            // if(window.location.hostname !== "sparkletwilight.developerswork.online")
+            //     if(window.location.hostname !== "localhost")
+            //         window.location.hostname = "sparkletwilight.developerswork.online"
             Axios.post(this.serverURL+"/getFirebaseConfig",{password : window.location.hostname})
             .then(res => {
                 if(res.data){

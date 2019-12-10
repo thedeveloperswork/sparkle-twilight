@@ -5,6 +5,7 @@ class OpenAPI{
         const admin = firebase
 
         app.post('/getUid',(request,response) => {
+            console.log('/getUid')
             //console.log(request)
             // console.log(request.body)
             return firebase.auth().getUser(request.body.uid)

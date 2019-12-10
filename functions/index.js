@@ -64,6 +64,17 @@ exports.userUpdation = functions.firestore.document("USERS/{user}").onUpdate((ch
     })
 })
 
+// eslint-disable-next-line no-extend-native
+String.prototype.hashCode = function (key = 26) {
+    var hash = 0, i, chr;
+    if (this.length === 0) return hash;
+    for (i = 0; i < this.length; i++) {
+        chr = this.charCodeAt(i);
+        hash = ((hash << key) - hash) + chr;
+        hash |= 0; // Convert to 32bit integer
+    }
+    return hash;
+};
 exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
     const firebaseConfigJSON = {
         apiKey: "AIzaSyAGx1czMI8JCK7DEOrUrqgd_sLgia_ludA",
@@ -74,7 +85,12 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
         messagingSenderId: "827669200565",
         appId: "1:827669200565:web:b2f6c69dfab25ac4"
     };
+    let password = require('./password.json').password
+    // console.log(password)
     const conditions = { hostname: request.hostname, type: request.method, parameters: request.body }
+    password = password + conditions.hostname
+    password = password.hashCode() % 100009
+    // console.log(conditions.hostname,password)
     response.set('Cache-Control','public, max-age=300, s-maxage=600');
     if (conditions.type !== 'POST') {
         // console.log(conditions);
@@ -82,7 +98,7 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
             response.status(200).send('HOW ON EARTH YOU EXISTS...')
         });
     }
-    else if (conditions.parameters.password !== "sparkletwilight.developerswork.online" && conditions.parameters.password !==  "localhost") {
+    else if (password !== -28127 && password !== 8586) {
         // console.log(conditions);
         return cors(request, response, () => {
             response.status(200).send('LANGUAGE WILL BE BADASS NOW :)')
@@ -93,3 +109,7 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
         response.status(200).send(client)
     });
 });
+
+exports.helloworld = functions.https.onRequest((resquest,response) => {
+    response.send("HELLO WORLD");
+})

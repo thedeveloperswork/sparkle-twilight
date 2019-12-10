@@ -12,7 +12,7 @@ class Presentation extends React.Component{
                   </div>
               </div>
           </div> */}
-          <h1 className="footer-copyright container text-center text-white py-3">
+          <h1 className="footer-copyright container text-center text-white py-3" id="developerswork">
               <a className="text-white" href="https://developerswork.online" target="_blank" rel="noopener noreferrer">
                   <img src="https://i0.wp.com/developerswork.online/wp-content/uploads/2019/03/DESIGNS-Copy.png?fit=360%2C60&amp;ssl=1" alt="developers@work"/>
               </a>

@@ -6,7 +6,7 @@ class Container extends Component{
         level : {},
         cartBlock: <tr><td>NO ITEMS IN CART</td></tr>,
         btnDisabled : false,
-        discount : "0",
+        discount : 0,
         discountType : "percentage",
         discountAmount : 0,
         payable : 0
@@ -76,27 +76,24 @@ class Container extends Component{
                 beautician : "",
                 beauticianInfo : ""
             })
-            
-        }else if(e.target.name === 'beautician'){
-            this.setState({
-                beautician : e.target.value
-            })
         }
         if(e.target.name === "username" || e.target.name === "beautician" ){
-            e.target.value = "+91" + e.target.value
+            if (e.target.name === "username") e.target.value = "+91" + e.target.value;
             this.setState({
-                username : e.target.value
+                [e.target.name] : e.target.value
             })
-            if(!e.target.value.match(/^\+[0-9]{12}$/)&& e.target.name === "username"){
+            if(!e.target.value.match(/^\+[0-9]{12}$/) && e.target.name === "username"){
                 return this.setState({
-                    error : "Mobile number is incorrect, please include the country code too",
+                    error : "Mobile number is incorrect",
                     parents : '',
                     customerInfo : "",
                     cart : ""
                 })
             }else{
                 this.pri.document.open()
-                this.pri.document.clear();
+                if (this.pri.document.body)
+                    this.pri.document.body.innerText = ""
+                // this.pri.document.clear();
                 this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
                 this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
                 
@@ -106,7 +103,6 @@ class Container extends Component{
                 }
                 this.props.middleware.getUid(e.target.value,(response) => {
                     if(!response.code){
-                        
                         const data = response.data
                         if(e.target.name === 'beautician'){
                             return this.setState({
@@ -121,7 +117,7 @@ class Container extends Component{
                                 error : ''
                             })
                         }
-                        // console.log(this.state)
+                        console.log(this.state)
                         this.state.db.ref('/'+data.uid).once('value').then(res => {
                             const val = res.val()
                             if(!val){
@@ -130,7 +126,8 @@ class Container extends Component{
                                 })
                             }
                             let amount = parseFloat(val.total)/100.0
-                            let discount = this.state.discountType === "percentage" ? this.state.discount*amount : this.state.discount
+                            let discount = this.state.discountType === "percentage" ? this.state.discount * amount : this.state.discount
+                            // console.log(discount,amount)
                             if(val)
                                 this.setState({
                                     cart : val,
@@ -166,7 +163,7 @@ class Container extends Component{
         this.setState({
             [e.target.name] : e.target.value,
             error : '',
-            payable : 0
+            // payable : 0
         })
         this.validate({target : { name : e.target.name,value : e.target.value}})
     }
@@ -245,7 +242,11 @@ class Container extends Component{
                 btnDisabled : false
             })
         }
-        this.props.middleware.makePayment({username:this.state.username,beautician:this.state.beautician.split(')')[0].split('(')[1],discount:this.state.discountAmount},(response) => {
+        this.props.middleware.makePayment({
+            username:this.state.username,
+            beautician:this.state.beautician.split(')')[0].split('(')[1],
+            discount:this.state.discountAmount
+        },(response) => {
             // console.log(response)
             if(!response.code){
                 this.setState({

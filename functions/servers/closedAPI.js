@@ -7,6 +7,7 @@ class ClosedAPI{
         new (require('./openAPI.js'))(app,admin)
 
         app.post('/getServices',(request,response) => {
+            console.log('/getServices')
             const uid = request.body.uid
             console.log(request.body)
             admin.firestore().collection('USERS').doc(uid).get()
@@ -44,6 +45,7 @@ class ClosedAPI{
         });
 
         app.post('/getItems',(request,response)=>{
+            console.log('/getItems')
             //console.log(request)
             const uid = request.body.uid
             const token = request.body.token
@@ -74,6 +76,7 @@ class ClosedAPI{
         });
 
         app.post('/getUsers',(request,response)=>{
+            console.log('/getUsers')
             //console.log(request)
             const uid = request.body.uid
             const token = request.body.token

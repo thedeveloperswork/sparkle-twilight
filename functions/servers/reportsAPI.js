@@ -4,6 +4,7 @@ class ReportsAPI{
         const firebase = admin
 
         app.post('/userTransactions',(request,response) => {
+            console.log('/userTransactions')
             //console.log(request)
             if(!request.body.uid || !request.body.date)
                 throw new Error('data/incorrect-parameters')
