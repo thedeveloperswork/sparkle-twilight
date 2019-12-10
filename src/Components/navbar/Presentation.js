@@ -68,7 +68,7 @@ class Presentation extends React.Component {
 		<div class="row">
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
 				<div className="btn-groups ml-5">
-					<button onClick={this.props.handleMain1} id="main3" class="btn btn-lg  ml-5" data-toggle="collapse" data-target="#bu1" style={{backgroundColor:"#800080"}}>
+					<button onClick={this.props.handleMain1} id="main3" class="btn btn-lg  ml-5" data-toggle="collapse" data-target="#bu1" style={{backgroundColor:"#800080",width:"217px"}}>
 						<h1>Billing</h1>
 					</button>
 					<div id="bu1" class="collapse">
@@ -92,7 +92,7 @@ class Presentation extends React.Component {
 			</div>
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
 				<div className="btn-groups ml-5">
-					<button onClick={this.props.handleMain2} id="main2" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu2"  style={{backgroundColor:"#800080"}}>
+					<button onClick={this.props.handleMain2} id="main2" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu2"  style={{backgroundColor:"#800080",width:"217px"}}>
 						<h1>Catalogue</h1>
 					</button>
 					<div id="bu2" class="body2 collapse">
@@ -114,7 +114,7 @@ class Presentation extends React.Component {
 			</div>
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
 				<div className="btn-groups ml-5" >
-					<button onClick={this.props.handleMain3} style={{backgroundcolor:"red"}} id="main3" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu3"  style={{backgroundColor:"#800080"}} >
+					<button onClick={this.props.handleMain3} style={{backgroundcolor:"red"}} id="main3" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu3"  style={{backgroundColor:"#800080",width:"217px"}} >
 						<h1>Users</h1>
 					</button>
 					<div id="bu3" class="collapse ">
@@ -128,7 +128,7 @@ class Presentation extends React.Component {
 							<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"134px",backgroundColor:"#fc0fc0"}}>
 								<Link to="/users/view"style={{color:"Black"}}>View</Link>
 							</button>
-							<button class="btn btn-lg  d-block ml-5 mt-2 text-auto custom" data-target="#mah4" data-toggle="collapse"style={{width:"134px",backgroundColor:"#fc0fc0"}}>
+							<button class="btn btn-lg  d-block ml-5 mt-2 text-auto custom" data-target="#mah4" data-toggle="collapse" style={{width:"134px",backgroundColor:"#fc0fc0"}}>
 								<Link to="/users/reset-password"style={{color:"Black",fontSize:"16px"}}>Reset Password</Link>
 							</button>
 						</div>
@@ -137,7 +137,7 @@ class Presentation extends React.Component {
 			</div>
 			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
 				<div className="btn-groups ml-5">
-					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu4"  style={{backgroundColor:"#800080"}}>
+					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu4"  style={{backgroundColor:"#800080",width:"217px"}}>
 						<h1>Report</h1>
 					</button>
 					<div id="bu4" class="collapse">
