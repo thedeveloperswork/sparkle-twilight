@@ -20,7 +20,7 @@ class Controller{
 
     constructor(state){
         this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
-        this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
+        // this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
         this.state = state
         this.state.serverURL = this.serverURL
     }
@@ -101,7 +101,7 @@ class Controller{
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
         const JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
         //console.log(JSONConfig)
-        if(!JSONConfig){
+        if(JSONConfig){
             this.intialiseApp(JSONConfig,callback)
         }
         else{
@@ -118,6 +118,7 @@ class Controller{
             //         window.location.hostname = "sparkletwilight.developerswork.online"
             Axios.post(this.serverURL+"/getFirebaseConfig",{password : window.location.hostname})
             .then(res => {
+                console.log(res)
                 if(res.data){
                     if (!res.data.apiKey){
                         throw new Error('something failed')
