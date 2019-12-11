@@ -3,11 +3,11 @@ import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom';
 
 
 import Firebase from './Middleware';
-import Navbar from './Components/Navbar';
+import Navbar from './Components/navbar';
 
 
 
-import Login from './Components/Signin';
+import Login from './Components/signin';
 
 // import ChangePassword from './Components/ChangePassword';
 // import Users from './Components/Users';
