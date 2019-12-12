@@ -99,26 +99,29 @@ class Controller{
         const expire = new Date().getTime() - localStorage.getItem('sparkleTwilight_firbaseConfigT')
         if(parseInt(expire)/(1000*60*60) >= 1)
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
-        let JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
+        let JSONConfig = ""//JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
         //console.log(JSONConfig)
         JSONConfig = ""
         if(JSONConfig){
             this.intialiseApp(JSONConfig,callback)
         }
         else{
-            // let id = document.getElementById('developerswork')
-            // console.log(id.outerHTML)
-            // id = id.outerHTML.toString().toLowerCase()
-            // let code = id.hashCode(id.length) % 100009
-            // console.log(code)
-            // code = code + "sparkletwilight.developerswork.online"
-            // code = code.hashCode() % 100009
-            // console.log(code)
+            let id = document.getElementById('developerswork')
+            let code  = 0
+            if(id != null){
+                console.log(id.outerHTML)
+                id = id.outerHTML.toString().toLowerCase()
+                code = id.hashCode(id.length) % 100009
+                console.log(code)
+                code = code + window.location.hostname
+                code = code.hashCode() % 100009
+            }
+            console.log(code)
             // if(window.location.hostname !== "sparkletwilight.developerswork.online")
             //     if(window.location.hostname !== "localhost")
             //         window.location.hostname = "sparkletwilight.developerswork.online"
             // console.log(window.location.hostname)
-            Axios.post(this.serverURL+"/getFirebaseConfig",{password : window.location.hostname})
+            Axios.post(this.serverURL+"/getFirebaseConfig",{password : code})
             .then(res => {
                 console.log(res)
                 if(res.data){

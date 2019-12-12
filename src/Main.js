@@ -3,7 +3,7 @@ import {BrowserRouter,Route,Switch,Redirect} from 'react-router-dom';
 
 
 import Firebase from './Middleware';
-import Navbar from './Components/navbar';
+import Navbar from './Components/Navbar';
 
 
 

@@ -22,70 +22,26 @@ class Presentation extends React.Component {
 		<div class="containerinnavbarpage">
 			<div class="brand">
 				<div className="logobrand">
-					<img alt="logo" style={{maxWidth:"100%",maxHeight:"20vh"}} src="https://bit.ly/2ms5Krk"/>
+					<img alt="logo" style={{maxWidth:"50%",maxHeight:"10vh"}} src="https://bit.ly/2ms5Krk"/>
 				</div>
 			</div>
-			<div className="hello">
-				<button  class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#a2">
-						Hello,{this.props.middleware.state.user.displayName}
-					</button>
-				<div id="a2" class="collapse">
-					<div >
-						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
-							<Link to="/change-password" style={{color:"white"}}>ChangePassword</Link>
-						</button>
-					</div>
-					<div >
-						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
-							<Link to="/logout" onClick={this.props.middleware.signout} style={{color:"white"}}>Logout</Link>
-						</button>
-					</div>
-				</div>
-			</div>
-				
-					  
-			{/* 
-			<div class="hello">
-				<div class=" dropdown">
-					<a class="btn-danger dropdown-toggle btn-dark " data-toggle="dropdown" href="0">HELLO
-							</a>
-					<ul class="dropdown-menu  btn-primary">
-						<button>
-							<Link to="/change-password">ChangePassword</Link>
-							<span class="glyphicon glyphicon-user"></span>
-						</button>
-						<br></br>
-						<button className="btn btn-warning">
-							<a href="3">
-								<span class="glyphicon glyphicon-log-in"></span> Change Password
-									
-									
-							
-							</a>
-						</button>
-					</ul>
-				</div>
-			</div> */}
-		
-		</div>
-	</div>
-	<div class="containernavbarbutton">
-		<div class="row">
-			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
+			<div className="containernavbarbutton">
+			<div className="row">
+			<div className="col-xs-12 col-md-6 col-lg-3 mt-1">
 				<div className="btn-groups ml-5">
-					<button onClick={this.props.handleMain1} id="main3" class="btn btn-lg  ml-5" data-toggle="collapse" data-target="#bu1" style={{backgroundColor:"#800080",width:"217px"}}>
+					<button onClick={this.props.handleMain1} id="main3" className="btn btn-lg  ml-5" data-toggle="collapse" data-target="#bu1" style={{backgroundColor:"#800080",width:"217px"}}>
 						<h1>Billing</h1>
 					</button>
-					<div id="bu1" class="collapse">
+					<div id="bu1" className="collapse">
 						<div class="body1" id="body1">
 							<Link to="/billing/add" style={{color:"Black"}}>
-								<button class="btn  btn-lg d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>Cart</button>
+								<button className="btn btn-lg d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>Cart</button>
 							</Link>
 							<Link to="/billing/view" style={{color:"Black"}}>
-								<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>View</button>
+								<button className="btn btn-lg d-block ml-5 mt-2" data-target="#mah2" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>View</button>
 							</Link>
 							<Link to="/billing/payment"style={{color:"Black"}}>
-								<button class="btn btn-lg  d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>Payment</button>
+								<button className="btn btn-lg d-block ml-5 mt-2" data-target="#mah3" data-toggle="collapse" style={{width:"136px",backgroundColor:"#fc0fc0"}}>Payment</button>
 							</Link>
 						</div>
 					</div>
@@ -150,22 +106,71 @@ class Presentation extends React.Component {
 			</div>
 		</div>
 	</div>
-	<div className="container">
-		<Switch>
-			<Route path="/users" component={() =>
-				<Users middleware={this.props.middleware}/>} />
-				<Route path="/catalogue" component={() =>
-					<Catalogue middleware={this.props.middleware}/>} />
-					<Route path="/billing" component={() =>
-						<Billing middleware={this.props.middleware}/>} />
-						<Route path="/change-password" component={() =>
-							<ChangePassword middleware={this.props.middleware}/>} />
-							<Route path="/reports" component={() =>
-								<Reports middleware={this.props.middleware}/>}/>
-								<Redirect exact from="/logout" to="/login"/>
-							</Switch>
-						</div>
+		
+			<div className="hello">
+				<button  class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#a2">
+						Hello,{this.props.middleware.state.user.displayName}
+					</button>
+				<div id="a2" class="collapse">
+					<div >
+						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
+							<Link to="/change-password" style={{color:"white"}}>ChangePassword</Link>
+						</button>
 					</div>
+					<div >
+						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
+							<Link to="/logout" onClick={this.props.middleware.signout} style={{color:"white"}}>Logout</Link>
+						</button>
+					</div>
+				</div>
+			</div>
+					  
+			{/* 
+			<div class="hello">
+				<div class=" dropdown">
+					<a class="btn-danger dropdown-toggle btn-dark " data-toggle="dropdown" href="0">HELLO
+							</a>
+					<ul class="dropdown-menu  btn-primary">
+						<button>
+							<Link to="/change-password">ChangePassword</Link>
+							<span class="glyphicon glyphicon-user"></span>
+						</button>
+						<br></br>
+						<button className="btn btn-warning">
+							<a href="3">
+								<span class="glyphicon glyphicon-log-in"></span> Change Password
+									
+									
+							
+							</a>
+						</button>
+					</ul>
+				</div>
+			</div> */}
+		
+		</div>
+	</div>
+	<div className="container">
+			<Switch>
+				<Route path="/users" component={() =>
+					<Users middleware={this.props.middleware}/>} 
+				/>
+				<Route path="/catalogue" component={() =>
+					<Catalogue middleware={this.props.middleware}/>} 
+				/>
+				<Route path="/billing" component={() =>
+					<Billing middleware={this.props.middleware}/>} 
+				/>
+				<Route path="/change-password" component={() =>
+					<ChangePassword middleware={this.props.middleware}/>} 
+				/>
+				<Route path="/reports" component={() =>
+					<Reports middleware={this.props.middleware}/>}
+				/>
+				<Redirect exact from="/logout" to="/login"/>
+			</Switch>
+		</div>
+	</div>
 
         )
     }

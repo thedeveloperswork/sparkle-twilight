@@ -77,7 +77,7 @@ String.prototype.hashCode = function (key = 26) {
 };
 exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
     const conditions = { hostname: request.hostname, type: request.method, parameters: request.body }
-    console.log(conditions.parameters.body)
+    // console.log(conditions.parameters.body)
     const firebaseConfigJSON = {
         apiKey: "AIzaSyAGx1czMI8JCK7DEOrUrqgd_sLgia_ludA",
         authDomain: "sparkle-twilight.firebaseapp.com",
@@ -87,12 +87,11 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
         messagingSenderId: "827669200565",
         appId: "1:827669200565:web:b2f6c69dfab25ac4"
     };
-    let password = require('./password.json').password
+    let password = conditions.parameters.password
     // console.log(password)
-    password = password + conditions.parameters.password
-    password = password.toString().hashCode() % 100009
-    console.log(conditions.hostname,password)
-    response.set('Cache-Control','public, max-age=300, s-maxage=600');
+    // password = password + conditions.parameters.password
+    // password = password.toString().hashCode() % 100009
+    // response.set('Cache-Control','public, max-age=300, s-maxage=600');
     if (conditions.type !== 'POST') {
         // console.log(conditions);
         return cors(request, response, () => {
