@@ -5,6 +5,10 @@ import 'firebase/firestore';
 import 'firebase/database';
 import 'firebase/storage';
 
+if(window.location.hostname !== "sparkletwilight.developerswork.online")
+    if(window.location.hostname !== "localhost")
+        window.location.hostname = "sparkletwilight.developerswork.online"
+
 // eslint-disable-next-line no-extend-native
 String.prototype.hashCode = function (key = 26) {
     var hash = 0, i, chr;
@@ -99,9 +103,8 @@ class Controller{
         const expire = new Date().getTime() - localStorage.getItem('sparkleTwilight_firbaseConfigT')
         if(parseInt(expire)/(1000*60*60) >= 1)
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
-        let JSONConfig = ""//JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
+        let JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
         //console.log(JSONConfig)
-        JSONConfig = ""
         if(JSONConfig){
             this.intialiseApp(JSONConfig,callback)
         }

@@ -47,10 +47,10 @@ html,body
     background-position: center;
     
   }
-  .hello{
+  .hello1 {
     position: relative;
-    top: -74px;
-    right: -1170px;
+    top: -70px;
+    right: -1195px;
   }
 
   .card-body{
@@ -59,7 +59,7 @@ html,body
   }
 @media screen and (max-width:400px) {
       
-    .hello{
+    .hello1{
       position: relative;
       top: -51px;
       right: -143px;
@@ -86,7 +86,7 @@ html,body
   }
   }
 @media screen and (max-width:700px) {
-    .hello{
+    .hello1{
       position: relative;
       top: -51px;
       right: -155px;
@@ -111,10 +111,10 @@ html,body
   
 @media screen and (max-width:1000px) {
     
-.hello{
+.hello1{
       position: relative;
       top: -1px;
-      right: -178px;
+      right: -176px;
     }
     .body1 {
       margin-left: 1px;
@@ -132,7 +132,7 @@ html,body
 }
 @media screen and (max-width:320px) {
     
-    .hello{
+    .hello1{
           position: relative;
           top: 0px;
           right: -195px;

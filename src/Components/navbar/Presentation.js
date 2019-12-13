@@ -25,6 +25,23 @@ class Presentation extends React.Component {
 					<img alt="logo" style={{maxWidth:"50%",maxHeight:"10vh"}} src="https://bit.ly/2ms5Krk"/>
 				</div>
 			</div>
+			<div className="hello1">
+				<button  class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#c0">
+						Hello,{this.props.middleware.state.user.displayName}
+					</button>
+				<div id="c0" class="collapse">
+					<div >
+						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#gk" data-toggle="collapse" >
+							<Link to="/change-password" style={{color:"white"}}>ChangePassword</Link>
+						</button>
+					</div>
+					<div >
+						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#gk" data-toggle="collapse" >
+							<Link to="/logout" onClick={this.props.middleware.signout} style={{color:"white"}}>Logout</Link>
+						</button>
+					</div>
+				</div>
+			</div>
 			<div className="containernavbarbutton">
 			<div className="row">
 			<div className="col-xs-12 col-md-6 col-lg-3 mt-1">
@@ -107,23 +124,7 @@ class Presentation extends React.Component {
 		</div>
 	</div>
 		
-			<div className="hello">
-				<button  class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#a2">
-						Hello,{this.props.middleware.state.user.displayName}
-					</button>
-				<div id="a2" class="collapse">
-					<div >
-						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
-							<Link to="/change-password" style={{color:"white"}}>ChangePassword</Link>
-						</button>
-					</div>
-					<div >
-						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" >
-							<Link to="/logout" onClick={this.props.middleware.signout} style={{color:"white"}}>Logout</Link>
-						</button>
-					</div>
-				</div>
-			</div>
+			
 					  
 			{/* 
 			<div class="hello">

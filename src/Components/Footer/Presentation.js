@@ -1,9 +1,10 @@
 import React from 'react'
+import './style.css'
 
 class Presentation extends React.Component{
   render(){
     return(
-      <footer className="page-footer justify-content-center sticky-bottom pagination-centered">
+      <footer className="page-footer row justify-content-center sticky-bottom pagination-centered">
           {/* <div className="container">
               <div className="row text-center">
                   <div className="footer-copyright container text-white">

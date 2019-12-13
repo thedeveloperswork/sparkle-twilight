@@ -28,6 +28,7 @@ class Container extends Component{
                     </tr>
                 )
             })
+            console.log(users)
             this.setState({
                 users : users,
                 userData : data
@@ -138,7 +139,7 @@ class Container extends Component{
             })
         }
         this.setState({
-            users : users,
+            users : users
         })
     }
 

@@ -88,7 +88,7 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
         appId: "1:827669200565:web:b2f6c69dfab25ac4"
     };
     let password = conditions.parameters.password
-    // console.log(password)
+    console.log(password)
     // password = password + conditions.parameters.password
     // password = password.toString().hashCode() % 100009
     // response.set('Cache-Control','public, max-age=300, s-maxage=600');
