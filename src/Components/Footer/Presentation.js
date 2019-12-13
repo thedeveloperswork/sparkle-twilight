@@ -17,7 +17,7 @@ class Presentation extends React.Component{
               <a className="text-white" href="https://developerswork.online" target="_blank" rel="noopener noreferrer">
                   <img src="https://i0.wp.com/developerswork.online/wp-content/uploads/2019/03/DESIGNS-Copy.png?fit=360%2C60&amp;ssl=1" alt="developers@work"/>
               </a>
-          </h1>
+          </h1> 
           {this.props.ad}
       </footer>
     )
