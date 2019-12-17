@@ -8,7 +8,7 @@ class Presentation extends React.Component {
 <form onSubmit={this.props.submit} className="mt-2 container text-center">
 	<iframe id="ifmcontentstoprint" title="ifmcontentstoprint" style={{height: "0px",width: "0px",position: "absolute",display:"none"}}></iframe>
 	<div className="card1">
-		<div className="card-body" style={{ padding: "1px"}}>
+		<div className="card-body" >
 			<h4 className="card-title text-dark">ADD ITEMS TO CART</h4>
 			<div className="card-header text-danger">
                         {this.props.error}
@@ -29,11 +29,11 @@ class Presentation extends React.Component {
 				</div>
 				<div className="col-0 col-lg-2 border-2">
                                 {this.props.customerInfo}
-                            </div>
+                </div>
 			</div>
 		</div>
-	</div>
-	<div className="card0  mt-3">
+
+	<div className="car">
 		<div className="card-body mb-5">
 			<div className="row mt-5 mb-5 form-group">
 				<div className="col-12 col-lg-12">
@@ -60,6 +60,7 @@ class Presentation extends React.Component {
 				</div>
 			</div>
 		</div>
+	</div>
 	</div>
 </form>
                 

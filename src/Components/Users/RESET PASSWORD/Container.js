@@ -25,10 +25,14 @@ class Container extends Component{
         })
     }
     validate = (e) => {
-        if(e.target.name==='username'){
-            if(!e.target.value.match(/^\+[0-9]{1,}[0-9]{10}$/)){
+        if(e.target.name === "username"){
+            e.target.value = "+91" + e.target.value
+            this.setState({
+                username : e.target.value
+            })
+            if(!e.target.value.match(/^\+[0-9]{12}$/)){
                 return this.setState({
-                    error : "Mobile number is incorrect, please include the country code too",
+                    error : "INVALID MOBILE NUMBER",
                     parents : ''
                 })
             }else{

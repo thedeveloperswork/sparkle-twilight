@@ -18,9 +18,14 @@ class Presentation extends React.Component {
                             <div className="col-4 col-lg-2">
                                 <label>Mobile No.</label>
                             </div>
-                            <div className="col-8 col-lg-5">
-                              <input className="form-control" type="text" required placeholder="0123456789" onChange={this.props.updation} name="phoneNumber"/>
-                            </div>
+                           
+                            <div className="col-8 col-lg-5 input-group">
+					<div class="input-group-text">
+						<div class="input-group-text">+91</div>
+						<input type="text"  className="form-control" name="phone number" placeholder="9999999990" onChange={this.props.update} />
+					</div>
+				</div>
+
                             <div className="col-0 col-lg-3"/>
                         </div>
                         <div className="row mt-3 mb-3 form-group">
