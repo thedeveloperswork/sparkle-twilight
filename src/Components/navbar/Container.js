@@ -11,44 +11,41 @@ class Container extends Component{
         super(props)
         console.log(this.props)
     }
-    componentDidMount = () => {
-        
-    }
 
-    handleMain1 = () => {
-        console.log("dsd")
-        if ($("#bu2").hasClass("show"))
-            $("#bu2").removeClass("show")
-            if ($("#bu3").hasClass("show"))
-            $("#bu3").removeClass("show")
-            if ($("#bu4").hasClass("show"))
-            $("#bu4").removeClass("show")
+    // handleMain1 = () => {
+    //     console.log("dsd")
+    //     if ($("#bu2").hasClass("show"))
+    //         $("#bu2").removeClass("show")
+    //         if ($("#bu3").hasClass("show"))
+    //         $("#bu3").removeClass("show")
+    //         if ($("#bu4").hasClass("show"))
+    //         $("#bu4").removeClass("show")
             
-    }
-    handleMain2 = () => {
-        console.log("dsd")
-        if ($("#bu2").hasClass("show"))
-            $("#bu2").removeClass("show")
-            if ($("#bu3").hasClass("show"))
-            $("#bu3").removeClass("show")
-            if ($("#bu1").hasClass("show"))
-            $("#bu1").removeClass("show")
-            if ($("#bu4").hasClass("show"))
-            $("#bu4").removeClass("show")
+    // }
+    // handleMain2 = () => {
+    //     console.log("dsd")
+    //     if ($("#bu2").hasClass("show"))
+    //         $("#bu2").removeClass("show")
+    //         if ($("#bu3").hasClass("show"))
+    //         $("#bu3").removeClass("show")
+    //         if ($("#bu1").hasClass("show"))
+    //         $("#bu1").removeClass("show")
+    //         if ($("#bu4").hasClass("show"))
+    //         $("#bu4").removeClass("show")
         
-    }
-    handleMain3 = () => {
-        console.log("dsd")
+    // }
+    // handleMain3 = () => {
+    //     console.log("dsd")
         
-        if ($("#bu2").hasClass("show"))
-            $("#bu2").removeClass("show")
-            if ($("#bu3").hasClass("show"))
-            $("#bu3").removeClass("show")
-            if ($("#bu1").hasClass("show"))
-            $("#bu1").removeClass("show")
-            if ($("#bu4").hasClass("show"))
-            $("#bu4").removeClass("show")
-    }
+    //     if ($("#bu2").hasClass("show"))
+    //         $("#bu2").removeClass("show")
+    //         if ($("#bu3").hasClass("show"))
+    //         $("#bu3").removeClass("show")
+    //         if ($("#bu1").hasClass("show"))
+    //         $("#bu1").removeClass("show")
+    //         if ($("#bu4").hasClass("show"))
+    //         $("#bu4").removeClass("show")
+    // }
    
     componentDidMount = () => {
         if(this.props.middleware){
@@ -58,7 +55,7 @@ class Container extends Component{
                 this.props.middleware.getServices((action) => {
                     // console.log(action)
                     if(!action.code){
-                        this.props.middleware.state.user.services = action.data
+                        this.props.middleware.state.user.services = action
                         console.log(this.props.middleware.state.user.services)
                         this.setState({
                             status : (
@@ -133,7 +130,9 @@ class Container extends Component{
             <Presentation
                 middleware={this.props.middleware}
                 {...this.state} 
-                handleMain2={this.handleMain2} handleMain3={this.handleMain3} handleMain1={this.handleMain1}
+                handleMain2={this.handleMain2} 
+                handleMain3={this.handleMain3} 
+                handleMain1={this.handleMain1}
             />
         );
     }

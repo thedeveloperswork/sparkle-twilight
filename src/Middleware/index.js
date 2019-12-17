@@ -23,6 +23,7 @@ class Middleware{
         this.intialiseApp = this.middleware.intialiseApp
         this.signout = this.middleware.signout
         this.changePassword = this.middleware.changePassword
+        this.userTransactions = this.reports.userTransactions
     }
 
     resetPassword = (data,callback) => {
@@ -84,10 +85,7 @@ class Middleware{
         Axios.post(this.serverURL+'/api/v1/getServices',data)
         .then(res => {
             // console.log(res)
-            if(!res.data.code)
-                callback(res)
-            else
-                callback(res.data)
+            callback(res.data)
         }).catch(err => {
             // console.log(err)
             callback({

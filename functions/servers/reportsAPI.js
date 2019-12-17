@@ -6,9 +6,13 @@ class ReportsAPI{
         app.post('/userTransactions',(request,response) => {
             console.log('/userTransactions')
             //console.log(request)
+            // customer,services,beatician,date range,
             if(!request.body.uid || !request.body.date)
                 throw new Error('data/incorrect-parameters')
-            const token = request.baseUrl.toString().split('/')[2]
+            console.log(request.originalUrl)
+            // fix the error here
+            const token = request.originalUrl.toString().split('/')[2]
+            console.log(token)
             let ref = ""
             return admin.auth().verifyIdToken(token)
             .then(res => {

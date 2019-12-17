@@ -7,7 +7,7 @@ import Navbar from './Components/Navbar';
 
 
 
-import Login from './Components/signin';
+import Login from './Components/Signin';
 
 // import ChangePassword from './Components/ChangePassword';
 // import Users from './Components/Users';

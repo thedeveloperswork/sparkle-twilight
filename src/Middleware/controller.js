@@ -24,7 +24,7 @@ class Controller{
 
     constructor(state){
         this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
-        this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
+        // this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
         this.state = state
         this.state.serverURL = this.serverURL
     }
@@ -89,8 +89,15 @@ class Controller{
         this.state.auth.onAuthStateChanged((user) => {
             console.log(user)
             if (user) {
-                this.state.firestore.collection('USERS').doc(this.state.auth.currentUser.uid).get().then(doc => {
+                user.getIdToken().then(t => 
+                    console.log(t)
+                ).catch(err => {
+                    console.log(err)
+                })
+                this.state.firestore.collection('USERS').doc(this.state.auth.currentUser.uid).get()
+                .then(doc => {
                     scope.state.user = doc.data()
+
                     callback(user);
                 }).catch(err => console.log(err))
             } else {

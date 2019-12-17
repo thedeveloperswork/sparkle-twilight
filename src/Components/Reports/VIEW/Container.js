@@ -28,6 +28,9 @@ class Container extends Component{
                 userData : data
             })
         })
+        this.props.middleware.userTransactions((res) => {
+            console.log(res)
+        })
     }
     callback = (action) => {
         console.log(action)
