@@ -15,9 +15,10 @@ html,body
     font-weight: 400;
     margin: 0 0 10px 0;
     padding: 0;
+    font-size: 25px;
 
     -webkit-text-stroke-width: 2px;
-     -webkit-text-stroke-color: rgb(8, 226, 226);
+     -webkit-text-stroke-color: #fc0fc0;
   }
   #a{
     color: cornsilk;
@@ -50,12 +51,22 @@ html,body
   .hello1 {
     position: relative;
     top: -70px;
-    right: -1195px;
+    right: -1210px;
   }
 
   .card-body{
     border-radius: 0px;
     border: 1px solid rgba(17, 16, 17, 0.767);
+  }
+  .side{
+    margin-top: -85px;
+    margin-left: 28px;
+  }
+  .inside{
+    white-space: nowrap;
+    width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 @media screen and (max-width:400px) {
       

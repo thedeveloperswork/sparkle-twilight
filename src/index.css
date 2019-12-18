@@ -9,9 +9,10 @@ h1,h3 {
       font-weight: 400;
       margin: 0 0 10px 0;
       padding: 0;
-      color: #ad0d98;
+      color: #fc0fc0;
       -webkit-text-stroke-width: 2px;
-       -webkit-text-stroke-color: rgb(8, 226, 226);
+       -webkit-text-stroke-color: rgb(231, 42, 168);
+       
     }
      
     .card-body1{

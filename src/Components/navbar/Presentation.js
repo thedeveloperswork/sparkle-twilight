@@ -27,7 +27,7 @@ class Presentation extends React.Component {
 			</div>
 			<div className="hello1">
 				<button  class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#c0">
-						Hello,{this.props.middleware.state.user.displayName}
+						<div className="inside">Hello,{this.props.middleware.state.user.displayName}</div>
 					</button>
 				<div id="c0" class="collapse">
 					<div >
@@ -42,12 +42,12 @@ class Presentation extends React.Component {
 					</div>
 				</div>
 			</div>
-			<div className="containernavbarbutton">
-			<div className="row">
-			<div className="col-xs-12 col-md-6 col-lg-3 mt-1">
+			<div className="side">
+			<div className="row" style={{marginLeft:"90px"}}>
+			<div className="col-md-8 col-lg-2">
 				<div className="btn-groups ml-5">
-					<button onClick={this.props.handleMain1} id="main3" className="btn btn-lg  ml-5" data-toggle="collapse" data-target="#bu1" style={{backgroundColor:"#800080",width:"217px"}}>
-						<h1>Billing</h1>
+					<button onClick={this.props.handleMain1} id="main3" className="btn btn-sm  ml-5" data-toggle="collapse" data-target="#bu1" style={{backgroundColor:"black",width:"135px"}}>
+						<h1 style={{fontSize:"25px"}}>Billing</h1>
 					</button>
 					<div id="bu1" className="collapse">
 						<div class="body1" id="body1">
@@ -64,10 +64,10 @@ class Presentation extends React.Component {
 					</div>
 				</div>
 			</div>
-			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
+			<div class="col-md-8 col-lg-2 ">
 				<div className="btn-groups ml-5">
-					<button onClick={this.props.handleMain2} id="main2" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu2"  style={{backgroundColor:"#800080",width:"217px"}}>
-						<h1>Catalogue</h1>
+					<button onClick={this.props.handleMain2} id="main2" class="btn  btn-sm  ml-5" data-toggle="collapse" data-target="#bu2"  style={{backgroundColor:"black",width:"135px"}}>
+						<h1 style={{fontSize:"25px"}}>Catalogue</h1>
 					</button>
 					<div id="bu2" class="body2 collapse">
 						<div class="body2" id="body2">
@@ -84,10 +84,10 @@ class Presentation extends React.Component {
 					</div>
 				</div>
 			</div>
-			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
+			<div class="col-md-8 col-lg-2">
 				<div className="btn-groups ml-5" >
-					<button onClick={this.props.handleMain3} style={{backgroundcolor:"red"}} id="main3" class="btn  btn-lg  ml-5" data-toggle="collapse" data-target="#bu3"  style={{backgroundColor:"#800080",width:"217px"}} >
-						<h1>Users</h1>
+					<button onClick={this.props.handleMain3} style={{backgroundcolor:"red"}} id="main3" class="btn  btn-sm  ml-5" data-toggle="collapse" data-target="#bu3"  style={{backgroundColor:"black",width:"135px"}} >
+						<h1 style={{fontSize:"25px"}}>Users</h1>
 					</button>
 					<div id="bu3" class="collapse ">
 						<div class="body3" id="body3">
@@ -107,15 +107,15 @@ class Presentation extends React.Component {
 					</div>
 				</div>
 			</div>
-			<div class="col-xs-12 col-md-6 col-lg-3 mt-1">
+			<div class="col-md-8 col-lg-2 ">
 				<div className="btn-groups ml-5">
-					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-lg  ml-5" data-toggle="collapse" data-target="#bu4"  style={{backgroundColor:"#800080",width:"217px"}}>
-						<h1>Report</h1>
+					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-sm  ml-5" data-toggle="collapse" data-target="#bu4"  style={{backgroundColor:"black",width:"135px"}}>
+						<h1 style={{fontSize:"25px"}}>Report</h1>
 					</button>
 					<div id="bu4" class="collapse">
 						<div class="body4" id="body4">
-							<Link to="/Reports/view" style={{color:"Black"}}>
-								<button class="btn btn-success btn-lg m-1 b-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"140px",backgroundColor:"#fc0fc0"}}>View</button>
+							<Link to="/Reports/view"style={{color:"Black"}}>
+								<button class="btn  btn-lg m-1 b-block ml-5 mt-2" data-target="#mah1" data-toggle="collapse" style={{width:"140px",backgroundColor:"#fc0fc0"}}>View</button>
 							</Link>
 						</div>
 					</div>
