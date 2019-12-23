@@ -56,7 +56,7 @@ class Container extends Component{
                     // console.log(action)
                     if(!action.code){
                         this.props.middleware.state.user.services = action
-                        console.log(this.props.middleware.state.user.services)
+                        // console.log(this.props.middleware.state.user.services)
                         this.setState({
                             status : (
                                 <li className="nav-item" onClick={this.props.middleware.signout}>
@@ -66,8 +66,8 @@ class Container extends Component{
                                 </li>
                             )
                         })
-                        action.data['CHANGE PASSWORD'] = []
-                        this.createNav(action.data)
+                        // action.data['CHANGE PASSWORD'] = []
+                        this.createNav(action)
                     }
                 })
             }
@@ -90,10 +90,13 @@ class Container extends Component{
         return services[service].map(l => {
             return(
                 // <li key={l}>
-                    <NavLink key={l} className="dropdown-item" to={"/"+service.toLowerCase().split(' ').join("-")+"/"+l.toLowerCase().split(' ').join("-")}>
-                        {l}
-                    </NavLink>
+                    // <NavLink key={l} className="dropdown-item" to={"/"+service.toLowerCase().split(' ').join("-")+"/"+l.toLowerCase().split(' ').join("-")}>
+                    //     {l}
+                    // </NavLink>
                 // </li>
+                <Link to={"/" + service.toLowerCase().split(' ').join("-") + "/" + l.toLowerCase().split(' ').join("-")} style={{ color: "Black" }} key={l}>
+                    <button class="btn  btn-lg  b-block mt-2" data-target="#mah1" data-toggle="collapse" style={{ width: "135px", backgroundColor: "#fc0fc0" }}>{l}</button>
+                </Link>
             )
         })
     }
@@ -103,20 +106,42 @@ class Container extends Component{
         for(let i in services){
             servArrays.push(i)
         }
+        
         const li = servArrays.map(l => {
             if(services[l].length > 0)
                 return(
-                    <li className="nav-item dropdown" key={l}>
-                        <Link 
-                            className="dropdown-toggle nav-link" data-toggle="dropdown" 
-                        to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</Link>
-                        <div className="dropdown-menu">{this.heads(services,l)}</div>
-                    </li>
+                    // <li className="nav-item dropdown" key={l}>
+                    //     <Link 
+                    //         className="dropdown-toggle nav-link" data-toggle="dropdown" 
+                    //     to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</Link>
+                    //     <div className="dropdown-menu">{this.heads(services,l)}</div>
+                    // </li>
+                    <div class="col-md-8 col-lg-2 " key={l}>
+                        <div className="btn-groups ml-5">
+                            <button onClick={this.props.handleMain3} id="main3" class="btn btn-dark btn-sm mt-1" data-toggle="collapse" data-target="#bu4" style={{ backgroundColor: "black", width: "135px" }}>
+                                <h1 style={{ fontSize: "25px" }}>{l}</h1>
+                            </button>
+                            <div id="bu4" class="collapse">
+                                <div class="body4" id="body4">
+                                    {this.heads(services, l)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 )
             return(
-                <li className="nav-item" key={l}>
-                    <NavLink className="nav-link" to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</NavLink>
-                </li>
+                // <li className="nav-item" key={l}>
+                //     <NavLink className="nav-link" to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</NavLink>
+                // </li>
+                <div class="col-md-8 col-lg-2" key={l}>
+                    <div className="btn-groups ml-5">
+                        <Link to={"/" + l.toLowerCase().split(' ').join("-")} style={{ color: "Black" }}>
+                            <button onClick={this.props.handleMain3} id="main3" class="btn btn-dark btn-sm mt-1" data-toggle="collapse" data-target="#bu4" style={{ backgroundColor: "black", width: "135px" }}>
+                                <h1 style={{ fontSize: "25px" }}>{l}</h1>
+                            </button>
+                        </Link>
+                    </div>
+                </div>
             )
         })
         this.setState({
