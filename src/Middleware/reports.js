@@ -16,19 +16,19 @@ class Reports{
                 date : date.getDate()
             }
         }
-        this.state.auth.currentUser.getIdToken().then(token => {
-            Axios.post(this.serverURL+'/api/v1/'+token+'/userTransactions',data)
-            .then(res => {
-                console.log(res)
-                callback(res)
-            }).catch(err => {
-                console.log(err)
-                callback({
-                    code : 'crashed',
-                    message : 'Problem with something'
-                })
-            })
-        }).catch(err => {})
+        // this.state.auth.currentUser.getIdToken().then(token => {
+        //     Axios.post(this.serverURL+'/api/v1/'+token+'/userTransactions',data)
+        //     .then(res => {
+        //         console.log(res)
+        //         callback(res)
+        //     }).catch(err => {
+        //         console.log(err)
+        //         callback({
+        //             code : 'crashed',
+        //             message : 'Problem with something'
+        //         })
+        //     })
+        // }).catch(err => {})
     }
 
 }

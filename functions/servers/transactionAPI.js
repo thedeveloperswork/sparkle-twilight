@@ -5,12 +5,12 @@ class TransactionAPI{
 
         app.post('/securePayment',(request,response)=>{
             console.log('/securePayment')
-            console.log(request.body)
+            // console.log(request.body)
             if(!request.body.username || !request.body.uid || !request.body.date || !request.body.timestamp || !request.body.beautician)
                 throw new Error('data/incorrect-parameters')
             if(!request.body.discount)
                 request.body.discount = 0
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             const collectionName = 'TRANSACTIONS/'+request.body.uid+'/'+request.body.date.year+'/'+request.body.date.month+'-'+request.body.date.day+'/'+request.body.username
             var documentName = ""
             var totalTransactions = 0

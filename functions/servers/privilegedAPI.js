@@ -11,7 +11,7 @@ class PrivilegedAPI{
             //console.log(request)
             if(!request.body.uid || !request.body.price || !request.body.name)
                 throw new Error('data/incorrect-parameters')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
@@ -59,7 +59,7 @@ class PrivilegedAPI{
             //console.log(request)
             if(!request.body.uid || !request.body.parent || !request.body.price || !request.body.name)
                 throw new Error('data/incorrect-parameters')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
@@ -100,7 +100,7 @@ class PrivilegedAPI{
             //console.log(request)
             if(!request.body.uid || !request.body.id)
                 throw new Error('data/incorrect-parameters')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
@@ -137,7 +137,7 @@ class PrivilegedAPI{
             if(!request.body.role || !request.body.uid || !request.body.phoneNumber || !request.body.email || !request.body.displayName || !request.body.address)
                 throw new Error('data/incorrect-parameters')
             
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
@@ -179,7 +179,7 @@ class PrivilegedAPI{
             if(!request.body.uid || !request.body.username)
                 throw new Error('data/incorrect-parameters')
             
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
             .then(res => {
                 // console.log(res.user_id,request.body.uid)
@@ -217,7 +217,7 @@ class PrivilegedAPI{
             //console.log(request)
             if(!request.body.uid || !request.body.phoneNumber || !request.body.email || !request.body.displayName || !request.body.address)
                 throw new Error('data/incorrect-parameters')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             // console.log(token)
             return admin.auth().verifyIdToken(token)
             .then(res => {
@@ -259,7 +259,7 @@ class PrivilegedAPI{
 
         app.post('/addToCart',(request,response) => {
             console.log('/addToCart')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)
@@ -289,7 +289,7 @@ class PrivilegedAPI{
 
         app.post('/removeFromCart', (request, response) => {
             console.log('/removeFromCart')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)
@@ -316,7 +316,7 @@ class PrivilegedAPI{
 
         app.post('/updateInCart', (request, response) => {
             console.log('/updateInCart')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)
@@ -346,7 +346,7 @@ class PrivilegedAPI{
 
         app.post('/makeTransaction', (request, response) => {
             console.log('/makeTransaction')
-            const token = request.baseUrl.toString().split('/')[2]
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
             return admin.auth().verifyIdToken(token)
                 .then(res => {
                     // console.log(res.user_id,request.body.uid)

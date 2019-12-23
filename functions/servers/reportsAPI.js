@@ -9,10 +9,10 @@ class ReportsAPI{
             // customer,services,beatician,date range,
             if(!request.body.uid || !request.body.date)
                 throw new Error('data/incorrect-parameters')
-            console.log(request.originalUrl)
+            // console.log(request.originalUrl)
             // fix the error here
-            const token = request.originalUrl.toString().split('/')[2]
-            console.log(token)
+            const token = request.originalUrl.toString().split('/').slice(-2)[0]
+            // console.log(token)
             let ref = ""
             return admin.auth().verifyIdToken(token)
             .then(res => {
@@ -20,7 +20,7 @@ class ReportsAPI{
                 if(res.user_id !== request.body.uid)
                     throw new Error('auth/wrong-password')
                 ref = firebase.firestore().collection('TRANSACTIONS/'+request.body.uid+'/'+request.body.date.year).doc(request.body.date.month+'-'+request.body.date.date)
-                return ref.getCollections()
+                return ref.listCollections()
             }).then(collections => {
                 // console.log(collections)
                 const docs = []

@@ -1,7 +1,6 @@
 const functions = require('firebase-functions');
 const admin = require('firebase-admin')
 const cors = require('cors')({origin:true})
-const bodyParser = require('body-parser')
 const express = require('express')
 
 admin.initializeApp(functions.config().firebase)
@@ -111,5 +110,10 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
 });
 
 exports.helloworld = functions.https.onRequest((resquest,response) => {
-    response.send("HELLO WORLD");
+
+    const data = {
+        "uid" : "16K61A05A3",
+        "name" : "Mahavir Singh"
+    }
+    response.json(data);
 })

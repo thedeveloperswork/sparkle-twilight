@@ -12,6 +12,7 @@ class Container extends Component{
     componentDidMount(){
         this.props.middleware.getUsers((response) => {
             const data = response.data
+            console.log(data)
             const users = data.map(user => {
                 return(
                     <tr key={user.uid} className="row border">

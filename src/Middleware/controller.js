@@ -112,7 +112,7 @@ class Controller{
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
         let JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
         //console.log(JSONConfig)
-        if(JSONConfig){
+        if(JSONConfig || window.location.hostname !== "localhost"){
             this.intialiseApp(JSONConfig,callback)
         }
         else{

@@ -7,12 +7,13 @@ class ClosedAPI{
         new (require('./openAPI.js'))(app,admin)
 
         app.post('/getServices',(request,response) => {
+            
             console.log('/getServices')
             const uid = request.body.uid
-            console.log(request.body)
+            // console.log(request.originalUrl.split('/').slice(-2)[0]).0
             admin.firestore().collection('USERS').doc(uid).get()
             .then(res => {
-                //console.log(res)
+                // console.log(res)
                 if(!res.exists)
                     throw new Error('auth/no-user')
 
@@ -23,10 +24,10 @@ class ClosedAPI{
             }).then(res => {
                 if(!res.exists)
                     throw new Error('auth/no-user')
-                //console.log(res.data())
+                // console.log(res.data())
                 return response.status(200).send(res.data())
             }).catch(err => {
-                console.log(err)
+                // console.log(err)
                 if(err.toString().split('\n')[0] === 'Error: auth/no-user'){
                     // console.log('user id wrong')
                     return response.status(200).send({
