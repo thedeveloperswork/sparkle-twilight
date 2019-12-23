@@ -56,11 +56,11 @@ html,body
 
   .card-body{
     border-radius: 0px;
-    border: 1px solid rgba(17, 16, 17, 0.767);
+    border: 0.5px solid rgba(17, 16, 17, 0.767);
   }
   .side{
     margin-top: -85px;
-    margin-left: 28px;
+    margin-left: 85px;
   }
   .inside{
     white-space: nowrap;
@@ -68,6 +68,10 @@ html,body
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /* }
+  .body3{
+    margin-left: 47px;
+  } */
 @media screen and (max-width:400px) {
       
     .hello1{
@@ -131,34 +135,41 @@ html,body
       margin-left: 1px;
   }
   .body2 {
-    margin-left: 4px;
+    margin-left: 0px;
   }
   .body3 {
     margin-left: 2px;
   }
   .body4 {
-    margin-left: 11px;
+    margin-left: -2px;
   }
-    
+  .side {
+  margin-top: 13px;
+  margin-left: 28px;
+  }
 }
 @media screen and (max-width:320px) {
     
     .hello1{
           position: relative;
           top: 0px;
-          right: -195px;
+          right: -143px;
         }
         .body1 {
-          margin-left: 41px;
+          margin-left: 1px;
       }
       .body2 {
-        margin-left: 25px;
+        margin-left: 0px;
       }
       .body3 {
-        margin-left: 43px;
+        margin-left: 0px;
       }
       .body4 {
-        margin-left: 11px;
+        margin-left: -2px;
+      }
+      .side {
+        margin-top: 13px;
+        margin-left: -52px;
       }
 }
         
