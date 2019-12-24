@@ -26,22 +26,23 @@ class Presentation extends React.Component {
 				</div>
 			</div>
 			<div className="hello1">
-				<button  class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#c0">
+				<button  class="btn btn-dark dropdrown-toggle" data-toggle="collapse" data-target="#c0">
 						<div className="inside">Hello,{this.props.middleware.state.user.displayName}</div>
 					</button>
 				<div id="c0" class="collapse">
 					<div >
-						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#gk" data-toggle="collapse" >
+						<button class="btn btn-dark d-block  mt-2" data-target="#gk" data-toggle="collapse" >
 							<Link to="/change-password" style={{color:"white"}}>ChangePassword</Link>
 						</button>
 					</div>
 					<div >
-						<button class="btn btn-dark d-block ml-5 mt-2" data-target="#gk" data-toggle="collapse" >
+						<button class="btn btn-dark d-block  mt-2" data-target="#gk" data-toggle="collapse" >
 							<Link to="/logout" onClick={this.props.middleware.signout} style={{color:"white"}}>Logout</Link>
 						</button>
 					</div>
 				</div>
 			</div>
+			
 			<div className="side">
 			<div className="row" style={{marginLeft:"90px"}}>
 			<div className="col-md-8 col-lg-2">
@@ -108,7 +109,7 @@ class Presentation extends React.Component {
 				</div>
 			</div>
 			<div class="col-md-8 col-lg-2 ">
-				<div className="btn-groups ml-5">
+				<div className="btn-groups ">
 					<button onClick={this.props.handleMain3}id="main3" class="btn btn-dark btn-sm mt-1" data-toggle="collapse" data-target="#bu4"  style={{backgroundColor:"black",width:"135px"}}>
 						<h1 style={{fontSize:"25px"}}>Report</h1>
 					</button>

@@ -12,7 +12,7 @@ h1,h3 {
       color: #fc0fc0;
       -webkit-text-stroke-width: 2px;
        -webkit-text-stroke-color: rgb(231, 42, 168);
-       
+       font-size: 20px;
     }
      
     .card-body1{

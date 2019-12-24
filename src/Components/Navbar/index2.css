@@ -15,7 +15,7 @@ html,body
     font-weight: 400;
     margin: 0 0 10px 0;
     padding: 0;
-    font-size: 25px;
+   
 
     -webkit-text-stroke-width: 2px;
      -webkit-text-stroke-color: #fc0fc0;
@@ -48,19 +48,20 @@ html,body
     background-position: center;
     
   }
-  .hello1 {
-    position: relative;
-    top: -70px;
-    right: -1210px;
+  .subbutton{
+   background-color: "black";
+    width: 135px;
+    font-Size: 91%;
   }
+
 
   .card-body{
     border-radius: 0px;
     border: 0.5px solid rgba(17, 16, 17, 0.767);
   }
   .side{
-    margin-top: -85px;
-    margin-left: 85px;
+    margin-top: -42px;
+    margin-left: 130px;
   }
   .inside{
     white-space: nowrap;

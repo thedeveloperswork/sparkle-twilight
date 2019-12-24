@@ -23,26 +23,27 @@ class Presentation extends React.Component {
 								<img alt="logo" style={{ maxWidth: "50%", maxHeight: "10vh" }} src="https://bit.ly/2ms5Krk" />
 							</div>
 						</div>
-						<div className="hello1">
-							<button class="btn btn-dark ml-5 dropdrown-toggle" data-toggle="collapse" data-target="#c0">
-								<div className="inside">Hello,{this.props.middleware.state.user.displayName}</div>
+						
+						<div className="side">
+							<div className="row" style={{ marginLeft: "90px" }}>
+								{this.props.nav}
+								<div className="">
+							<button class="btn btn-dark dropdrown-toggle mt-1" data-toggle="collapse" data-target="#c0">
+								<div className="inside ">Hello,{this.props.middleware.state.user.displayName}</div>
 							</button>
 							<div id="c0" class="collapse">
 								<div >
-									<button class="btn btn-dark d-block ml-5 mt-2" data-target="#gk" data-toggle="collapse" >
+									<button class="btn btn-dark d-block mt-2" data-target="#gk" data-toggle="collapse" >
 										<Link to="/change-password" style={{ color: "white" }}>ChangePassword</Link>
 									</button>
 								</div>
 								<div >
-									<button class="btn btn-dark d-block ml-5 mt-2" data-target="#gk" data-toggle="collapse" >
+									<button class="btn btn-dark d-block mt-2" data-target="#gk" data-toggle="collapse" >
 										<Link to="/logout" onClick={this.props.middleware.signout} style={{ color: "white" }}>Logout</Link>
 									</button>
 								</div>
 							</div>
 						</div>
-						<div className="side">
-							<div className="row" style={{ marginLeft: "90px" }}>
-								{this.props.nav}
 							</div>
 						</div>
 
@@ -93,6 +94,7 @@ class Presentation extends React.Component {
 						<Redirect exact from="/logout" to="/login" />
 					</Switch>
 				</div>
+				
 			</div>
 
 		)

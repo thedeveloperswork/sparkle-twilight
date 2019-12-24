@@ -95,7 +95,7 @@ class Container extends Component{
                     // </NavLink>
                 // </li>
                 <Link to={"/" + service.toLowerCase().split(' ').join("-") + "/" + l.toLowerCase().split(' ').join("-")} style={{ color: "Black" }} key={l}>
-                    <button class="btn  btn-lg  b-block mt-2" data-target="#mah1" data-toggle="collapse" style={{ width: "135px", backgroundColor: "#fc0fc0" }}>{l}</button>
+                    <button class="btn  btn-lg  b-block mt-2" data-target="#mah1" data-toggle="collapse"id="subbutton" style={{ width: "135px", backgroundColor: "#fc0fc0",fontSize:"90%" }}>{l}</button>
                 </Link>
             )
         })
@@ -117,9 +117,9 @@ class Container extends Component{
                     //     <div className="dropdown-menu">{this.heads(services,l)}</div>
                     // </li>
                     <div class="col-md-8 col-lg-2 " key={l}>
-                        <div className="btn-groups ml-5">
+                        <div className="btn-groups">
                             <button onClick={this.props.handleMain3} id="main3" class="btn btn-dark btn-sm mt-1" data-toggle="collapse" data-target="#bu4" style={{ backgroundColor: "black", width: "135px" }}>
-                                <h1 style={{ fontSize: "25px" }}>{l}</h1>
+                                <h1 style={{ fontSize: "20px" }}>{l}</h1>
                             </button>
                             <div id="bu4" class="collapse">
                                 <div class="body4" id="body4">
@@ -134,10 +134,10 @@ class Container extends Component{
                 //     <NavLink className="nav-link" to={"/"+l.toLowerCase().split(' ').join("-")}>{l}</NavLink>
                 // </li>
                 <div class="col-md-8 col-lg-2" key={l}>
-                    <div className="btn-groups ml-5">
+                    <div className="btn-groups ">
                         <Link to={"/" + l.toLowerCase().split(' ').join("-")} style={{ color: "Black" }}>
-                            <button onClick={this.props.handleMain3} id="main3" class="btn btn-dark btn-sm mt-1" data-toggle="collapse" data-target="#bu4" style={{ backgroundColor: "black", width: "135px" }}>
-                                <h1 style={{ fontSize: "25px" }}>{l}</h1>
+                            <button onClick={this.props.handleMain3} id="main3" class="btn btn-dark btn-sm mt-1" data-toggle="collapse" data-target="#bu4" style={{ backgroundColor: "black" }}>
+                                <h1 style={{ fontSize: "20px" }}>{l}</h1>
                             </button>
                         </Link>
                     </div>
