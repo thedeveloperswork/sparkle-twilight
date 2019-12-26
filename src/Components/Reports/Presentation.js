@@ -7,14 +7,20 @@ import VIEW from './VIEW'
 class Presentation extends React.Component {
 
     render(){
-        return (
-              <div>
-                  <Switch>
-                    <Route path="/reports/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
-                    <Redirect from="**" to="/reports/view"/>
-                </Switch>
-              </div>
-        )
+        for(let i in this.props.middleware.state.auth.services)
+            if(i === "REPORTS")
+            return (
+                <div>
+                    <Switch>
+                      <Route path="/reports/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
+                      <Redirect from="**" to="/reports/view"/>
+                  </Switch>
+                </div>
+            )
+            return (
+                <h1>404</h1>
+            )
+        
     }
 }
 

@@ -1,51 +1,31 @@
 import React, {Component } from 'react';
 import Presentation from './Presentation';
-import {Link,NavLink} from 'react-router-dom';
+import {NavLink} from 'react-router-dom';
 import $ from 'jquery'
+
+import { Route } from 'react-router-dom';
+import { Switch, Link, Redirect } from 'react-router-dom';
+import ChangePassword from '../ChangePassword';
+import Users from '../Users';
+import Catalogue from '../Catalogue'
+import Billing from '../Billing'
+import Reports from '../Reports'
 class Container extends Component{
 
     state = {
-        services : []
+        services : [],
+        show : ""
     }
     constructor(props){
         super(props)
         console.log(this.props)
     }
-
-    // handleMain1 = () => {
-    //     console.log("dsd")
-    //     if ($("#bu2").hasClass("show"))
-    //         $("#bu2").removeClass("show")
-    //         if ($("#bu3").hasClass("show"))
-    //         $("#bu3").removeClass("show")
-    //         if ($("#bu4").hasClass("show"))
-    //         $("#bu4").removeClass("show")
-            
-    // }
-    // handleMain2 = () => {
-    //     console.log("dsd")
-    //     if ($("#bu2").hasClass("show"))
-    //         $("#bu2").removeClass("show")
-    //         if ($("#bu3").hasClass("show"))
-    //         $("#bu3").removeClass("show")
-    //         if ($("#bu1").hasClass("show"))
-    //         $("#bu1").removeClass("show")
-    //         if ($("#bu4").hasClass("show"))
-    //         $("#bu4").removeClass("show")
-        
-    // }
-    // handleMain3 = () => {
-    //     console.log("dsd")
-        
-    //     if ($("#bu2").hasClass("show"))
-    //         $("#bu2").removeClass("show")
-    //         if ($("#bu3").hasClass("show"))
-    //         $("#bu3").removeClass("show")
-    //         if ($("#bu1").hasClass("show"))
-    //         $("#bu1").removeClass("show")
-    //         if ($("#bu4").hasClass("show"))
-    //         $("#bu4").removeClass("show")
-    // }
+    show = ""
+    handleNavClick = (e) => {
+        console.log(e.target.name)
+        this.show = e.target.name === this.show ? false : e.target.name
+        this.createNav(this.props.middleware.state.user.services)
+    }
    
     componentDidMount = () => {
         if(this.props.middleware){
@@ -64,10 +44,30 @@ class Container extends Component{
                                         LOGOUT, {this.props.middleware.state.user.displayName} <span className="glyphicon glyphicon-log-out"/>
                                     </Link>
                                 </li>
+                            ),
+                            routes : (
+                                <Switch>
+						<Route path="/users" component={() =>
+							<Users middleware={this.props.middleware} />}
+						/>
+						<Route path="/catalogue" component={() =>
+							<Catalogue middleware={this.props.middleware} />}
+						/>
+						<Route path="/billing" component={() =>
+							<Billing middleware={this.props.middleware} />}
+						/>
+						<Route path="/change-password" component={() =>
+							<ChangePassword middleware={this.props.middleware} />}
+						/>
+						<Route path="/reports" component={() =>
+							<Reports middleware={this.props.middleware} />}
+						/>
+						<Redirect exact from="/logout" to="/login" />
+					</Switch>
                             )
                         })
                         // action.data['CHANGE PASSWORD'] = []
-                        this.createNav(action)
+                        this.createNav(this.props.middleware.state.user.services)
                     }
                 })
             }
@@ -94,8 +94,8 @@ class Container extends Component{
                     //     {l}
                     // </NavLink>
                 // </li>
-                <Link to={"/" + service.toLowerCase().split(' ').join("-") + "/" + l.toLowerCase().split(' ').join("-")} style={{ color: "Black" }} key={l}>
-                    <button class="btn  btn-lg  b-block mt-2" data-target="#mah1" data-toggle="collapse"id="subbutton" style={{ width: "135px", backgroundColor: "#fc0fc0",fontSize:"90%" }}>{l}</button>
+                <Link to={"/" + service.toLowerCase().split(' ').join("-") + "/" + l.toLowerCase().split(' ').join("-")}  key={l}>
+                    <button class="buttonheads mt-2">{l}</button>
                 </Link>
             )
         })
@@ -118,11 +118,11 @@ class Container extends Component{
                     // </li>
                     <div class="col-md-8 col-lg-2 " key={l}>
                         <div className="btn-groups">
-                            <button onClick={this.props.handleMain3} id="main3" class="btn btn-dark btn-sm mt-1" data-toggle="collapse" data-target="#bu4" style={{ backgroundColor: "black", width: "135px" }}>
-                                <h1 style={{ fontSize: "20px" }}>{l}</h1>
+                            <button onClick={this.handleNavClick} style={{ fontSize: "150%" }} name={l} class="buttonmain mt-1">
+                                {l}
                             </button>
-                            <div id="bu4" class="collapse">
-                                <div class="body4" id="body4">
+                            <div class={"collapse "+ (this.show === l ? "show" : "")}>
+                                <div>
                                     {this.heads(services, l)}
                                 </div>
                             </div>
@@ -150,14 +150,11 @@ class Container extends Component{
     }
 
     render() {
-        console.log(this.props)
+        // console.log(this.props)
         return(
             <Presentation
                 middleware={this.props.middleware}
                 {...this.state} 
-                handleMain2={this.handleMain2} 
-                handleMain3={this.handleMain3} 
-                handleMain1={this.handleMain1}
             />
         );
     }

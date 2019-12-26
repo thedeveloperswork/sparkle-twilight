@@ -9,16 +9,25 @@ import EDIT from './PAYMENT'
 class Presentation extends React.Component {
 
     render(){
-        return (
-            <div>
-                <Switch>
-                    <Route path="/billing/add" component={() => <ADD middleware={this.props.middleware}/>}/>
-                    <Route path="/billing/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
-                    <Route Path="/billing/payment" component={() => <EDIT middleware={this.props.middleware}/>}/>
-                    <Redirect from="**" to="/billing/add"/>
-                </Switch>
-            </div>
-        )
+        let action = this.props.middleware.state.user.services
+        // console.log(action)
+        for(let i in action)
+            if(i === "BILLING")
+            return (
+                <div>
+                    <Switch>
+                        <Route path="/billing/add" component={() => <ADD middleware={this.props.middleware}/>}/>
+                        <Route path="/billing/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
+                        <Route Path="/billing/payment" component={() => <EDIT middleware={this.props.middleware}/>}/>
+                        <Redirect from="**" to="/billing/add"/>
+                    </Switch>
+                </div>
+            )
+            return (
+                <h1>404</h1>
+            )
+                
+        
     }
 }
 

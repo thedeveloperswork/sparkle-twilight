@@ -10,16 +10,6 @@ html,body
     overflow-x: hidden; 
     
 }
-  h1 {
-    font-family: "arial";
-    font-weight: 400;
-    margin: 0 0 10px 0;
-    padding: 0;
-   
-
-    -webkit-text-stroke-width: 2px;
-     -webkit-text-stroke-color: #fc0fc0;
-  }
   #a{
     color: cornsilk;
   }
@@ -39,6 +29,7 @@ html,body
     overflow: visible;
     background: #fff ;
   }
+  
   .bg5{
     background-image: url('/images/2A.jpg');
     background-repeat: no-repeat;
@@ -48,10 +39,29 @@ html,body
     background-position: center;
     
   }
-  .subbutton{
-   background-color: "black";
-    width: 135px;
-    font-Size: 91%;
+  .buttonheads{
+    background-color: #fc0fc0;
+    width: 79%;
+    font-size: 98%;
+    border: none;
+  color: black;
+  padding: 12px 28px;
+  cursor: pointer;
+  text-align: center;
+  }
+  .buttonheads:hover {
+    background-color: black;
+    color: #fc0fc0;
+  }
+  .buttonmain{
+  background-color: black;
+  width: 79%;
+  font-size: 98%;
+  border: none;
+  color: #fc0fc0;
+  padding: 8px 4px;
+  cursor: pointer;
+  text-align: center;
   }
 
 
@@ -59,20 +69,22 @@ html,body
     border-radius: 0px;
     border: 0.5px solid rgba(17, 16, 17, 0.767);
   }
-  .side{
+  .status{
+    
     margin-top: -42px;
     margin-left: 130px;
   }
-  .inside{
+  .statusbutton{
     white-space: nowrap;
     width: 88px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  /* }
-  .body3{
-    margin-left: 47px;
-  } */
+  .statusbutton1{
+    float: left;
+    margin-left: 178px;
+  }
+  
 @media screen and (max-width:400px) {
       
     .hello1{
@@ -101,7 +113,7 @@ html,body
     margin-left: 11px;
   }
   }
-@media screen and (max-width:700px) {
+@media screen and (max-width:767px) {
     .hello1{
       position: relative;
       top: -51px;
@@ -127,11 +139,10 @@ html,body
   
 @media screen and (max-width:1000px) {
     
-.hello1{
-      position: relative;
-      top: -1px;
-      right: -176px;
-    }
+  .statusbutton1{
+    float: left;
+    margin-left: 15px;
+  }
     .body1 {
       margin-left: 1px;
   }
@@ -144,9 +155,9 @@ html,body
   .body4 {
     margin-left: -2px;
   }
-  .side {
+  .sidebutton1 {
   margin-top: 13px;
-  margin-left: 28px;
+  margin-left: 1px;
   }
 }
 @media screen and (max-width:320px) {
