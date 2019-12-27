@@ -29,6 +29,15 @@ html,body
     overflow: visible;
     background: #fff ;
   }
+  .loading{
+    position: fixed;
+    width: 100%;
+    height:100vh;
+    background: #fff;
+    background-image: url('/images/404gif.png');
+    background: no-repeat center;
+    
+    }
   
   .bg5{
     background-image: url('/images/2A.jpg');

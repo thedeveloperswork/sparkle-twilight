@@ -9,6 +9,9 @@ import REMOVE from './REMOVE'
 class Presentation extends React.Component {
 
     render(){
+        let action = this.props.middleware.state.user.services
+        for(let i in action)
+            if(i === "CATALOGUE")
         return (
               <div>
                   <Switch>
@@ -18,6 +21,9 @@ class Presentation extends React.Component {
                     <Redirect from="**" to="/catalogue/add"/>
                 </Switch>
               </div>
+        )
+        return (
+            <h1>404</h1>
         )
     }
 }

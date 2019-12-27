@@ -7,7 +7,9 @@ import VIEW from './VIEW'
 class Presentation extends React.Component {
 
     render(){
-        for(let i in this.props.middleware.state.auth.services)
+        let action = this.props.middleware.state.user.services
+        console.log(action)
+        for(let i in action)
             if(i === "REPORTS")
             return (
                 <div>
@@ -18,7 +20,7 @@ class Presentation extends React.Component {
                 </div>
             )
             return (
-                <h1>404</h1>
+                <img src="/images/404.png" alt="404"/>
             )
         
     }

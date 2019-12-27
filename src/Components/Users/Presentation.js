@@ -10,6 +10,10 @@ import RESETPASSWORD from './RESET PASSWORD'
 class Presentation extends React.Component {
 
     render(){
+        let action = this.props.middleware.state.user.services
+        // console.log(action)
+        for(let i in action)
+            if(i === "USERS")
         return (
               <div>
                   <Switch>
@@ -20,6 +24,9 @@ class Presentation extends React.Component {
                     <Redirect from="**" to="/users/add"/>
                 </Switch>
               </div>
+        )
+        return (
+            <h1>404</h1>
         )
     }
 }

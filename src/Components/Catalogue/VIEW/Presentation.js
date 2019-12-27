@@ -30,7 +30,8 @@ class Presentation extends React.Component {
 			</div> */}
                         
 			<div className="container text-left">
-                            {this.props.items}
+			 {this.props.items}
+			
                         </div>
 		</div>
 	</div>

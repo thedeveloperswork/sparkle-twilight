@@ -2,11 +2,7 @@ import React from 'react';
 import { Route } from 'react-router-dom';
 import { Switch, Link, Redirect } from 'react-router-dom';
 
-import ChangePassword from '../ChangePassword';
-import Users from '../Users';
-import Catalogue from '../Catalogue'
-import Billing from '../Billing'
-import Reports from '../Reports'
+
 import './index2.css';
 
 class Presentation extends React.Component {
