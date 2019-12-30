@@ -62,7 +62,7 @@ class Container extends Component{
 						<Route path="/reports" component={() =>
 							<Reports middleware={this.props.middleware} />}
 						/>
-						<Redirect exact from="/logout" to="/login" />
+						<Redirect exact from="/**" to="/" />
 					</Switch>
                             )
                         })

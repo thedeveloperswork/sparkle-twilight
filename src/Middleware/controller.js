@@ -24,7 +24,7 @@ class Controller{
 
     constructor(state){
         this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
-        // this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
+        this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
         this.state = state
         this.state.serverURL = this.serverURL
     }
@@ -111,8 +111,9 @@ class Controller{
         if(parseInt(expire)/(1000*60*60) >= 1)
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
         let JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
-        //console.log(JSONConfig)
-        if(JSONConfig || window.location.hostname !== "localhost"){
+        console.log(window.location.hostname)
+        console.log(JSONConfig)
+        if(JSONConfig && window.location.hostname !== "localhost"){
             this.intialiseApp(JSONConfig,callback)
         }
         else{
@@ -123,7 +124,7 @@ class Controller{
                 id = id.outerHTML.toString().toLowerCase()
                 code = id.hashCode(id.length) % 100009
                 console.log(code)
-                code = code + window.location.hostname
+                code = code + "sparkletwilight.developerswork.online"//window.location.hostname
                 code = code.hashCode() % 100009
             }
             console.log(code)

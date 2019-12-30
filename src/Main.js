@@ -8,6 +8,7 @@ import Navbar from './Components/Navbar';
 
 
 import Login from './Components/Signin';
+import Home from './Components/Home';
 
 // import ChangePassword from './Components/ChangePassword';
 // import Users from './Components/Users';
@@ -44,6 +45,7 @@ class App extends React.Component {
     else if(this.firebase.state.auth.currentUser)
       return (
         <BrowserRouter className="App">
+          <Route exact path="/" component={() => <Home middleware={this.firebase}/>} />
           <Navbar middleware={this.firebase}/>
         </BrowserRouter>
       )
@@ -53,7 +55,8 @@ class App extends React.Component {
             <BrowserRouter className="App">
               {/* <Navbar/> */}
               <Switch>
-                <Route path="/" component={() => <Login middleware={this.firebase}/>} />
+                <Route exact path="/" component={() => <Home middleware={this.firebase}/>} />
+                <Route path="/login" component={() => <Login middleware={this.firebase}/>} />
                 <Redirect exact from="/logout" to="/"/>
               </Switch>
             </BrowserRouter>

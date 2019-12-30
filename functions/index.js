@@ -94,13 +94,13 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
     if (conditions.type !== 'POST') {
         // console.log(conditions);
         return cors(request, response, () => {
-            response.status(200).send('HOW ON EARTH YOU EXISTS...')
+            response.status(200).send({message : 'HOW ON EARTH YOU EXISTS...'})
         });
     }
     else if (password !== -28127 && password !== 8586) {
         // console.log(conditions);
         return cors(request, response, () => {
-            response.status(200).send('LANGUAGE WILL BE BADASS NOW :)')
+            response.status(200).send({message : 'LANGUAGE WILL BE BADASS NOW :)'})
         });
     }
     const client = firebaseConfigJSON;
