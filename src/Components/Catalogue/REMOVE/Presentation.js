@@ -29,10 +29,10 @@ class Presentation extends React.Component {
 			<div className="row mt-3 mb-3 form-group">
 				<div className="col-lg-4 col-2" />
 				<div className="col-lg-2 col-4">
-					<button className="btn btn-outline-primary btn-lg active" type="submit" onClick={this.props.submit}>REMOVE</button>
+					<button className="btn btn-outline-primary btn-sm active mt-5" type="submit" onClick={this.props.submit}>REMOVE</button>
 				</div>
 				<div className="col-lg-2 col-4">
-					<button className="btn btn-outline-dark btn-lg active" type="reset" variant="primary" disabled={this.props.btnDisabled} >RESET</button>
+					<button className="btn btn-outline-dark btn-sm active mt-5" type="reset" variant="primary" disabled={this.props.btnDisabled} >RESET</button>
 				</div>
 				<div className="col-lg-4 col-2" /></div>
 		</div>

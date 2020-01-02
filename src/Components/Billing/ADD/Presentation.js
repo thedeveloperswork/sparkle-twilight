@@ -43,7 +43,7 @@ class Presentation extends React.Component {
 					<div className="row mb-3 form-group">
 						<div className="col-3"/>
 						<div className="col-6">
-							<button className="btn btn-outline-primary btn-lg active" type="button" onClick={this.props.print}>PRINT</button>
+							<button className="btn btn-outline-primary btn-sm active mt-5" type="button" onClick={this.props.print}>PRINT</button>
 						</div>
 						<div className="col-3"/></div>
 					<table width="100%" id="cart" className="border">

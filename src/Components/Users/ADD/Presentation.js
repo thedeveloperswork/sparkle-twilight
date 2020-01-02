@@ -18,13 +18,10 @@ class Presentation extends React.Component {
                             <div className="col-4 col-lg-2">
                                 <label>Mobile No.</label>
                             </div>
-                           
-                            <div className="col-8 col-lg-5 input-group">
-					<div class="input-group-text">
-						<div class="input-group-text">+91</div>
-						<input type="text"  className="form-control" name="phone number" placeholder="9999999990" onChange={this.props.update} />
-					</div>
-				</div>
+                            <div className="col-8 col-lg-5">
+                              <input className="form-control" type="text" required placeholder="0123456789" onChange={this.props.updation} name="phoneNumber"/>
+                            </div>
+				
 
                             <div className="col-0 col-lg-3"/>
                         </div>
@@ -61,10 +58,10 @@ class Presentation extends React.Component {
                         <div className="row mt-3 mb-3 form-group">
                             <div className="col-lg-4 col-2"/>
                             <div className="col-lg-2 col-4">
-                                <button className="btn btn-outline-primary btn-lg active" type="submit" onClick={this.props.submit}>ADD</button>
+                                <button className="btn btn-outline-primary btn-sm active" type="submit" onClick={this.props.submit}>ADD</button>
                             </div>
                             <div className="col-lg-2 col-4">                
-                                <button className="btn btn-outline-dark btn-lg active" type="reset" variant="primary" disabled={this.props.btnDisabled} >RESET</button>
+                                <button className="btn btn-outline-dark btn-sm active" type="reset" variant="primary" disabled={this.props.btnDisabled} >RESET</button>
                             </div>
                             <div className="col-lg-4 col-2"/>
                         </div>

@@ -6,6 +6,13 @@ html,body
     padding: 0px;
     overflow-x: hidden; 
 }
+.banner-logo{
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+  vertical-align: middle;
+  float: center;
+}
 :root {
   --input-padding-x: 1.5rem;
   --input-padding-y: .75rem;
@@ -19,20 +26,20 @@ body {
   background-repeat: no-repeat;
 }
 
-.card-signin {
+.card-signinx {
   border: 0;
   border-radius: 26px;
   box-shadow: 0 0.5rem 1rem 0 rgba(0, 0, 0, 0.1);
 }
 
-.card-signin .card-title {
+.cardx-signinx .card-titlex {
   margin-bottom: 2rem;
   font-weight: 700;
   font-size: 1.5rem;
   font-family: 'Courier New', Courier, monospace;
 }
 
-.cards{
+.cardh{
   border-radius: 25px;
   background-color: rgba(50, 58, 65, 0.53);
   border-radius: 25px;

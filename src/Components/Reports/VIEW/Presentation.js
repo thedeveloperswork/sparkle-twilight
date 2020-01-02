@@ -20,9 +20,9 @@ class Presentation extends React.Component {
 				<div className="col col-lg-4">
 					<div className="input-group">
 						<div className="input-group-prepend">
-							<span className="input-group-text">@</span>
+							<span className="input-group-text mt-5">@</span>
 						</div>
-						<input className="btn-outline-secondary btn form-control" onChange={this.props.search} type="text" placeholder="details"/>
+						<input className="btn-outline-secondary btn form-control mt-5" onChange={this.props.search} type="text" placeholder="details"/>
 					</div>
 				</div>
 			</div>

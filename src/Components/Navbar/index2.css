@@ -83,12 +83,12 @@ html,body
   }
   .status{
     
-    margin-top: -42px;
+    margin-top: 15px;
     margin-left: 130px;
   }
   .statusbutton{
     white-space: nowrap;
-    width: 88px;
+    width: 117px;
     overflow: hidden;
     text-overflow: ellipsis;
   }

@@ -118,7 +118,7 @@ class Container extends Component{
                     // </li>
                     <div class="col-md-8 col-lg-2 " key={l}>
                         <div className="btn-groups">
-                            <button onClick={this.handleNavClick} style={{ fontSize: "150%" }} name={l} class="buttonmain mt-1">
+                            <button onClick={this.handleNavClick} style={{ fontSize: "124%" }} name={l} class="buttonmain mt-1">
                                 {l}
                             </button>
                             <div class={"collapse "+ (this.show === l ? "show" : "")}>

@@ -15,7 +15,7 @@ class Presentation extends React.Component {
 					<div class="nnavbarpage">
 						<div class="brand">
 							<div className="logobrand">
-								<img alt="logo" style={{ maxWidth: "50%", maxHeight: "10vh" }} src="https://bit.ly/2ms5Krk" />
+								<img alt="logo" style={{ maxWidth: "50%", maxHeight: "15vh" }} src="https://bit.ly/2ms5Krk" />
 							</div>
 						</div>
 						

@@ -497,7 +497,7 @@
   }
   /* ============================image====================================================== */
   .card-3 .card-heading {
-    background: url("../Navbar/bg-heading-03.jpg") top left/cover no-repeat;
+    background: url("../Appointment/bg-heading-03.jpg") top left/cover no-repeat;
     display: table-cell;
     width: 50%;
   }
