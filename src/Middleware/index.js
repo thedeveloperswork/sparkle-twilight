@@ -24,6 +24,7 @@ class Middleware{
         this.signout = this.middleware.signout
         this.changePassword = this.middleware.changePassword
         this.getReports = this.reports.getReports
+        this.userTransactions = this.reports.userTransactions
     }
 
     resetPassword = (data,callback) => {
@@ -220,14 +221,14 @@ class Middleware{
     makePayment = (data,callback) => {
         console.log(data)
         this.state.auth.currentUser.getIdToken().then(token => {
-            const date = new Date()
+            let date = new Date()
             data.uid = this.state.auth.currentUser.uid
             data.date = {
                 year : date.getFullYear(),
-                month : date.getMonth(),
+                month : date.getMonth()+1,
                 day : date.getDate()
             }
-            data.timestamp = date.toString()
+            data.timestamp = date.toUTCString()
             console.log(data)
             Axios.post(this.serverURL+'/api/v1/'+token+'/securePayment',data)
             .then(res => {

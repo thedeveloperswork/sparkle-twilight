@@ -11,10 +11,10 @@ class Container extends Component{
                 return this.setState({
                     error : "UNABLE TO GET THE REQUIRED DATA"
                 })
-            const data = response.data.transactions
-            if(data.length === 0){
+            const data = response.transactions
+            if(!data || data.length === 0){
                 return this.setState({
-                    error : "NO TRANSACTIONS YET TO SHOW TODAY"
+                    error : "NO TRANSACTIONS DONE YET TO SHOW TODAY"
                 })
             }
             console.log(data)

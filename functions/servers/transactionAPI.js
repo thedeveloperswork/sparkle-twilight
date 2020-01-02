@@ -4,15 +4,16 @@ class TransactionAPI{
         const admin = firebase
 
         app.post('/securePayment',(request,response)=>{
-            console.log('/securePayment')
+            console.log("/securePayment")
             // console.log(request.body)
             if(!request.body.username || !request.body.uid || !request.body.date || !request.body.timestamp || !request.body.beautician)
                 throw new Error('data/incorrect-parameters')
             if(!request.body.discount)
                 request.body.discount = 0
             const token = request.originalUrl.toString().split('/').slice(-2)[0]
-            const collectionName = 'TRANSACTIONS/'+request.body.uid+'/'+request.body.date.year+'/'+request.body.date.month+'-'+request.body.date.day+'/'+request.body.username
-            var documentName = ""
+            // const collectionName = 'TRANSACTIONS/'+request.body.uid+'/'+request.body.date.year+'/'+request.body.date.month+'-'+request.body.date.day+'/'+request.body.username
+            const collectionName = 'TRANSACTIONS'
+            var documentId = ""
             var totalTransactions = 0
             var presentTransactions = 0
             return admin.auth().verifyIdToken(token)
@@ -42,19 +43,23 @@ class TransactionAPI{
             .then(res => {
                 // res = res.val()
                 // console.log(res)
+                const items = []
+                for(let i in res.items){
+                    items.push(res.items[i])
+                }
                 const ref = firebase.firestore().collection(collectionName).doc()
-                documentName = ref.id
+                documentId = ref.id
                 return ref.set({
-                    items : res.items,
+                    items : items,
                     total : res.total,
                     payment : res.total-request.body.discount,
                     date : request.body.date,
-                    id : documentName,
+                    id: documentId,
                     timestamp : request.body.timestamp,
                     customerId : request.body.username,
                     operatorId : request.body.uid,
-                    beauticianId : request.body.beautician,
-                    discount : request.body.discount
+                    discount : request.body.discount,
+                    serverTimestamp: new Date().toUTCString()
                 },{merge:true})
             }).then(res => {
                 return firebase.database().ref('METADATA/TOTAL TRANSACTIONS').once('value')
@@ -82,7 +87,7 @@ class TransactionAPI{
             }).then(res => {
                 // res = res.val()
                 // console.log(res)
-                const ref = firebase.firestore().collection(collectionName).doc(documentName)
+                const ref = firebase.firestore().collection(collectionName).doc(documentId)
                 return ref.set({
                     transactionNumber : totalTransactions,
                     meta : {

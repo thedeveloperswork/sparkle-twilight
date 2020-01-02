@@ -1,147 +1,183 @@
-import React, {Component} from 'react';
+import React, {Component } from 'react';
 import Presentation from './Presentation';
 class Container extends Component{
-    state = {
-        name : '' ,
-        MobileNo : '' ,
-        EmailId : '' ,
-        Description : '' ,
-        Address : '',
-        users : ''
-    }
+    state = {}
     componentDidMount(){
-        this.props.middleware.getReports((response) => {
-            console.log(response)
-            const reports = response.map(transaction => transaction.items.map(item => {
-                return(
-                    <tr key={item.id} className="row border">
-                        <td className="text-dark col-2">{item.name}</td>
-                        <td className="text-dark col-3">{item.price}</td>
-                    </tr>
-                )
-            }))
+        this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
+        this.pri.addEventListener('afterprint',this.setHeader()) 
+        this.setHeader()
+        this.props.middleware.reports.getReports(response => {
+            if(response.code)
+                return this.setState({
+                    error : "UNABLE TO GET THE DATA"
+                })
+            // console.log(response)
+            const data = response.transactions
+            if(!data || data.length === 0){
+                return this.setState({
+                    error : "OOOPS NO TRANSACTIONS!!!"
+                })
+            }
+            // console.log(data)
             this.setState({
-                reports : reports,
+                data : data
+            })
+            const table = []
+            for(let i in data){
+                console.log(data[i])
+                const divs = []
+                for(let k in data[i].items){
+                    // console.log(k)
+                    if(data[i].items[k]){
+                        const jsx = (
+                            <div key={k}>
+                                {data[i].items[k].name}
+                            </div>
+                        )
+                        divs.push(jsx)
+                    }
+                }
+                // console.log(divs)
+                    const jsx = (
+                        <tr id={i} key={i}>
+                            {/* <td><button className="btn btn-light" type="button" value={i} onClick={this.printBill}>PRINT</button></td> */}
+                            <td>{data[i].transactionNumber}</td>
+                            <td>{data[i].operatorId}</td>
+                            <td>{data[i].customerId}</td>
+                            <td>{divs}</td>
+                            <td>{data[i].total}</td>
+                            <td>{data[i].discount}</td>
+                            <td>{data[i].payment}</td>
+                            <td>{data[i].timestamp}</td>
+                        </tr>
+                    )
+                    table.push(jsx)
+            }
+            this.setState({
+                transactionsToday : table,
+                transactionsData: data
             })
         })
-    }
-    callback = (action) => {
-        console.log(action)
-    }
-    submit = (e) => {
-        e.preventDefault();
-        console.log(this.state);
-        const data = {
-            displayName : this.state.displayName,
-            phoneNumber : "+91"+this.state.phoneNumber,
-            email : this.state.email
-        }
-        this.props.middleware.addUser(data,this.callback)
-    }
-    validate = (e) => {
-        if(e.name==='displayName'){
-            let reg=/^[A-z\s]{3,}$/
-            if(!e.value.match(reg)){
-                this.setState({
-                    error : 'enter the correct name '
-                })
-                return false
-            }
-        }
-        else if(e.name==='phoneNumber'){
-            let reg=/^[0-9]{10}$/
-            if(!e.value.match(reg)){
-                this.setState({
-                    error : 'enter the valid  MobileNo  '
-                })
-                return false
-            }
-        }
-        else if(e.name==='email'){
-            let reg=/^\S+@\S+$/
-            if(!e.value.match(reg)){
-                this.setState({
-                    error : 'enter the valid EmailId@  '
-                })
-                return false
-            }
-        }
-        else if(e.name==='address'){
-            if(!e.value){
-                this.setState({
-                    error : 'enter the Address'
-                })
-                return false
-            }
-        }
-        return true
-    }
 
-    updation = (e) => {
-        this.setState({
-            [e.target.name] : e.target.value ,
-            error:''
-        })
-        this.validate({
-            name : e.target.name,
-            value : e.target.value
-        })
+    }
+    setHeader = () => {
+        this.pri.document.open()
+        this.pri.document.clear()
+        this.pri.document.write("<div style='border:1px solid black;padding:5%;'>")
+        this.pri.document.write("<div align='center'><img alt='logo' height='50px' src='https://bit.ly/2ms5Krk'/></div>")
+        this.pri.document.write("<div align='center'><stong>BILL</strong></div><hr/>")
+    }
+    printBill = (e) => {
+        const data = this.state.data[e.target.value]
+
+        this.pri.document.write("<div align='center'>Customer: <strong>"+data.customerId+"</strong></div><hr/>")
+
+        this.pri.document.write("<strong><p>Reciept Id: "+data.transactionNumber+"</p>")
+        this.pri.document.write("<p align='right'>Date: "+data.date.day+"-"+(parseInt(data.date.month)+1)+"-"+data.date.year+"</p><p>Beautician: "+(data.beauticianId?data.beauticianId:'---')+"</p></strong>")
+
+        var content = '<table width="100%"><tbody><tr><th>NAME</th><th>COST</th></tr>'
+        console.log(data.items)
+        for(let i in data.items){
+            const item = data.items[i]
+            if(item)
+                content += "<tr><td>"+item.name+"</td><td>"+item.price+"</td></tr>"
+        }
+        content += "<tr><td><strong>Total</strong></td><td><strong>"+data.total+"</strong></td></tr><hr>"
+        content += "<tr><td><strong>Discount</strong></td><td><strong>"+data.discount+"</strong></td></tr>"
+        content += "<tr><td><strong>PAID</strong></td><td><strong>"+data.payment+"</strong></td></tr>"
+        content += '</tbody></table>'
+        this.pri.document.write(content)
+        this.pri.document.write("<style>tr{border:2px solid grey}</style><hr/>")
+        this.pri.document.write("<h5 align='right'>SIGNATURE<br/>("+data.operatorId+")</h5>")
+
+        this.pri.document.write("</div>")
+
+        this.pri.document.close()
+        this.pri.focus();
+        this.pri.print();
+        this.pri.document.clear()
     }
 
     search = (e) => {
-        
-        let users = []
-        if(e.target.value && e.target.value.match(/.*/)){
+
+        let table = []
+        if (e.target.value && e.target.value.match(/.*/)) {
             const query = e.target.value.toLowerCase()
-            users = this.state.userData.filter(user => {
-                if(user.phoneNumber.toLowerCase().match(query))
+            table = this.state.transactionsData.filter(transaction => {
+                if (transaction.customerId.toLowerCase().match(query))
                     return true
-                else if(user.displayName.toLowerCase().match(query))
+                else if (transaction.operatorId.toLowerCase().match(query))
                     return true
-                else if(user.email.toLowerCase().match(query))
-                    return true
-                else if(user.role.toLowerCase().match(query))
+                else if (transaction.transactionNumber == query)
                     return true
                 return false
-            }).map(user => {
-                return(
-                    <tr key={user.uid} className="row border">
-                        <td className="text-dark col-2">{user.uid}</td>
-                        <td className="text-dark col-3">{user.displayName}</td>
-                        <td className="text-dark col-3">{user.email}</td>
-                        <td className="text-dark col-2">{user.phoneNumber}</td>
-                        <td className="text-dark col-2">{user.role}</td>
+            }).map(data => {
+                const divs = []
+                for (let k in data.items) {
+                    // console.log(k)
+                    if (data.items[k]) {
+                        const jsx = (
+                            <div key={k}>
+                                {data.items[k].name}
+                            </div>
+                        )
+                        divs.push(jsx)
+                    }
+                }
+                return (
+                    <tr id={data.transactionNumber} key={data.transactionNumber}>
+                        {/* <td><button className="btn btn-light" type="button" value={i} onClick={this.printBill}>PRINT</button></td> */}
+                        <td>{data.transactionNumber}</td>
+                        <td>{data.operatorId}</td>
+                        <td>{data.customerId}</td>
+                        <td>{divs}</td>
+                        <td>{data.total}</td>
+                        <td>{data.discount}</td>
+                        <td>{data.payment}</td>
+                        <td>{data.timestamp}</td>
                     </tr>
                 )
             })
         }
-        else{
-            users = this.state.userData.map(user => {
-                return(
-                    <tr key={user.uid} className="row border">
-                        <td className="text-dark col-2">{user.uid}</td>
-                        <td className="text-dark col-3">{user.displayName}</td>
-                        <td className="text-dark col-3">{user.email}</td>
-                        <td className="text-dark col-2">{user.phoneNumber}</td>
-                        <td className="text-dark col-2">{user.role}</td>
+        else {
+            table = this.state.transactionsData.map(data => {
+                const divs = []
+                for (let k in data.items) {
+                    // console.log(k)
+                    if (data.items[k]) {
+                        const jsx = (
+                            <div key={k}>
+                                {data.items[k].name}
+                            </div>
+                        )
+                        divs.push(jsx)
+                    }
+                }
+                return (
+                    <tr id={data.transactionNumber} key={data.transactionNumber}>
+                        {/* <td><button className="btn btn-light" type="button" value={i} onClick={this.printBill}>PRINT</button></td> */}
+                        <td>{data.transactionNumber}</td>
+                        <td>{data.operatorId}</td>
+                        <td>{data.customerId}</td>
+                        <td>{divs}</td>
+                        <td>{data.total}</td>
+                        <td>{data.discount}</td>
+                        <td>{data.payment}</td>
+                        <td>{data.timestamp}</td>
                     </tr>
                 )
             })
         }
         this.setState({
-            users : users,
+            transactionsToday: table,
         })
     }
 
-    render() {
-
+    render() {  
         return(
-            <Presentation
-            {...this.state}
-            User = {this.User}
-            updation = {this.updation}
-            submit = {this.submit}
-            search = {this.search}
+            <Presentation 
+                {...this.state}
+                search={this.search}
             />
         );
     }
