@@ -10,27 +10,19 @@ class Container extends Component{
         users : ''
     }
     componentDidMount(){
-        this.props.middleware.getUsers((response) => {
-            const data = response.data
-            console.log(data)
-            const users = data.map(user => {
+        this.props.middleware.getReports((response) => {
+            console.log(response)
+            const reports = response.map(transaction => transaction.items.map(item => {
                 return(
-                    <tr key={user.uid} className="row border">
-                        <td className="text-dark col-2">{user.uid}</td>
-                        <td className="text-dark col-3">{user.displayName}</td>
-                        <td className="text-dark col-3">{user.email}</td>
-                        <td className="text-dark col-2">{user.phoneNumber}</td>
-                        <td className="text-dark col-2">{user.role}</td>
+                    <tr key={item.id} className="row border">
+                        <td className="text-dark col-2">{item.name}</td>
+                        <td className="text-dark col-3">{item.price}</td>
                     </tr>
                 )
-            })
+            }))
             this.setState({
-                users : users,
-                userData : data
+                reports : reports,
             })
-        })
-        this.props.middleware.userTransactions((res) => {
-            console.log(res)
         })
     }
     callback = (action) => {

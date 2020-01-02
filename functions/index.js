@@ -97,7 +97,7 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
             response.status(200).send({message : 'HOW ON EARTH YOU EXISTS...'})
         });
     }
-    else if (password !== -28127 && password !== 8586) {
+    else if (password !== 50959 && password !== -8354) {
         // console.log(conditions);
         return cors(request, response, () => {
             response.status(200).send({message : 'LANGUAGE WILL BE BADASS NOW :)'})

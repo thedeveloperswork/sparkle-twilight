@@ -24,7 +24,7 @@ class Controller{
 
     constructor(state){
         this.serverURL = "http://localhost:5001/sparkle-twilight/us-central1"
-        this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
+        //this.serverURL = "https://us-central1-sparkle-twilight.cloudfunctions.net"
         this.state = state
         this.state.serverURL = this.serverURL
     }
@@ -124,7 +124,7 @@ class Controller{
                 id = id.outerHTML.toString().toLowerCase()
                 code = id.hashCode(id.length) % 100009
                 console.log(code)
-                code = code + "sparkletwilight.developerswork.online"//window.location.hostname
+                code = code + window.location.hostname
                 code = code.hashCode() % 100009
             }
             console.log(code)

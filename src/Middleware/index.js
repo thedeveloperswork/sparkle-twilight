@@ -23,7 +23,7 @@ class Middleware{
         this.intialiseApp = this.middleware.intialiseApp
         this.signout = this.middleware.signout
         this.changePassword = this.middleware.changePassword
-        this.userTransactions = this.reports.userTransactions
+        this.getReports = this.reports.getReports
     }
 
     resetPassword = (data,callback) => {
