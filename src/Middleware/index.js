@@ -25,6 +25,19 @@ class Middleware{
         this.changePassword = this.middleware.changePassword
         this.getReports = this.reports.getReports
         this.userTransactions = this.reports.userTransactions
+
+
+        this.createAppointment({
+            phoneNumber : "+919949582550",
+            displayName : "gopinadh",
+            date : "3-1-2020",
+            time : "8:00PM",
+            timestamp : new Date().toUTCString(),
+            gender : "MALE",
+            branch : "KAKINADA-2"
+        },(res) => {
+            console.log(res)
+        })
     }
 
     resetPassword = (data,callback) => {
@@ -245,6 +258,23 @@ class Middleware{
                 })
             })
         }).catch(err => {})
+    }
+
+    createAppointment = (data,callback) => {
+        Axios.post(this.serverURL+'/api/v1/public/createAppointment',data)
+            .then(res => {
+                console.log(res)
+                if(!res.data.code)
+                    callback(res)
+                else
+                    callback(res.data)
+            }).catch(err => {
+                console.log(err)
+                callback({
+                    code : 'crashed',
+                    message : 'Problem with something'
+                })
+            })
     }
 }
 export default Middleware

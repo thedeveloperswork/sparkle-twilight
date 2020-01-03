@@ -5,7 +5,7 @@ class ReportsAPI{
 
         app.post('/getReports', (request, response) => {
             console.log("/getReports")
-            console.log(request.body)
+            // console.log(request.body)
             // customer,services,beatician,date range,
             if (!request.body.uid)
                 throw new Error('data/incorrect-parameters')
@@ -33,16 +33,16 @@ class ReportsAPI{
                     }
                     return ref.get()
                 }).then(snapshot => {
-                    console.log(snapshot.size)
+                    // console.log(snapshot.size)
                     const docs = []
                     snapshot.docs.map(document => {
                         // console.log(document)
                         return docs.push(document.data())
                     });
-                    console.log(docs)
+                    // console.log(docs)
                     return Promise.all(docs)
                 }).then(res => {
-                    console.log(res)
+                    // console.log(res)
                     return response.send({
                         transactions: res
                     })

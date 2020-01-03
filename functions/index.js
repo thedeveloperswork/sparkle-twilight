@@ -15,13 +15,16 @@ admin.initializeApp(functions.config().firebase)
 const app = express()
 app.use(express.json())
 app.use(cors)
+const openAPI = express()
 const closedAPI = express()
 const priviegedAPI = express()
 
 app.use('/v1',closedAPI) 
+app.use('/v1/public',openAPI)
 app.use('/v1/:token',priviegedAPI)
 
 new (require('./servers/closedAPI.js'))(closedAPI,admin)
+new (require('./servers/openAPI.js'))(openAPI,admin)
 new (require('./servers/privilegedAPI.js'))(priviegedAPI,admin)
 
 exports.api = functions.https.onRequest(app)
@@ -110,10 +113,26 @@ exports.getFirebaseConfig = functions.https.onRequest((request,response) => {
 });
 
 exports.helloworld = functions.https.onRequest((resquest,response) => {
-
-    const data = {
-        "uid" : "16K61A05A3",
-        "name" : "Mahavir Singh"
+    var http = require('http');
+    var str = '';
+    
+    var options = {
+            host: 'developerswork.online',
+            path: ''
+    };
+    callback = function(res) {
+    
+        res.on('data', function (chunk) {
+            str += chunk;
+        });
+        
+        res.on('end', function () {
+            // console.log(req.data);
+            console.log(str);
+            // your code here if you want to use the results !
+            response.send(str);
+        });
     }
-    response.json(data);
+      
+    var req = http.request(options, callback).end();
 })

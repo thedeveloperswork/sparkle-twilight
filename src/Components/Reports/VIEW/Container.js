@@ -102,13 +102,22 @@ class Container extends Component{
 
         let table = []
         if (e.target.value && e.target.value.match(/.*/)) {
+            if(e.target.value.match(/\+/))
+                return;
             const query = e.target.value.toLowerCase()
             table = this.state.transactionsData.filter(transaction => {
                 if (transaction.customerId.toLowerCase().match(query))
                     return true
-                else if (transaction.operatorId.toLowerCase().match(query))
+                if (transaction.operatorId.toLowerCase().match(query))
                     return true
-                else if (transaction.transactionNumber == query)
+                if ((transaction.transactionNumber+"").toLowerCase().match(query))
+                    return true
+
+                const items = transaction.items.filter(item => item.name.toLowerCase().match(query) || item.description.toLowerCase().match(query))
+                if(items.length > 0)
+                    return true
+
+                if (transaction.timestamp.toLowerCase().match(query))
                     return true
                 return false
             }).map(data => {
