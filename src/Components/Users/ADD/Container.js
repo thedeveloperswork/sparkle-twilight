@@ -80,7 +80,7 @@ class Container extends Component{
             })
         }
         else if(e.target.name==='email'){
-            let reg=/^[A-z_.-]+@[A-z]+\..+$/
+            let reg=/^[A-z0-9_.-]+@[A-z]+\..+$/
             if(!e.target.value.match(reg)){
                 this.setState({
                     error : 'INVALID EMIAL ID'
