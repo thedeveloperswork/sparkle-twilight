@@ -53,7 +53,8 @@ html,body
   }
   .buttonheads{
     background-color: #fc0fc0;
-    width: 79%;
+    width: 100%;
+    height: 100%;
     font-size: 98%;
     border: none;
   color: black;
@@ -67,7 +68,8 @@ html,body
   }
   .buttonmain{
   background-color: black;
-  width: 79%;
+  width: 100%;
+  height: 100%;
   font-size: 98%;
   border: none;
   color: #fc0fc0;
@@ -84,7 +86,8 @@ html,body
   .status{
     
     margin-top: 15px;
-    margin-left: 130px;
+    margin-left: 120px;
+    margin-right: 5px;
   }
   .statusbutton{
     white-space: nowrap;
@@ -131,6 +134,7 @@ html,body
       top: -51px;
       right: -155px;
     }
+    
     .bann{
       background-size: cover;
       height: auto;

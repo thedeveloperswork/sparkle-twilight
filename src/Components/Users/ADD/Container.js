@@ -62,7 +62,7 @@ class Container extends Component{
             // console.log(e.target.value.match(reg))
             if(!e.target.value.match(reg)){
                 this.setState({
-                    error : "MOBILE NO. IS INVALID, PLEASE INCLUDE COUNTRY CODE TOO"
+                    error : "MOBILE NO. IS INVALID"
                 })
                 return false
             }

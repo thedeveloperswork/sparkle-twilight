@@ -41,7 +41,13 @@ font-size: 48px;
 color: #f1f5f7;
 
 }
-
+.SSlide img {
+  width: 90%;
+  border-radius: 20px;
+  height: 400px;
+  margin: right;
+  overflow: hidden;
+  }
 
 .App-header {
   background-color: #222;
@@ -90,6 +96,8 @@ color: #f1f5f7;
 .paragraph{
   text-align: justify;
   text-justify: inter-word;
+  margin-left: 18%;
+    margin-right: 18%;
 }
 
 html {
@@ -170,6 +178,7 @@ padding: 33px 25px; }
   .services1:hover .icon span, .services:focus .icon span {
     color: #fff; }
     @media (min-width: 767px) {
+     
       .services1.active {
         background: #f18c8e;
         color: #000000; }
@@ -225,6 +234,15 @@ padding: 33px 25px; }
   .col-2 {
     width: 100%;
   }
+  .paragraph{
+    text-align: justify;
+    text-justify: inter-word;
+    margin-left: 0px;
+    margin-right: 0px;
+    
+  }
+ 
+    
   .buttons{
     float: right;
     background-color: #fa42b3;
@@ -709,6 +727,8 @@ input {
   .card-3s {
     display: block;
   }
+ 
+    
   .card-3s .card-headings {
     display: block;
     width: 100%;
@@ -764,15 +784,19 @@ text-align: center;
 }
 h2,h3,h1,h4{
 font-family: "Georgia";
-color: #fff;
+color: #fd26c7ad;
 }
 a{
 color: #140714;
 }
 .section4{
-background: linear-gradient(to right bottom, rgb(255, 85, 85) 40%, rgb(85, 85, 255) 100%);
-margin-top: -40px;
-}
+  background-image: url('/images/branchbg6.jpeg');
+  background-repeat: no-repeat;
+  height: auto;
+  width: auto;
+  background-size: cover;
+  
+  }
 /* gallery
 */
 #venue {
@@ -836,13 +860,10 @@ width: auto;
 background-size: cover;
 }
 
-.SSlide img {
-width: 500px;
-margin: right;
-overflow: hidden;
-}
-.SSlide img {
-height: 220px;
+
+  
+.ji{
+  margin-top: -40px;
 }
 .b{
   quotes: "\201C" "\201D" "\2018" "\2019";
@@ -868,7 +889,7 @@ padding-top: 10px;
 margin-bottom: 50px;
 }
 hr.new4 {
-border: 2px solid rgb(247, 242, 242);
+border: 2px solid rgb(112, 238, 238);
 width: 35px;
 margin-left: 48%;
 margin-top: 6px;
@@ -888,7 +909,7 @@ border-radius: 25%;
 .services-content:hover {
 
 min-height:50%;
-background:url("") rgb(250, 7, 209);
+background:url("") rgb(252, 33, 215);
 background-size:cover;
 background-blend-mode: multiply;
 

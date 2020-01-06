@@ -60,7 +60,7 @@ class Presentation extends React.Component {
                                     {this.props.beauticians}
                                 </select>
 				</div>
-				<div className="col-0 col-lg-5 border">
+				<div className="col-0 col-lg-5 border text-white">
                                 {this.props.beauticianInfo}
                             </div>
 			</div>

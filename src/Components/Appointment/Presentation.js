@@ -5,7 +5,7 @@ class Presentation extends React.Component {
     render(){
       return (
           <div className="container my-5">
-              <form className="container p-5" onSubmit={this.props.submit}>
+              <form className="container " onSubmit={this.props.submit}>
 
                     <div class="cards card-3s">
                         <div class="appointment-img"></div>

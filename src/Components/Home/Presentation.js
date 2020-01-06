@@ -10,12 +10,12 @@ class Presentation extends React.Component {
         
       <div className="backg">
           <img src='/images/logo.png' alt="logo" class="banner-logo " />
-          <a href="/Appointment"><button class="btn-lg text-white ml-5 buttons">appointment</button></a>
+          <a href="/Appointment"><button class="btn-lg text-white ml-5 buttons">Appointment</button></a>
           <a href="/login"><button class="btn-lg text-white ml-5 button3">Login</button></a>
           
         </div>
         {/* ====================services================ */}
-        <div className="banner4">
+        <div className="banner4 mt-2">
                 {/* <img id="banner-bg" src='/images/logo.png' alt="logo" class="banner-logo " /> */}
         
         <section id="services" class="services service-section">
@@ -76,32 +76,32 @@ class Presentation extends React.Component {
         
         {/* ==============BRANCHES &ABOUT================ */}
 
-        <div class="section4">
-            <div class="">
-                <div className="col-md-12">
-                <div className="col-lg-12">
+        <div class="section4 mt-2 ">
+            <div class="ji">
+                <div className="col-md-12 mt-2">
+                <div className="col-lg-12 mt-2">
             <div className="SSlide">
                     <h2>Where you can find Us!</h2><hr class="new4"></hr>
-                    <p>Check the locations from below, near to you</p>
+                    <p class="pg text-white">Check the locations from below, near to you</p>
                 <Slide>
                     <div className="each-slide">
                         <div>
-                            <img src='/images/13.jpg' alt="img1" />
-                            <h4><a class="pg text-white" href="https://www.google.com/maps/place/Sparkle+Twilight/@17.0061672,81.7848035,17z/data=!3m1!4b1!4m5!3m4!1s0x3a37a3f4af23a52f:0xe1973246ebad356c!8m2!3d17.0061672!4d81.7869922">Rajahmundry</a></h4>
+                            <img src='/images/slidebg23.jpeg' alt="img1" />
+                            <h4><a class="pg text-dark" href="https://www.google.com/maps/place/Sparkle+Twilight/@17.0061672,81.7848035,17z/data=!3m1!4b1!4m5!3m4!1s0x3a37a3f4af23a52f:0xe1973246ebad356c!8m2!3d17.0061672!4d81.7869922">Rajahmundry</a></h4>
                             <p class="pg text-white">Kumar Plaza, Above Levis Showroom,Danavaipeta(58.63 km)Rajahmundry 533103.</p>
                         </div>
                         </div>
                     <div className="each-slide">
                         <div>
-                            <img src='/images/branch2.jpg' alt="img2" />
-                            <h4><a class="pg text-white" href="https://www.google.com/maps/place/Sparkle+Twilight/@16.9832216,82.2406141,15z/data=!4m2!3m1!1s0x0:0xd36ad63afc3bc55c?sa=X&ved=2ahUKEwj_7qbnjfflAhXH7XMBHXLxD-MQ_BIwHHoECBgQCA">Kakinada</a></h4>
+                            <img src='/images/slidebg24.jpeg' alt="img2" />
+                            <h4><a class="pg text-dark" href="https://www.google.com/maps/place/Sparkle+Twilight/@16.9832216,82.2406141,15z/data=!4m2!3m1!1s0x0:0xd36ad63afc3bc55c?sa=X&ved=2ahUKEwj_7qbnjfflAhXH7XMBHXLxD-MQ_BIwHHoECBgQCA">Kakinada-1</a></h4>
                             <p class="pg text-white"> Shop No 2, Jntu Road, Nagamallithota Junction,Kakinada-533003.</p>
                         </div>
                     </div>
                     <div className="each-slide">
                         <div>
-                            <img src='/images/branch3.jpg' alt="img3" />
-                            <h4 ><a class="pg text-white" href="https://www.google.com/maps/place/Sparkle+Twilight/@16.9832216,82.2384254,17z/data=!3m1!4b1!4m5!3m4!1s0x3a382846ca1341c7:0xd36ad63afc3bc55c!8m2!3d16.9832216!4d82.2406141">Kakinada</a></h4>
+                            <img src='/images/slidebg26.jpeg' alt="img3" />
+                            <h4 ><a class="pg text-dark" href="https://www.google.com/maps/place/Sparkle+Twilight/@16.9832216,82.2384254,17z/data=!3m1!4b1!4m5!3m4!1s0x3a382846ca1341c7:0xd36ad63afc3bc55c!8m2!3d16.9832216!4d82.2406141">Kakinada-2</a></h4>
                             <p class="pg text-white">1st Floor, Subadhra Arcade, Pithapuram Road, Bhanugudi Junction, Kakinada.</p>
                         </div>
                     </div>
@@ -116,9 +116,9 @@ class Presentation extends React.Component {
               <hr class="new4"></hr>
                     <div className="hi"> 
                     <div className="col-md-12">
-                          <div class="paragraph">                    
-          SPARKLE TWILIGHT has started its operations from 6/6/2011 at Kakinada with only 6 members of a team. Apart from regular saloon services twilight offer s special treatments like laser, slimming, skin and hair with latest technology. We offer a clean facility that is professionally staffed and consistently provides an environment that caters to you…. our honored guests. SPARKLE TWILIGHT provides a comforting, yet refreshing atmosphere which will ease your mind, body and spirit. As part of the competitive and increasingly evolving hair and beauty industry.<br></br> SPARKLE is the newest technology with a continuous up-to-date. We would welcome the opportunity to earn your trust and deliver the best service in the industry.We provide special Skin Treatments, Nail Treatments, Hair Treatments, Saloon Treatments, Obesity, Laser, Body Spa, Nail and Skin & Hair Trichology Clinic.
-            Sparkle Twilight offers special treatments like laser, slimming, skin and hair with latest technology.  As a part of the competitive and constantly evolving hair and beauty industry SPARKLE continuous to stay up to date with the newest technology.
+                          <div class="paragraph text-white">                    
+          <strong>SPARKLE TWILIGHT</strong> has started its operations from 6/6/2011 at Kakinada with only 6 members of a team. Apart from regular saloon services twilight offer s special treatments like laser, slimming, skin and hair with latest technology. We offer a clean facility that is professionally staffed and consistently provides an environment that caters to you…. our honored guests. <strong>SPARKLE TWILIGHT</strong> provides a comforting, yet refreshing atmosphere which will ease your mind, body and spirit. As part of the competitive and increasingly evolving hair and beauty industry.<br></br> SPARKLE is the newest technology with a continuous up-to-date. We would welcome the opportunity to earn your trust and deliver the best service in the industry.We provide special Skin Treatments, Nail Treatments, Hair Treatments, Saloon Treatments, Obesity, Laser, Body Spa, Nail and Skin & Hair Trichology Clinic.
+          <strong>SPARKLE TWILIGHT</strong> offers special treatments like laser, slimming, skin and hair with latest technology.  As a part of the competitive and constantly evolving hair and beauty industry <strong>SPARKLE TWILIGHT</strong> continuous to stay up to date with the newest technology.
                        </div>
                         </div>
                         </div>
