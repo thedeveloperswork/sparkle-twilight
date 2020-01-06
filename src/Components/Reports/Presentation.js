@@ -3,6 +3,7 @@ import {Route,Redirect,Switch} from 'react-router-dom'
 // import GoogleAd from '../GoogleAd'
 
 import VIEW from './VIEW'
+import APPOINTMENTS from './APPOINTMENTS'
 
 class Presentation extends React.Component {
 
@@ -15,6 +16,7 @@ class Presentation extends React.Component {
                 <div>
                     <Switch>
                       <Route path="/reports/view" component={() => <VIEW middleware={this.props.middleware}/>}/>
+                      <Route path="/reports/appointments" component={() => <APPOINTMENTS middleware={this.props.middleware}/>}/>
                       <Redirect from="**" to="/reports/view"/>
                   </Switch>
                 </div>

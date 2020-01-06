@@ -32,13 +32,13 @@ text-decoration-color: #fff;
 .servesicons{
 font-size: 48px;
 
-color: #c22b2b;
+color: #f70ec4;
 
 }
 .servesicons:hover{
 font-size: 48px;
 
-color: #101213;
+color: #f1f5f7;
 
 }
 
@@ -86,6 +86,10 @@ color: #101213;
   width: 400px;
   height: 350px;
   object-fit: fill;
+}
+.paragraph{
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 html {
@@ -817,7 +821,7 @@ transition: all ease-in-out 0.4s;
 transform: scale(1.1);
 }
 .banner4{
-background-image: url('/images/col4.jpeg');
+background-image: url('/images/servicesbg.jpeg');
 background-repeat: no-repeat;
 height: auto;
 width: auto;
@@ -864,7 +868,7 @@ padding-top: 10px;
 margin-bottom: 50px;
 }
 hr.new4 {
-border: 2px solid red;
+border: 2px solid rgb(247, 242, 242);
 width: 35px;
 margin-left: 48%;
 margin-top: 6px;
@@ -874,17 +878,17 @@ width:95%;
 height: 80%;
 padding: 25px 20px 10px;
 margin-top: px;
- background: rgb(240, 161, 161);
+ background: rgb(150, 107, 135);
 /* background: #ffafd6; */ 
 font-size: 117%;
 
-border: 2px solid rgba(196, 71, 71, 0.76);
+border: 2px solid rgba(243, 237, 240, 0.76);
 border-radius: 25%;
 }
 .services-content:hover {
 
 min-height:50%;
-background:url("") rgba(247, 75, 175, 0.705);
+background:url("") rgb(250, 7, 209);
 background-size:cover;
 background-blend-mode: multiply;
 
@@ -1095,7 +1099,7 @@ overflow-x: hidden;
 /* Center and scale the image nicely */
 background-position: center;
 background-repeat: no-repeat;
-background-size: 100% 100%;
+background-size: contain;
 }
 .banner-logo{
 display: block;
@@ -1106,5 +1110,22 @@ float: center;
 }
 }
 
+@media screen and (max-width:676px){
+  .backg {
+    /* The image used */
+    background-image: url("/images/slide2.jpg");
+    
+    /* Full height */
+    height: 100vh;
+    width : 100%;
+    overflow-x: hidden;
+    
+    
+    /* Center and scale the image nicely */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size:contain ;
+    }
+}
 
 

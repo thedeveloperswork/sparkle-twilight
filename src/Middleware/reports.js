@@ -25,6 +25,23 @@ class Reports{
         }).catch(err => { })
     }
 
+    getAppointments = (data,callback) => {
+        Axios.post(this.serverURL+'/api/v1/public/getAppointments',data)
+        .then(res => {
+            console.log(res)
+            if(!res.data.code)
+                callback(res.data)
+            else
+                callback(res.data)
+        }).catch(err => {
+            console.log(err)
+            callback({
+                code : 'crashed',
+                message : 'Problem with something'
+            })
+        })
+    }
+
     userTransactions = (callback) => {
         const date = new Date()
         const data = {

@@ -27,17 +27,17 @@ class Middleware{
         this.userTransactions = this.reports.userTransactions
 
 
-        this.createAppointment({
-            phoneNumber : "+919949582550",
-            displayName : "gopinadh",
-            date : "3-1-2020",
-            time : "8:00PM",
-            timestamp : new Date().toUTCString(),
-            gender : "MALE",
-            branch : "KAKINADA-2"
-        },(res) => {
-            console.log(res)
-        })
+        // this.createAppointment({
+        //     phoneNumber : "+919949582550",
+        //     displayName : "gopinadh",
+        //     date : "3-1-2020",
+        //     time : "8:00PM",
+        //     timestamp : new Date().toUTCString(),
+        //     gender : "MALE",
+        //     branch : "KAKINADA-2"
+        // },(res) => {
+        //     console.log(res)
+        // })
     }
 
     resetPassword = (data,callback) => {
@@ -276,5 +276,6 @@ class Middleware{
                 })
             })
     }
+
 }
 export default Middleware
