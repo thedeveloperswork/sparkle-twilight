@@ -75,11 +75,11 @@ class Presentation extends React.Component {
 					<label>Payment Type</label>
 				</div>
 				<div className="col-3 col-lg-2">
-					<input type="radio" className="form-control" disabled={this.props.btnDisabled} checked={this.props.paymentType === "card"} onChange={this.props.update} value="card" name="paymentType" id="cardPT" />
+					<input type="radio" className="form-control" disabled={this.props.btnDisabled} checked={this.props.paymentType === "CARD"} onChange={this.props.update} value="CARD" name="paymentType" id="cardPT" />
 					<label htmlFor="cardPT">Debit / Credit Card</label>
 				</div>
 				<div className="col-3 col-lg-2">
-					<input type="radio" className="form-control" disabled={this.props.btnDisabled} onChange={this.props.update} value="cash" name="paymentType" id="cashPT" />
+					<input type="radio" className="form-control" disabled={this.props.btnDisabled} onChange={this.props.update} value="CASH" name="paymentType" id="cashPT" />
 					<label htmlFor="cashPT">Cash</label>
 				</div>
 			</div>

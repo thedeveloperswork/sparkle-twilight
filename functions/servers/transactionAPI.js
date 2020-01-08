@@ -59,6 +59,7 @@ class TransactionAPI{
                     customerId : request.body.username,
                     operatorId : request.body.uid,
                     discount : request.body.discount,
+                    paymentType: request.body.paymentType,
                     serverTimestamp: new Date().toUTCString()
                 },{merge:true})
             }).then(res => {

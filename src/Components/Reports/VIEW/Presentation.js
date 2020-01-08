@@ -39,6 +39,7 @@ class Presentation extends React.Component {
 								<th>TOTAL COST</th>
 								<th>DISCOUNT</th>
 								<th>PAID</th>
+								<th>PAYMENT TYPE</th>
 								<th>TIME</th>
 							</tr>
                             {this.props.transactionsToday}

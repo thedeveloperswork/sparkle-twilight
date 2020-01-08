@@ -253,7 +253,7 @@ class Container extends Component{
             // console.log(response)
             if(!response.code){
                 this.setState({
-                    error : "TRANSATION COMPLETED SUCCESFULLY",
+                    error : (<strong className="text-success">TRANSATION COMPLETED SUCCESFULLY</strong>),
                     recieptId : response.data.recieptId,
                     username : '',
                     cart : {},
@@ -276,9 +276,9 @@ class Container extends Component{
 
                 this.pri.document.write("</div>")
                 this.pri.document.close();
-                this.pri.focus();
-                this.pri.print();
-                this.pri.print();
+                // this.pri.focus();
+                // this.pri.print();
+                // this.pri.print();
                 
             }
             else this.setState({

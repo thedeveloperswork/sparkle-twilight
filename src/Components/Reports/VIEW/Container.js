@@ -49,6 +49,7 @@ class Container extends Component{
                             <td>{data[i].total}</td>
                             <td>{data[i].discount}</td>
                             <td>{data[i].payment}</td>
+                            <td>{data[i].paymentType}</td>
                             <td>{data[i].timestamp}</td>
                         </tr>
                     )
@@ -113,6 +114,8 @@ class Container extends Component{
                     return true
                 if ((transaction.transactionNumber+"").toLowerCase().match(query))
                     return true
+                if ((transaction.paymentType + "").toLowerCase().match(query))
+                    return true
 
                 const items = transaction.items.filter(item => item.name.toLowerCase().match(query) || item.description.toLowerCase().match(query))
                 if(items.length > 0)
@@ -145,6 +148,7 @@ class Container extends Component{
                         <td>{data.total}</td>
                         <td>{data.discount}</td>
                         <td>{data.payment}</td>
+                        <td>{data.paymentType}</td>
                         <td>{data.timestamp}</td>
                     </tr>
                 )
@@ -174,6 +178,7 @@ class Container extends Component{
                         <td>{data.total}</td>
                         <td>{data.discount}</td>
                         <td>{data.payment}</td>
+                        <td>{data.paymentType}</td>
                         <td>{data.timestamp}</td>
                     </tr>
                 )
