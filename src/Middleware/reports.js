@@ -13,7 +13,7 @@ class Reports{
         this.state.auth.currentUser.getIdToken().then(token => {
             Axios.post(this.serverURL + '/api/v1/' + token + '/getReports', data)
                 .then(res => {
-                    console.log(res)
+                    // console.log(res)
                     callback(res.data)
                 }).catch(err => {
                     console.log(err)
@@ -28,7 +28,7 @@ class Reports{
     getAppointments = (data,callback) => {
         Axios.post(this.serverURL+'/api/v1/public/getAppointments',data)
         .then(res => {
-            console.log(res)
+            // console.log(res)
             if(!res.data.code)
                 callback(res.data)
             else
@@ -57,7 +57,7 @@ class Reports{
         this.state.auth.currentUser.getIdToken().then(token => {
             Axios.post(this.serverURL + '/api/v1/' + token +'/getReports',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 callback(res.data)
             }).catch(err => {
                 console.log(err)

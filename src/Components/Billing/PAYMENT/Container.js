@@ -15,7 +15,7 @@ class Container extends Component{
         this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
         this.pri.document.open()
         this.props.middleware.getItems((response) => {
-            console.log(response)
+            // console.log(response)
             if(!response.code){
                 if(!this.props.middleware.state.database){
                     this.setState({
@@ -41,7 +41,7 @@ class Container extends Component{
         })
     }
     validate = (e) => {
-        console.log(e)
+        // console.log(e)
         if(e.target.name === "discountType"){
             return this.setState({
                 discountAmount : 0,
@@ -58,7 +58,7 @@ class Container extends Component{
                 let amount = parseFloat(this.state.cart.total)/100.0
                 e.target.value = e.target.value ? e.target.value : 0
                 let discount = this.state.discountType === "percentage" ? e.target.value*amount : e.target.value
-                console.log(discount,amount)
+                // console.log(discount,amount)
                 this.setState({
                     discountAmount : discount,
                     payable : Math.round(this.state.cart.total - discount)
@@ -117,7 +117,7 @@ class Container extends Component{
                                 error : ''
                             })
                         }
-                        console.log(this.state)
+                        // console.log(this.state)
                         this.state.db.ref('/'+data.uid).once('value').then(res => {
                             const val = res.val()
                             if(!val){
@@ -144,10 +144,10 @@ class Container extends Component{
                         })
                         this.setState({
                             customerInfo : (
-                                <div>
-                                    <div>Name : {data.displayName}</div>
-                                    <div>Address : {data.address}</div>
-                                    <div>Email : {data.email}</div>
+                                <div className="bg-white">
+                                    <div><strong>Name : </strong>{data.displayName}</div>
+                                    <div><strong>Address : </strong>{data.address}</div>
+                                    <div><strong>Email : </strong>{data.email}</div>
                                 </div>
                             ),
                             user : response.data,
@@ -170,7 +170,7 @@ class Container extends Component{
 
     updateCart = (e) => {
         let cart = this.state.cart.items
-        console.log(e.target)
+        // console.log(e.target)
         cart[e.target.id] = false
         let total = 0
         let discountAmount = this.state.discountAmount
@@ -205,8 +205,11 @@ class Container extends Component{
                 <tr key={cart.items[i].id}>
                     <td className="text-dark">{cart.items[i].name}</td>
                     <td className="text-dark">{cart.items[i].price}</td>
+
+                    <td className="text-dark">{cart.items[i].beautician}</td>
+                    <td className="text-dark">{cart.items[i].refered}</td>
                     <td>
-                        <button type="button" disabled={this.state.btnDisabled} className="btn btn-danger" onClick={this.updateCart} id={cart.items[i].id}>X</button>
+                        <button type="button" disabled={this.state.btnDisabled} className="btn btn-danger m-2" onClick={this.updateCart} id={cart.items[i].id}>X</button>
                     </td>
                 </tr>
             )
@@ -226,7 +229,7 @@ class Container extends Component{
         this.setState({
             btnDisabled : true
         })
-        console.log(this.state)
+        // console.log(this.state)
         this.setState({
             error : ''
         })
@@ -236,16 +239,16 @@ class Container extends Component{
                 btnDisabled : false
             })
         }
-        if(!this.state.beautician){
+        if (!this.state.paymentType){
             return this.setState({
-                error : 'PLEASE SELECT A BEAUTICIAN!',
+                error : 'PLEASE SELECT A PAYMENT TYPE!',
                 btnDisabled : false
             })
         }
         this.props.middleware.makePayment({
             username:this.state.username,
-            beautician:this.state.beautician.split(')')[0].split('(')[1],
-            discount:this.state.discountAmount
+            discount:this.state.discountAmount,
+            paymentType : this.state.paymentType
         },(response) => {
             // console.log(response)
             if(!response.code){

@@ -16,20 +16,49 @@ class Presentation extends React.Component {
 				<img className="card-img-top" src="https://developerswork.online/wp-content/uploads/2019/02/ChannelArt.png" alt="Card image"></img> */}
                     
 			</div>
-			<div className="row form">
-				<div className="col-0 col-lg-1"/>
-				<div className="col-4 col-lg-2">
+			<div className="row  mt-3 mb-3 form">
+				{/* <div className="col-0 col-lg-1"/> */}
+				<div className="col-2">
 					<label>Customer Mobile No.</label>
 				</div>
-				<div className="col-8 col-lg-4 input-group">
+				<div className="col-4 input-group">
 					<div class="input-group-text">
 						<div class="input-group-text">+91</div>
 						<input type="text" disabled={this.props.btnDisabled} className="form-control" name="username" placeholder="9999999990" onChange={this.props.update} />
 					</div>
 				</div>
-				<div className="col-0 col-lg-2 border-2">
-                                {this.props.customerInfo}
+				<div className="col border-2">
+                    {this.props.customerInfo}
                 </div>
+			</div>
+			<div className="row mt-3 mb-3 form-group">
+				{/* <div className="col-0 col-lg-1" /> */}
+				<div className="col-2">
+					<label>Beautician</label>
+				</div>
+				<div className="col-4">
+					<select disabled={this.props.btnDisabled} className="form-control" name="beautician" onChange={this.props.update}>
+						{this.props.beauticians}
+					</select>
+				</div>
+				<div className="col border-2">
+					{this.props.beauticianInfo}
+				</div>
+			</div>
+			<div className="row  mt-3 mb-3 form">
+				{/* <div className="col-0 col-lg-1"/> */}
+				<div className="col-2">
+					<label>Reference Mobile No.</label>
+				</div>
+				<div className="col-4 input-group">
+					<div class="input-group-text">
+						<div class="input-group-text">+91</div>
+						<input type="text" disabled={this.props.btnDisabled} className="form-control" name="refered" placeholder="9999999990" onChange={this.props.update} />
+					</div>
+				</div>
+				<div className="col border-2">
+					{this.props.referedInfo}
+				</div>
 			</div>
 		</div>
 
@@ -39,24 +68,25 @@ class Presentation extends React.Component {
 				<div className="col-12 col-lg-12">
                                 {this.props.parents}
                             </div>
-				<div className="col col-lg-4"style={{margin:"10px"}}>
+				<div className="col"style={{margin:"10px"}}>
 					<div className="row mb-3 form-group">
 						<div className="col-3"/>
 						<div className="col-6">
-							<button className="btn btn-outline-primary btn-sm active mt-5" type="button" onClick={this.props.print}>PRINT</button>
+							<button className="btn btn-outline-primary btn-sm active mt-5" type="button" onClick={this.props.print}>PRINT SAMPLE</button>
+							<table width="100%" id="cart" className="border">
+								<tbody>
+									<tr>
+										<th>NAME</th>
+										<th>PRICE</th>
+										<th>BEAUTICIAN</th>
+									</tr>
+
+									{this.props.cartBlock}
+
+								</tbody>
+							</table>
 						</div>
 						<div className="col-3"/></div>
-					<table width="100%" id="cart" className="border">
-						<tbody>
-							<tr>
-								<th>NAME</th>
-								<th>PRICE</th>
-							</tr>
-                                        
-                                        {this.props.cartBlock}
-                                    
-						</tbody>
-					</table>
 				</div>
 			</div>
 		</div>

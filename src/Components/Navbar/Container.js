@@ -1,7 +1,7 @@
 import React, {Component } from 'react';
 import Presentation from './Presentation';
-import {NavLink} from 'react-router-dom';
-import $ from 'jquery'
+// import {NavLink} from 'react-router-dom';
+// import $ from 'jquery'
 
 import { Route } from 'react-router-dom';
 import { Switch, Link, Redirect } from 'react-router-dom';
@@ -16,13 +16,10 @@ class Container extends Component{
         services : [],
         show : ""
     }
-    constructor(props){
-        super(props)
-        console.log(this.props)
-    }
+
     show = ""
     handleNavClick = (e) => {
-        console.log(e.target.name)
+        // console.log(e.target.name)
         this.show = e.target.name === this.show ? false : e.target.name
         this.createNav(this.props.middleware.state.user.services)
     }
@@ -31,7 +28,7 @@ class Container extends Component{
         if(this.props.middleware){
         if(this.props.middleware.state)
             if(this.props.middleware.state.user){
-                console.log(this.props.middleware)
+                // console.log(this.props.middleware)
                 this.props.middleware.getServices((action) => {
                     // console.log(action)
                     if(!action.code){

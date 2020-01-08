@@ -46,7 +46,7 @@ class Middleware{
             data.uid = this.state.auth.currentUser.uid
             Axios.post(this.serverURL+'/api/v1/'+token+'/resetPassword',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 callback(res)
             }).catch(err => {
                 console.log(err)
@@ -63,7 +63,7 @@ class Middleware{
             data.uid = this.state.auth.currentUser.uid
             Axios.post(this.serverURL+'/api/v1/'+token+'/createItem',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 callback(res)
             }).catch(err => {
                 console.log(err)
@@ -80,7 +80,7 @@ class Middleware{
             data.uid = this.state.auth.currentUser.uid
             Axios.post(this.serverURL+'/api/v1/'+token+'/removeItem',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 callback(res)
             }).catch(err => {
                 console.log(err)
@@ -117,7 +117,7 @@ class Middleware{
             }
             Axios.post(this.serverURL+'/api/v1/getUsers',data)
             .then(res => {
-                console.log(res.data)
+                // console.log(res.data)
                 res.data = res.data.filter(element => {
                     if(this.state.user.role === "OPERATOR"){
                         return element.role !== "ADMIN"
@@ -171,7 +171,7 @@ class Middleware{
             }
             Axios.post(this.serverURL+'/api/v1/getItems',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 if(!res.data.code){
                     
                     callback(res)
@@ -195,7 +195,7 @@ class Middleware{
             data.uid = this.state.auth.currentUser.uid
             Axios.post(this.serverURL+'/api/v1/'+token+'/addUser',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 if(!res.data.code)
                     callback(res)
                 else
@@ -213,10 +213,10 @@ class Middleware{
     updateUser = (data,callback) => {
         this.state.auth.currentUser.getIdToken().then(token => {
             data.uid = this.state.auth.currentUser.uid
-            console.log(data)
+            // console.log(data)
             Axios.post(this.serverURL+'/api/v1/'+token+'/updateUser',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 if(!res.data.code)
                     callback(res)
                 else
@@ -232,7 +232,7 @@ class Middleware{
     }
 
     makePayment = (data,callback) => {
-        console.log(data)
+        // console.log(data)
         this.state.auth.currentUser.getIdToken().then(token => {
             let date = new Date()
             data.uid = this.state.auth.currentUser.uid
@@ -242,10 +242,10 @@ class Middleware{
                 day : date.getDate()
             }
             data.timestamp = date.toUTCString()
-            console.log(data)
+            // console.log(data)
             Axios.post(this.serverURL+'/api/v1/'+token+'/securePayment',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 if(!res.data.code)
                     callback(res)
                 else
@@ -263,7 +263,7 @@ class Middleware{
     createAppointment = (data,callback) => {
         Axios.post(this.serverURL+'/api/v1/public/createAppointment',data)
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 if(!res.data.code)
                     callback(res)
                 else

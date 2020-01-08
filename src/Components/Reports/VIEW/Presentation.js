@@ -35,7 +35,7 @@ class Presentation extends React.Component {
 								<th>TRANSACTION</th>
 								<th>OPERATOR</th>
 								<th>CUSTOMER</th>
-								<th>ITEMS</th>
+								<th>ITEMS(BEAUTICIAN)</th>
 								<th>TOTAL COST</th>
 								<th>DISCOUNT</th>
 								<th>PAID</th>

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Route } from 'react-router-dom';
-import { Switch, Link, Redirect } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+// import { Switch, Route, Redirect } from 'react-router-dom';
 
 
 import './index2.css';

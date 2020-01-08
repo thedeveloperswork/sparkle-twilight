@@ -909,7 +909,7 @@ border-radius: 25%;
 .services-content:hover {
 
 min-height:50%;
-background:url("") rgb(252, 33, 215);
+background: rgb(252, 33, 215);
 background-size:cover;
 background-blend-mode: multiply;
 

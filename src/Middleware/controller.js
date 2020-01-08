@@ -34,7 +34,7 @@ class Controller{
         // console.log(data)
         this.state.auth.signInWithEmailAndPassword(data.email, data.password)
         .then(res => {
-            console.log(res.user)
+            // console.log(res.user)
             callback(res)
             //callback(res.user);
             // this.state.firestore.collection('PROFILES').doc(res.user.uid).get()
@@ -61,9 +61,9 @@ class Controller{
         // this.signout()
         this.state.auth.signInWithEmailAndPassword(this.state.user.email,data.opassword)
         .then(response => {
-            console.log(response.user)
+            // console.log(response.user)
             return response.user.updatePassword(data.password).then(res => {
-                console.log(res)
+                // console.log(res)
                 return callback(res)
             }).catch(err => {
                 console.log(err)
@@ -87,10 +87,10 @@ class Controller{
 
         let scope = this
         this.state.auth.onAuthStateChanged((user) => {
-            console.log(user)
+            // console.log(user)
             if (user) {
                 user.getIdToken().then(t => 
-                    console.log(t)
+                    t//console.log(t)
                 ).catch(err => {
                     console.log(err)
                 })
@@ -111,8 +111,8 @@ class Controller{
         if(parseInt(expire)/(1000*60*60) >= 1)
             localStorage.removeItem('sparkleTwilight_firbaseConfig')
         let JSONConfig = JSON.parse(localStorage.getItem('sparkleTwilight_firbaseConfig'))
-        console.log(window.location.hostname)
-        console.log(JSONConfig)
+        // console.log(window.location.hostname)
+        // console.log(JSONConfig)
         if(JSONConfig && window.location.hostname !== "localhost"){
             this.intialiseApp(JSONConfig,callback)
         }
@@ -120,21 +120,21 @@ class Controller{
             let id = document.getElementById('developerswork')
             let code  = 0
             if(id != null){
-                console.log(id.outerHTML)
+                // console.log(id.outerHTML)
                 id = id.outerHTML.toString().toLowerCase()
                 code = id.hashCode(id.length) % 100009
-                console.log(code)
+                // console.log(code)
                 code = code + window.location.hostname
                 code = code.hashCode() % 100009
             }
-            console.log(code)
+            // console.log(code)
             // if(window.location.hostname !== "sparkletwilight.developerswork.online")
             //     if(window.location.hostname !== "localhost")
             //         window.location.hostname = "sparkletwilight.developerswork.online"
             // console.log(window.location.hostname)
             Axios.post(this.serverURL+"/getFirebaseConfig",{password : code})
             .then(res => {
-                console.log(res)
+                // console.log(res)
                 if(res.data){
                     if (!res.data.apiKey){
                         throw new Error('something failed')

@@ -9,7 +9,7 @@ class Presentation extends React.Component {
 
     render(){
         let action = this.props.middleware.state.user.services
-        console.log(action)
+        // console.log(action)
         for(let i in action)
             if(i === "REPORTS")
             return (

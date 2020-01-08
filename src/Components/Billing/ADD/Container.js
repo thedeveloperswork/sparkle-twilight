@@ -4,8 +4,10 @@ class Container extends Component{
     state = {
         cart : {},
         level : {},
-        cartBlock: <tr><td>NO ITEMS IN CART</td></tr>
+        cartBlock: <tr><td>NO ITEMS IN CART</td></tr>,
+        beautician : ""
     }
+
     componentDidMount(){
         this.pri = document.getElementById("ifmcontentstoprint").contentWindow;
         
@@ -19,7 +21,7 @@ class Container extends Component{
                     db : this.props.middleware.state.database
                 })
                 const parents = response.data.filter(item => item.parent === "").map((item) => {
-                    console.log(item)
+                    // console.log(item)
                     // const e = <div></div>
                     return <button type="button" className="btn btn-dark m-2 btn-lg" key={item.id} onClick={this.laodChild} id={item.id} name="0">{item.name}</button>
                 }) 
@@ -28,6 +30,18 @@ class Container extends Component{
                     list : list
                 })
                 // console.log(this.state)
+            }
+        })
+        this.props.middleware.getUsers((response) => {
+            if (!response.code) {
+                // console.log(response.data)
+                let beauticians = response.data.filter(user => user.role === "BEAUTICIAN").map(user => {
+                    return <option key={user.uid} value={user.uid}>{user.displayName + " (" + user.phoneNumber + ")"}</option>
+                })
+                beauticians = [<option key="" value="">None</option>, ...beauticians]
+                this.setState({
+                    beauticians: beauticians
+                })
             }
         })
     }
@@ -47,7 +61,7 @@ class Container extends Component{
         if(e.target.name === "username"){
             e.target.value = "+91" + e.target.value
             this.setState({
-                username : e.target.value
+                [e.target.name]: e.target.value
             })
             if(!e.target.value.match(/^\+[0-9]{12}$/)){
                 return this.setState({
@@ -74,15 +88,14 @@ class Container extends Component{
                         })
                         this.setState({
                             customerInfo : (
-                                <div>
-                                    <div>Name : {data.displayName}</div>
-                                    <div>Address : {data.address}</div>
-                                    <div>Email : {data.email}</div>
+                                <div className="bg-white">
+                                    <div><strong>Name : </strong>{data.displayName}</div>
+                                    <div><strong>Address : </strong>{data.address}</div>
+                                    <div><strong>Email : </strong>{data.email}</div>
                                 </div>
                             ),
                             user : response.data,
-                            parents : this.state.list[0],
-                            error : ''
+                            parents : this.state.list[0]
                         })
                     }else{
                         this.setState({
@@ -96,6 +109,61 @@ class Container extends Component{
                 })
             }
         }
+        if (e.target.name === "refered") {
+            e.target.value = "+91" + e.target.value
+            this.setState({
+                [e.target.name] : e.target.value
+            })
+            if (!e.target.value.match(/^\+[0-9]{12}$/)) {
+                return this.setState({
+                    error: "INVALID MOBILE NUMBER"
+                })
+            } else {
+                this.props.middleware.getUid(e.target.value, (response) => {
+                    // console.log(response)
+                    if (!response.code && response.data) {
+                        const data = response.data
+                        this.setState({
+                            referedInfo: (
+                                <div className="bg-white">
+                                    <div><strong>Name : </strong>{data.displayName}</div>
+                                    <div><strong>Address : </strong>{data.address}</div>
+                                    <div><strong>Email : </strong>{data.email}</div>
+                                </div>
+                            ),
+                            referedUser: response.data
+                        })
+                    } else {
+                        this.setState({
+                            referedInfo: "",
+                            error: "INVALID MOBILE NUMBER"
+                        })
+                    }
+                })
+            }
+        }
+        if (e.target.name === "beautician") {
+            return this.props.middleware.getUid(e.target.value, (response) => {
+                if (!response.code) {
+                    const data = response.data
+                    if (e.target.name === 'beautician') {
+                        return this.setState({
+                            beauticianInfo: (
+                                <div className="bg-white">
+                                    <div><strong>Name : </strong>{data.displayName}</div>
+                                    <div><strong>Address : </strong>{data.address}</div>
+                                    <div><strong>Email : </strong>{data.email}</div>
+                                </div>
+                            ),
+                            beauticianUser : data,
+                            beauticianName: data.displayName,
+                            error: ''
+                        })
+                    }
+                }
+            });
+        }
+        
     }
 
     update = (e) => {
@@ -104,6 +172,11 @@ class Container extends Component{
             error : ''
         })
         this.validate({target : { name : e.target.name,value : e.target.value}})
+        if((e.target.name === "beautician" && !e.target.value) || !this.state.beautician) {
+            return this.setState({
+                error: "It's important to select an beautician",
+            })
+        }
     }
     showCart = (cart) => {
         // console.log(cart)
@@ -115,6 +188,7 @@ class Container extends Component{
                 <tr key={cart.items[i].id}>
                     <td>{cart.items[i].name}</td>
                     <td>{cart.items[i].price}</td>
+                    <td>{cart.items[i].beautician || ""}</td>
                 </tr>
             )
             cartBlock.push(jsx)
@@ -134,6 +208,10 @@ class Container extends Component{
         if(this.state.data.filter(item => item.parent === e.target.id).length === 0){
             let cart = this.state.cart.items
             cart[e.target.id] = cart[e.target.id] ? false : this.state.data.filter(item => item.id === e.target.id)[0]
+            if(cart[e.target.id]){
+                cart[e.target.id].beautician = this.state.beautician
+                cart[e.target.id].refered = this.state.refered
+            }
             let total = 0
             for(let i in cart){
                 if(cart[i].price)

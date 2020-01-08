@@ -32,9 +32,9 @@ class App extends React.Component {
       })
     })
   }
-  componentDidUpdate = () => {
-    console.log(this.state)
-  }
+  // componentDidUpdate = () => {
+  //   console.log(this.state)
+  // }
 
   render(){
     if(!this.firebase.state.auth)

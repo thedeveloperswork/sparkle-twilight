@@ -6,7 +6,7 @@ class TransactionAPI{
         app.post('/securePayment',(request,response)=>{
             console.log("/securePayment")
             // console.log(request.body)
-            if(!request.body.username || !request.body.uid || !request.body.date || !request.body.timestamp || !request.body.beautician)
+            if(!request.body.username || !request.body.uid || !request.body.date || !request.body.timestamp || !request.body.paymentType)
                 throw new Error('data/incorrect-parameters')
             if(!request.body.discount)
                 request.body.discount = 0

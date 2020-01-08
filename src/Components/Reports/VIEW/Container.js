@@ -29,9 +29,10 @@ class Container extends Component{
                 for(let k in data[i].items){
                     // console.log(k)
                     if(data[i].items[k]){
+                        // console.log(data[i].items)
                         const jsx = (
                             <div key={k}>
-                                {data[i].items[k].name}
+                                {data[i].items[k].name}(<strong>{data[i].items[k].beautician}</strong>)
                             </div>
                         )
                         divs.push(jsx)
@@ -76,7 +77,7 @@ class Container extends Component{
         this.pri.document.write("<p align='right'>Date: "+data.date.day+"-"+(parseInt(data.date.month)+1)+"-"+data.date.year+"</p><p>Beautician: "+(data.beauticianId?data.beauticianId:'---')+"</p></strong>")
 
         var content = '<table width="100%"><tbody><tr><th>NAME</th><th>COST</th></tr>'
-        console.log(data.items)
+        // console.log(data.items)
         for(let i in data.items){
             const item = data.items[i]
             if(item)
@@ -125,9 +126,10 @@ class Container extends Component{
                 for (let k in data.items) {
                     // console.log(k)
                     if (data.items[k]) {
+                        // console.log(data.items,k)
                         const jsx = (
                             <div key={k}>
-                                {data.items[k].name}
+                                {data.items[k].name}({data.items[k].beautician})
                             </div>
                         )
                         divs.push(jsx)
@@ -156,7 +158,7 @@ class Container extends Component{
                     if (data.items[k]) {
                         const jsx = (
                             <div key={k}>
-                                {data.items[k].name}
+                                {data.items[k].name}({data.items[k].beautician})
                             </div>
                         )
                         divs.push(jsx)
