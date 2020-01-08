@@ -108,6 +108,8 @@ class Container extends Component{
                 return;
             const query = e.target.value.toLowerCase()
             table = this.state.transactionsData.filter(transaction => {
+                if(!transaction)
+                    return false
                 if (transaction.customerId.toLowerCase().match(query))
                     return true
                 if (transaction.operatorId.toLowerCase().match(query))
