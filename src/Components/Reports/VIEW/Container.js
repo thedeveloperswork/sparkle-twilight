@@ -119,7 +119,7 @@ class Container extends Component{
                 if ((transaction.paymentType + "").toLowerCase().match(query))
                     return true
 
-                const items = transaction.items.filter(item => item.name.toLowerCase().match(query) || item.description.toLowerCase().match(query))
+                const items = transaction.items.filter(item => item).filter(item => item.name.toLowerCase().match(query) || item.description.toLowerCase().match(query))
                 if(items.length > 0)
                     return true
 
