@@ -107,6 +107,11 @@ class Container extends Component{
             if(e.target.value.match(/\+/))
                 return;
             const query = e.target.value.toLowerCase()
+            try{
+                RegExp(query)
+            }catch(err){
+                return console.log(err)
+            }
             table = this.state.transactionsData.filter(transaction => {
                 if(!transaction)
                     return false

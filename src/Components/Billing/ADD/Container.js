@@ -204,14 +204,15 @@ class Container extends Component{
     }
 
     laodChild = e => {
-        // console.log(this.state)
+        console.log(this.state)
         if(this.state.data.filter(item => item.parent === e.target.id).length === 0){
             let cart = this.state.cart.items
             cart[e.target.id] = cart[e.target.id] ? false : this.state.data.filter(item => item.id === e.target.id)[0]
             if(cart[e.target.id]){
-                cart[e.target.id].beautician = this.state.beautician
-                cart[e.target.id].refered = this.state.refered
+                cart[e.target.id].beautician = this.state.beautician || ""
+                cart[e.target.id].refered = this.state.refered || ""
             }
+            // console.log(cart)
             let total = 0
             for(let i in cart){
                 if(cart[i].price)
@@ -232,10 +233,12 @@ class Container extends Component{
             this.setState({
                 printHeaderReady : true
             })
+            console.log(cart)
             cart = {items : cart,total : total}
             this.state.db.ref('/'+this.state.user.uid).set(
                 {...cart}
             )
+            console.log(cart)
             return this.setState({
                 cart : cart,
                 cartBlock : this.showCart(cart)

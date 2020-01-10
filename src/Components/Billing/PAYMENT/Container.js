@@ -58,6 +58,7 @@ class Container extends Component{
                 let amount = parseFloat(this.state.cart.total)/100.0
                 e.target.value = e.target.value ? e.target.value : 0
                 let discount = this.state.discountType === "percentage" ? e.target.value*amount : e.target.value
+                discount = discount > this.state.cart.total ? this.state.cart.total : discount
                 // console.log(discount,amount)
                 this.setState({
                     discountAmount : discount,
