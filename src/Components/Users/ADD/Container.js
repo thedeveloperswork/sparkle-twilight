@@ -58,7 +58,7 @@ class Container extends Component{
             }
         }
         else if(e.target.name==='phoneNumber'){
-            let reg=/^\+[0-9]{1,4}[0-9]{10}$/
+            let reg=/^[0-9]{10}$/
             // console.log(e.target.value.match(reg))
             if(!e.target.value.match(reg)){
                 this.setState({

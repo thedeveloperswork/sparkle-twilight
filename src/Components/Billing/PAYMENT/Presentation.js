@@ -23,7 +23,7 @@ class Presentation extends React.Component {
 				<div className="col-4 input-group">
 					<div class="input-group-text">
 						<div class="input-group-text">+91</div>
-						<input type="text" disabled={this.props.btnDisabled} className="form-control" name="username" placeholder="9999999990" onChange={this.props.update} />
+						<input  type="text" disabled={this.props.btnDisabled} className="form-control" name="username" placeholder="9999999990" onChange={this.props.update} />
 					</div>
 				</div>
 				<div className="col border-2">

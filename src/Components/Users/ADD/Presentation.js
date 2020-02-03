@@ -1,4 +1,4 @@
-import React from 'react';
+    import React from 'react';
 
 class Presentation extends React.Component {
     
@@ -19,7 +19,8 @@ class Presentation extends React.Component {
                                 <label>Mobile No.</label>
                             </div>
                             <div className="col-8 col-lg-5">
-                              <input className="form-control" type="text" required placeholder="0123456789" onChange={this.props.updation} name="phoneNumber"/>
+                            <div class="input-group-text">+91
+                              <input className="form-control" type="text" required placeholder="0123456789" onChange={this.props.updation} name="phoneNumber"/></div>
                             </div>
 				
 

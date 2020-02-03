@@ -47,7 +47,7 @@ class Container extends Component{
             }
         }
         else if(e.name==='phoneNumber'){
-            let reg=/^\+[0-9]{1,}[0-9]{10}$/
+            let reg=/^[0-9]{10}$/
             if(!e.value.match(reg)){
                 this.setState({
                     error : 'enter the valid  MobileNo  '
