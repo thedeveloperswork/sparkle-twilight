@@ -18,6 +18,9 @@ class Presentation extends React.Component {
 			<div className="row mt-1 mb-1 form-group">
 				<div className="col col-lg-8" />
 				<div className="col col-lg-4">
+					<input type="date"   className="form-control" id="pickup_date" />
+					To
+					<input type="date" className="form-control" id="pickup_date" />
 					<div className="input-group">
 						<div className="input-group-prepend">
 							<span className="input-group-text mt-5">@</span>
