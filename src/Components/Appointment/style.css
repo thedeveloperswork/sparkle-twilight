@@ -8,6 +8,9 @@
   width: 50%;
   background-size: 100% 100%;
 }
+input[type=date] {
+  width: 100%;
+}
 
 @media (max-width: 767px){
   .textlogin{
